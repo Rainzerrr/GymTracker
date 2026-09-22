@@ -20,7 +20,9 @@
   "supersetBadge": "Superset · {{position}}/{{size}}",
   "log": {
     "setLabel": "Série {{number}}",
-    "save": "Enregistrer"
+    "save": "Enregistrer",
+    "changeExercise": "Changer d'exercice",
+    "changeExerciseTitle": "Remplacer {{name}}"
   },
   "recap": {
     "badge": "Séance terminée",

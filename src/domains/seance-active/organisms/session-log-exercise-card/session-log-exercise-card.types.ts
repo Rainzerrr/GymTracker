@@ -10,4 +10,5 @@ export type SessionLogExerciseCardProps = {
   sets: SessionLogSet[]
   onWeightChange: (setIndex: number, value: number) => void
   onRepsChange: (setIndex: number, value: number) => void
+  onChangeExercise: () => void
 }

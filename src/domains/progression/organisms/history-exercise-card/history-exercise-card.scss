@@ -15,6 +15,10 @@
   gap: $spacing-sm;
 }
 
+.history-exercise-card__header-spacer {
+  flex: 1;
+}
+
 .history-exercise-card__name {
   color: $color-text;
   font-family: $font-family-heading;

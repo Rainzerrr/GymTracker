@@ -1,7 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useSessionLog } from '@domains/seance-active/hooks/use-session-log'
+import { ExercisePickerSheet } from '@domains/seances/organisms/exercise-picker-sheet'
 import { SectionLabel } from '@shared/atoms/section-label'
 import { ConfirmAction } from '@shared/molecules/confirm-action'
 import { BackHeader } from '@shared/molecules/back-header'
@@ -16,7 +17,8 @@ export const SessionHistoryDetailPage = () => {
   const { entryId } = useParams<{ entryId: string }>()
   const navigate = useNavigate()
   const { t } = useTranslation('progression')
-  const { sessionLog, removeSessionLogEntry } = useSessionLog()
+  const { sessionLog, removeSessionLogEntry, replaceExerciseInEntry } = useSessionLog()
+  const [swapExerciseId, setSwapExerciseId] = useState<string | null>(null)
 
   const entry = sessionLog.find((candidate) => candidate.id === entryId)
 
@@ -78,6 +80,7 @@ export const SessionHistoryDetailPage = () => {
               thumbnailUrl={exercise.thumbnailUrl}
               sets={exercise.sets}
               note={exercise.note}
+              onChangeExercise={() => setSwapExerciseId(exercise.libraryExerciseId)}
             />
           ))}
         </div>
@@ -90,6 +93,20 @@ export const SessionHistoryDetailPage = () => {
         confirmLabel={t('sessionDetail.delete.confirm')}
         onConfirm={handleDelete}
       />
+
+      {swapExerciseId !== null && (
+        <ExercisePickerSheet
+          title={t('sessionDetail.changeExerciseTitle', {
+            name: performedExercises.find((exercise) => exercise.libraryExerciseId === swapExerciseId)
+              ?.name,
+          })}
+          onClose={() => setSwapExerciseId(null)}
+          onSelect={(exercise) => {
+            replaceExerciseInEntry(entry.id, swapExerciseId, exercise)
+            setSwapExerciseId(null)
+          }}
+        />
+      )}
     </PageTemplate>
   )
 }

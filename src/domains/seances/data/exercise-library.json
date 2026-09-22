@@ -153,7 +153,7 @@
     "id": "face-pull-poulie",
     "name": "Face pull poulie",
     "muscleGroup": "epaules",
-    "movement": "push",
+    "movement": "pull",
     "equipment": "Poulie",
     "thumbnailUrl": "/images/exercises/face-pull.webp",
     "primaryMuscles": ["delto_posterieur", "haut_dos"],
@@ -633,7 +633,7 @@
     "id": "oiseau-halteres",
     "name": "Oiseau haltères",
     "muscleGroup": "epaules",
-    "movement": "push",
+    "movement": "pull",
     "equipment": "Haltères",
     "thumbnailUrl": "/images/exercises/oiseau-halteres.webp",
     "primaryMuscles": ["delto_posterieur"],
@@ -643,7 +643,7 @@
     "id": "rowing-menton-barre",
     "name": "Rowing menton barre",
     "muscleGroup": "epaules",
-    "movement": "push",
+    "movement": "pull",
     "equipment": "Barre",
     "thumbnailUrl": "/images/exercises/rowing-menton-barre.webp",
     "primaryMuscles": ["delto_lateral", "trapezes"],
@@ -673,7 +673,7 @@
     "id": "shrug-halteres",
     "name": "Shrug haltères",
     "muscleGroup": "epaules",
-    "movement": "push",
+    "movement": "pull",
     "equipment": "Haltères",
     "thumbnailUrl": "/images/exercises/shrug-halteres.webp",
     "primaryMuscles": ["trapezes"],
@@ -928,5 +928,105 @@
     "thumbnailUrl": "/images/exercises/hollow-body-hold.webp",
     "primaryMuscles": ["abdos"],
     "secondaryMuscles": ["obliques"]
+  },
+  {
+    "id": "curl-incline-halteres",
+    "name": "Curl incliné haltères",
+    "muscleGroup": "bras",
+    "movement": "pull",
+    "equipment": "Haltères",
+    "thumbnailUrl": "/images/exercises/curl-halteres-alterne.webp",
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["avant_bras"]
+  },
+  {
+    "id": "curl-pupitre-halteres",
+    "name": "Curl pupitre haltères",
+    "muscleGroup": "bras",
+    "movement": "pull",
+    "equipment": "Haltères",
+    "thumbnailUrl": "/images/exercises/curl-pupitre-barre.webp",
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "id": "extension-triceps-allonge-banc-halteres",
+    "name": "Extension triceps allongé sur banc",
+    "muscleGroup": "bras",
+    "movement": "push",
+    "equipment": "Haltères",
+    "thumbnailUrl": "/images/exercises/barre-au-front.webp",
+    "primaryMuscles": ["triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "id": "oiseau-poulie",
+    "name": "Oiseau à la poulie",
+    "muscleGroup": "epaules",
+    "movement": "pull",
+    "equipment": "Poulie",
+    "thumbnailUrl": "/images/exercises/oiseau-halteres.webp",
+    "primaryMuscles": ["delto_posterieur"],
+    "secondaryMuscles": ["haut_dos", "trapezes"]
+  },
+  {
+    "id": "shrug-barre",
+    "name": "Shrug barre",
+    "muscleGroup": "epaules",
+    "movement": "pull",
+    "equipment": "Barre",
+    "thumbnailUrl": "/images/exercises/shrug-halteres.webp",
+    "primaryMuscles": ["trapezes"],
+    "secondaryMuscles": ["avant_bras"]
+  },
+  {
+    "id": "rowing-pendlay-barre",
+    "name": "Rowing Pendlay",
+    "muscleGroup": "dos",
+    "movement": "pull",
+    "equipment": "Barre",
+    "thumbnailUrl": "/images/exercises/rowing-barre.webp",
+    "primaryMuscles": ["dorsaux", "haut_dos"],
+    "secondaryMuscles": ["biceps", "delto_posterieur", "lombaires"]
+  },
+  {
+    "id": "souleve-terre-sumo-barre",
+    "name": "Soulevé de terre sumo",
+    "muscleGroup": "dos",
+    "movement": "pull",
+    "equipment": "Barre",
+    "thumbnailUrl": "/images/exercises/souleve-terre-classique-barre.webp",
+    "primaryMuscles": ["fessiers", "adducteurs", "quadriceps"],
+    "secondaryMuscles": ["ischios", "lombaires", "dorsaux", "avant_bras"]
+  },
+  {
+    "id": "developpe-couche-smith-machine",
+    "name": "Développé couché smith machine",
+    "muscleGroup": "pectoraux",
+    "movement": "push",
+    "equipment": "Machine",
+    "thumbnailUrl": "/images/exercises/developpe-couche.webp",
+    "primaryMuscles": ["pectoraux"],
+    "secondaryMuscles": ["delto_anterieur", "triceps"]
+  },
+  {
+    "id": "ecarte-incline-halteres",
+    "name": "Écarté incliné haltères",
+    "muscleGroup": "pectoraux",
+    "movement": "push",
+    "equipment": "Haltères",
+    "thumbnailUrl": "/images/exercises/ecarte-couche-halteres.webp",
+    "primaryMuscles": ["pectoraux"],
+    "secondaryMuscles": ["delto_anterieur"]
+  },
+  {
+    "id": "presse-a-cuisses-unilaterale",
+    "name": "Presse à cuisses unilatérale",
+    "muscleGroup": "quadriceps",
+    "movement": "legs",
+    "equipment": "Machine",
+    "thumbnailUrl": "/images/exercises/presse-cuisses.webp",
+    "primaryMuscles": ["quadriceps"],
+    "secondaryMuscles": ["fessiers", "adducteurs"]
   }
 ]

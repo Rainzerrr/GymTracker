@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Thumbnail } from '@shared/atoms/thumbnail'
+import { IconButton } from '@shared/atoms/icon-button'
+import { PencilIcon } from '@shared/atoms/pencil-icon'
 import type { HistoryExerciseCardProps } from './history-exercise-card.types'
 import './history-exercise-card.scss'
 
@@ -8,6 +10,7 @@ export const HistoryExerciseCard = ({
   thumbnailUrl,
   sets,
   note,
+  onChangeExercise,
 }: HistoryExerciseCardProps) => {
   const { t } = useTranslation('progression')
 
@@ -16,6 +19,12 @@ export const HistoryExerciseCard = ({
       <div className="history-exercise-card__header">
         <Thumbnail src={thumbnailUrl} alt={name} />
         <span className="history-exercise-card__name">{name}</span>
+        <div className="history-exercise-card__header-spacer" />
+        <IconButton
+          icon={<PencilIcon />}
+          label={t('sessionDetail.changeExercise')}
+          onClick={onChangeExercise}
+        />
       </div>
 
       <ul className="history-exercise-card__sets">

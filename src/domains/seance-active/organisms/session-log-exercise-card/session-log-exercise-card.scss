@@ -15,6 +15,10 @@
   gap: $spacing-sm;
 }
 
+.session-log-exercise-card__header-spacer {
+  flex: 1;
+}
+
 .session-log-exercise-card__name {
   color: $color-text;
   font-family: $font-family-heading;

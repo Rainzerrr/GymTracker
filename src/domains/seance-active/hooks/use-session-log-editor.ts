@@ -5,6 +5,7 @@ import { isBodyweightEquipment } from '@domains/seances/utils/is-bodyweight-equi
 import { estimateSessionMinutes } from '@domains/seances/utils/estimate-session-duration'
 import { parseRestSeconds } from '@domains/seances/utils/parse-rest-seconds'
 import { parseSetCount } from '@domains/seances/utils/parse-set-count'
+import type { LibraryExercise } from '@domains/seances/types/library-exercise'
 import { useSessionLog } from './use-session-log'
 import { buildLoggedExercises } from '../utils/build-logged-exercises'
 
@@ -23,7 +24,7 @@ export const useSessionLogEditor = (sessionId: string | undefined, dateIso: stri
   todayMidnight.setHours(0, 0, 0, 0)
   const isFutureDate = date.getTime() > todayMidnight.getTime()
 
-  const exerciseTemplates = (session?.exercises ?? []).map((exercise) => {
+  const baseTemplates = (session?.exercises ?? []).map((exercise) => {
     const libraryExercise = getLibraryExercise(exercise.libraryExerciseId)
     const setCount = parseSetCount(exercise.targetLabel)
     const isBodyweight = libraryExercise ? isBodyweightEquipment(libraryExercise.equipment) : false
@@ -48,8 +49,32 @@ export const useSessionLogEditor = (sessionId: string | undefined, dateIso: stri
   })
 
   const [setsByExercise, setSetsByExercise] = useState<EditableSet[][]>(() =>
-    exerciseTemplates.map((exercise) => exercise.initialSets),
+    baseTemplates.map((exercise) => exercise.initialSets),
   )
+  // Une séance déjà entamée peut viser le mauvais exercice : on ne touche qu'à son
+  // identité, les séries déjà saisies (indexées par position) restent intactes.
+  const [exerciseOverrides, setExerciseOverrides] = useState<Record<number, LibraryExercise>>({})
+
+  const exerciseTemplates = baseTemplates.map((template, index) => {
+    const override = exerciseOverrides[index]
+
+    if (!override) {
+      return template
+    }
+
+    return {
+      ...template,
+      libraryExerciseId: override.id,
+      name: override.name,
+      thumbnailUrl: override.thumbnailUrl,
+      muscleGroup: override.muscleGroup,
+      isBodyweight: isBodyweightEquipment(override.equipment),
+    }
+  })
+
+  const swapExercise = (index: number, exercise: LibraryExercise) => {
+    setExerciseOverrides((current) => ({ ...current, [index]: exercise }))
+  }
 
   const updateSet = (
     exerciseIndex: number,
@@ -99,6 +124,7 @@ export const useSessionLogEditor = (sessionId: string | undefined, dateIso: stri
       sets: setsByExercise[index],
     })),
     updateSet,
+    swapExercise,
     save,
   }
 }

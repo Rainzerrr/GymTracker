@@ -22,6 +22,8 @@
     "repsOnly": "{{reps}} reps",
     "rir": "RIR {{value}}",
     "rirFailure": "Échec",
+    "changeExercise": "Changer d'exercice",
+    "changeExerciseTitle": "Remplacer {{name}}",
     "delete": {
       "trigger": "Supprimer cette séance",
       "warning": "Cette séance sera retirée de ton historique, de tes rangs et de ta série de jours. C'est irréversible.",

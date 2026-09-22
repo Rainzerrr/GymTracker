@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Thumbnail } from '@shared/atoms/thumbnail'
+import { IconButton } from '@shared/atoms/icon-button'
+import { PencilIcon } from '@shared/atoms/pencil-icon'
 import { NumberField } from '@shared/molecules/number-field'
 import type { SessionLogExerciseCardProps } from './session-log-exercise-card.types'
 import './session-log-exercise-card.scss'
@@ -11,6 +13,7 @@ export const SessionLogExerciseCard = ({
   sets,
   onWeightChange,
   onRepsChange,
+  onChangeExercise,
 }: SessionLogExerciseCardProps) => {
   const { t } = useTranslation('seanceActive')
 
@@ -19,6 +22,12 @@ export const SessionLogExerciseCard = ({
       <div className="session-log-exercise-card__header">
         <Thumbnail src={thumbnailUrl} alt={name} />
         <span className="session-log-exercise-card__name">{name}</span>
+        <div className="session-log-exercise-card__header-spacer" />
+        <IconButton
+          icon={<PencilIcon />}
+          label={t('log.changeExercise')}
+          onClick={onChangeExercise}
+        />
       </div>
 
       {sets.map((set, index) => (

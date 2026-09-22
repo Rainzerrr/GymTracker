@@ -5,4 +5,5 @@ export type HistoryExerciseCardProps = {
   thumbnailUrl: string
   sets: SetLogEntry[]
   note?: string
+  onChangeExercise: () => void
 }

@@ -1,6 +1,7 @@
 import { useLocalStorageState } from '@shared/hooks/use-local-storage-state'
 import { isArray } from '@shared/utils/storage/guards'
 import { resolveSessionImageUrl } from '@domains/seances/utils/default-session-image'
+import type { LibraryExercise } from '@domains/seances/types/library-exercise'
 import type { SessionLogEntry } from '../types/session-log-entry'
 
 const STORAGE_KEY = 'seance-active/session-log'
@@ -46,6 +47,35 @@ export const useSessionLog = () => {
     setSessionLog(storedSessionLog.filter((entry) => entry.id !== id))
   }
 
+  // Corrige l'exercice loggé a posteriori (mauvais choix pendant la séance) sans
+  // toucher aux séries ni à la note déjà enregistrées pour ce créneau.
+  const replaceExerciseInEntry = (
+    entryId: string,
+    libraryExerciseId: string,
+    exercise: LibraryExercise,
+  ) => {
+    setSessionLog(
+      storedSessionLog.map((log) =>
+        log.id === entryId
+          ? {
+              ...log,
+              exercises: log.exercises.map((loggedExercise) =>
+                loggedExercise.libraryExerciseId === libraryExerciseId
+                  ? {
+                      ...loggedExercise,
+                      libraryExerciseId: exercise.id,
+                      name: exercise.name,
+                      thumbnailUrl: exercise.thumbnailUrl,
+                      muscleGroup: exercise.muscleGroup,
+                    }
+                  : loggedExercise,
+              ),
+            }
+          : log,
+      ),
+    )
+  }
+
   const getEntryForDate = (date: Date) =>
     sessionLog.find((entry) => new Date(entry.completedAt).toDateString() === date.toDateString())
 
@@ -68,5 +98,12 @@ export const useSessionLog = () => {
     ])
   }
 
-  return { sessionLog, logSession, removeSessionLogEntry, getEntryForDate, upsertSessionLogForDate }
+  return {
+    sessionLog,
+    logSession,
+    removeSessionLogEntry,
+    replaceExerciseInEntry,
+    getEntryForDate,
+    upsertSessionLogForDate,
+  }
 }
