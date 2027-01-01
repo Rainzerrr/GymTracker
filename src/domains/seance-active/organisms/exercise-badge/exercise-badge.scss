@@ -2,6 +2,7 @@
 
 .exercise-badge {
   display: flex;
+  flex-wrap: wrap;
   gap: $spacing-2xs;
 }
 
