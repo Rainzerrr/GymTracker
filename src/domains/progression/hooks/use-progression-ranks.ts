@@ -6,6 +6,7 @@ import { useBodyWeight } from '@domains/profil/hooks/use-body-weight'
 import { buildExercisePerformanceIndex } from '../utils/build-exercise-performance-index'
 import { computeExerciseRank, rankFromScore } from '../utils/compute-rank'
 import { getMuscleGroupLabel } from '../utils/muscle-label'
+import { describeRankUp } from '../utils/describe-rank-up'
 import { sortByRank } from '../utils/sort-by-rank'
 import type { RankedItem } from '../types/ranked-item'
 
@@ -32,6 +33,7 @@ const rankMuscle = (muscleGroup: MuscleGroup, scored: ScoredExercise[]): RankedI
       name: getMuscleGroupLabel(muscleGroup),
       illustrationExerciseId: best[0].exerciseId,
       ...rankFromScore(averageScore),
+      score: averageScore,
     },
   ]
 }
@@ -59,6 +61,8 @@ export const useProgressionRanks = () => {
     nextRankTarget: rank.nextRankTarget,
     bestMeasure: rank.bestMeasure,
     tierTargets: rank.tierTargets,
+    score: rank.score,
+    ...describeRankUp(exerciseId, rank, bodyWeightKg),
   }))
 
   const scored = ranked.map(({ exerciseId, muscleGroup, rank }) => ({
@@ -68,5 +72,11 @@ export const useProgressionRanks = () => {
   }))
   const muscles = MUSCLE_GROUPS.flatMap((muscleGroup) => rankMuscle(muscleGroup, scored))
 
-  return { exercises: sortByRank(exercises), muscles: sortByRank(muscles) }
+  const overallScore = muscles.reduce((total, { score }) => total + score, 0) / muscles.length
+
+  return {
+    exercises: sortByRank(exercises),
+    muscles: sortByRank(muscles),
+    overall: muscles.length > 0 ? { ...rankFromScore(overallScore), score: overallScore } : null,
+  }
 }
