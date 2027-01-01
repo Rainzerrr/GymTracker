@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { useActiveSessionSnapshot } from '@domains/seance-active/hooks/use-active-session-snapshot'
+import { useResumableSession } from '@domains/seance-active/hooks/use-resumable-session'
 import { useSessionLog } from '@domains/seance-active/hooks/use-session-log'
 import { useSessionStreak } from '@domains/seance-active/hooks/use-session-streak'
-import { isSnapshotResumable } from '@domains/seance-active/utils/active-session-snapshot'
 import { useSessions } from '@domains/seances/hooks/use-sessions'
 import { useEnsurePlanStart, useWeekPlan } from '@domains/seances/hooks/use-week-plan'
 import { buildExercisePerformanceIndex } from '@domains/progression/utils/build-exercise-performance-index'
@@ -34,7 +33,7 @@ export const useHomeOverview = () => {
   const { musclesOnTarget, trackedMuscleCount } = useVolumeDistribution()
   const posture = usePostureRoutine(todayKey)
   const [selectedDayIndex, setSelectedDayIndex] = useState(todayIndex)
-  const [activeSnapshot] = useActiveSessionSnapshot()
+  const resumableSession = useResumableSession()
 
   const completedDates = sessionLog.map((entry) => entry.completedAt)
   const streakCurrent = useSessionStreak()
@@ -80,12 +79,8 @@ export const useHomeOverview = () => {
 
   const preview = useSessionPreview(selectedSession?.id)
 
-  const hasResumableSession = isSnapshotResumable(
-    activeSnapshot,
-    selectedSession?.id,
-    selectedSession?.exercises.length ?? 0,
-    today.getTime(),
-  )
+  const hasResumableSession =
+    resumableSession !== null && resumableSession.sessionId === selectedSession?.id
 
   const sortedLog = [...sessionLog].sort(
     (a, b) => new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime(),
