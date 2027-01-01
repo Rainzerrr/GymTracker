@@ -10,6 +10,14 @@ describe('repos', () => {
     expect(getRemainingSeconds(rest, NOW + 60_000)).toBe(0)
   })
 
+  it('arrondit à la seconde supérieure', () => {
+    expect(getRemainingSeconds(rest, NOW + 28_200)).toBe(2)
+  })
+
+  it('ne dépasse pas la durée totale quand l’horloge est encore périmée', () => {
+    expect(getRemainingSeconds(rest, 0)).toBe(90)
+  })
+
   it('ajoute et retire du temps', () => {
     expect(adjustRest(rest, 15, NOW)).toEqual({ endsAt: NOW + 45_000, totalSeconds: 105 })
     expect(adjustRest(rest, -15, NOW)).toEqual({ endsAt: NOW + 15_000, totalSeconds: 75 })

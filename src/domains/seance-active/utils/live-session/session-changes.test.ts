@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createLiveSession } from './create-live-session'
-import { addExercise, moveExercise, postponeExercise, replaceExercise } from './exercise-actions'
+import { addExercise, postponeExercise, replaceExercise } from './exercise-actions'
+import { moveExercise } from './order-actions'
 import { START, aSet, program, replacement } from './live-session.fixtures'
 import { applyChanges, describeChanges, hasChanges } from './session-changes'
 import { addSet, skipExercise, validateSet } from './set-actions'
