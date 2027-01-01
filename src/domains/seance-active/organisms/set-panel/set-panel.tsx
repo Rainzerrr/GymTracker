@@ -5,7 +5,6 @@ import { useLiveSessionContext } from '../../contexts/live-session-context'
 import { useExerciseDetails } from '../../hooks/use-exercise-details'
 import { formatSet } from '../../utils/format-set'
 import {
-  countHandledSets,
   getCurrentExercise,
   isExerciseComplete,
   isSessionFinished,
@@ -20,7 +19,7 @@ export const SetPanel = () => {
   const { isBodyweight, weightIncrement } = useExerciseDetails(exercise)
   const validateLabel = isExerciseComplete(exercise)
     ? t('validate.extra')
-    : t('validate.set', { number: countHandledSets(exercise) + 1 })
+    : t('validate.set', { number: exercise.sets.length + 1 })
 
   return (
     <Panel>

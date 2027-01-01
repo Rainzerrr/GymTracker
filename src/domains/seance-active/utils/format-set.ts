@@ -8,6 +8,12 @@ type SetValues = Pick<SetLogEntry, 'weight' | 'reps'>
 export const formatSet = (t: TFunction<'seanceActive'>, { weight, reps }: SetValues): string =>
   weight > 0 ? `${formatNumber(weight)} × ${reps}` : t('set.reps', { count: reps })
 
+// « 60 kg × 9 », quand la ligne est lue seule.
+export const formatLoad = (t: TFunction<'seanceActive'>, set: SetValues): string =>
+  set.weight > 0
+    ? `${t('recap.kilograms', { value: formatNumber(set.weight) })} × ${set.reps}`
+    : formatSet(t, set)
+
 export const formatRir = (t: TFunction<'seanceActive'>, rir: SetLogEntry['rir']): string | null => {
   if (rir === null) {
     return null
