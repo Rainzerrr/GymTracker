@@ -1,26 +1,45 @@
 @use 'shared/styles/abstracts/variables' as *;
 
 .rir-selector {
+  min-width: 0;
+  border: 0;
+}
+
+.rir-selector__header {
   display: flex;
-  gap: $spacing-xs;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: $spacing-2xs;
+  padding: 0 $spacing-3xs;
+  font-size: $font-size-md;
 }
 
-.rir-selector__chip {
-  flex: 1;
-  border: 1px solid $color-border-strong;
-  border-radius: $radius-md;
-  background-color: transparent;
-  padding: 0.5625rem 0;
-  color: $color-text-muted;
-  font-family: $font-family-base;
-  font-size: $font-size-xs;
-  text-align: center;
-  cursor: pointer;
-}
-
-.rir-selector__chip--selected {
-  border-color: $color-accent;
-  background-color: $color-accent;
-  color: $color-accent-ink;
+.rir-selector__label {
   font-weight: $font-weight-semibold;
+}
+
+.rir-selector__hint {
+  color: $color-text-muted;
+}
+
+.rir-selector__options {
+  display: flex;
+  gap: $spacing-2xs;
+}
+
+.rir-selector__option {
+  flex: 1 1 auto;
+  height: 2.875rem;
+  padding: 0 $spacing-2xs;
+  border-radius: $radius-md;
+  background-color: $color-surface-strong;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+  transition: background-color $duration-fast;
+}
+
+.rir-selector__option--selected {
+  background-color: $color-ink;
+  color: $color-on-ink;
 }

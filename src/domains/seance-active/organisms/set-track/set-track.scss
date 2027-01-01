@@ -1,0 +1,29 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.set-track {
+  position: relative;
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  margin: 0 -0.875rem;
+  padding: 0 0.875rem;
+  list-style: none;
+}
+
+.set-track__item {
+  display: flex;
+  flex: 1 0 auto;
+}
+
+.set-track__item--add {
+  flex-grow: 0;
+}
+
+.set-track__add {
+  display: grid;
+  place-items: center;
+  width: 2.625rem;
+  min-height: 100%;
+  border: 1.5px dashed $color-border-strong;
+  border-radius: 1.25rem;
+}
