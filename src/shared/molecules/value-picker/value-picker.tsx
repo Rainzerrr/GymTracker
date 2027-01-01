@@ -21,7 +21,13 @@ export const ValuePicker = ({
 }: ValuePickerProps) => {
   const [farLower, lower, , higher, farHigher] = buildPickerValues(value, step, min, max)
   const clampAndChange = (next: number) => onChange(Math.min(max, Math.max(min, next)))
-  const input = useDecimalInput(value, clampAndChange)
+  // Une valeur tapée hors limites est une faute de frappe : mieux vaut la refuser que l'arrondir.
+  const changeIfInRange = (next: number) => {
+    if (next >= min && next <= max) {
+      onChange(next)
+    }
+  }
+  const input = useDecimalInput(value, changeIfInRange)
   const isLong = formatNumber(value).length >= LONG_VALUE_LENGTH
   const swipe = useSwipeSteps((direction) => clampAndChange(value + direction * step))
 
