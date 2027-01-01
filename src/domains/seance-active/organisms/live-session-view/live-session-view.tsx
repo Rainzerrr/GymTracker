@@ -1,11 +1,10 @@
-import { useState } from 'react'
 import { useAppSettings } from '@domains/reglages/hooks/use-app-settings'
 import { PageTemplate } from '@shared/templates/page-template'
 import { LiveSessionContext } from '../../contexts/live-session-context'
-import type { LiveSheet } from '../../contexts/live-session-context'
 import type { useLiveSession } from '../../hooks/use-live-session'
 import { useLiveSessionNavigation } from '../../hooks/use-live-session-navigation'
 import { useSessionWakeLock } from '../../hooks/use-session-wake-lock'
+import { useSheetState } from '../../hooks/use-sheet-state'
 import type { LiveSession } from '../../types/live-session'
 import { isSessionFinished } from '../../utils/live-session/live-exercise'
 import { ExerciseBadge } from '../exercise-badge'
@@ -25,7 +24,7 @@ export const LiveSessionView = ({ live, session }: LiveSessionViewProps) => {
   const { settings } = useAppSettings()
   const { isOutlineOpen, openOutline, closeOutline, collapse, complete, discard } =
     useLiveSessionNavigation(live, session)
-  const [sheet, setSheet] = useState<LiveSheet | null>(null)
+  const { sheet, openSheet, closeSheet } = useSheetState()
   useSessionWakeLock(true)
 
   const canStartRest = !settings.autoStartRest && session.lastValidatedSet !== null
@@ -34,7 +33,7 @@ export const LiveSessionView = ({ live, session }: LiveSessionViewProps) => {
     const next = live.validate()
 
     if (next && isSessionFinished(next)) {
-      setSheet({ kind: 'finish' })
+      openSheet({ kind: 'finish' })
     }
   }
 
@@ -56,8 +55,8 @@ export const LiveSessionView = ({ live, session }: LiveSessionViewProps) => {
         validate,
         complete,
         discard,
-        openSheet: setSheet,
-        closeSheet: () => setSheet(null),
+        openSheet,
+        closeSheet,
         openOutline,
       }}
     >
@@ -66,7 +65,7 @@ export const LiveSessionView = ({ live, session }: LiveSessionViewProps) => {
           <SessionHeader
             startedAt={session.startedAt}
             onCollapse={isOutlineOpen ? closeOutline : collapse}
-            onFinish={() => setSheet({ kind: 'finish' })}
+            onFinish={() => openSheet({ kind: 'finish' })}
           />
         }
       >
