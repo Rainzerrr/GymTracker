@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Athlete } from '@shared/atoms/athlete'
 import { Icon } from '@shared/atoms/icon'
 import { IconButton } from '@shared/atoms/icon-button'
+import { classNames } from '@shared/utils/class-names/class-names'
 import { useLiveSessionContext } from '../../contexts/live-session-context'
 import { useExerciseDetails } from '../../hooks/use-exercise-details'
 import { getCurrentExercise } from '../../utils/live-session/live-exercise'
@@ -37,7 +38,14 @@ export const ExerciseStage = ({ badge }: ExerciseStageProps) => {
       <button type="button" className="exercise-stage__position" onClick={openOutline}>
         {position}
       </button>
-      <h1 className="exercise-stage__name">{name}</h1>
+      <h1
+        className={classNames(
+          'exercise-stage__name',
+          Boolean(illustration.imageUrl) && 'exercise-stage__name--beside-photo',
+        )}
+      >
+        {name}
+      </h1>
       <div className="exercise-stage__footer">
         <IconButton
           icon="more"
