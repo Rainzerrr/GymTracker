@@ -49,7 +49,9 @@
     "nextSet": "Ensuite, série {{number}} sur {{total}}",
     "nextExercise": "Ensuite, {{name}}",
     "correct": "Corriger",
-    "adjust": "Ajuster"
+    "adjust": "Ajuster",
+    "minimize": "Réduire le repos pour préparer la suite",
+    "expand": "Repos, {{clock}}, agrandir"
   },
   "note": {
     "title": "Note",

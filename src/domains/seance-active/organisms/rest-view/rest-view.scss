@@ -14,6 +14,13 @@
   place-items: center;
 }
 
+.rest-view__minimize {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+}
+
 .rest-view__clock {
   position: absolute;
   bottom: 0;

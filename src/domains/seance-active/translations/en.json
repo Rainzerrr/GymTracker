@@ -49,7 +49,9 @@
     "nextSet": "Next, set {{number}} of {{total}}",
     "nextExercise": "Next, {{name}}",
     "correct": "Edit",
-    "adjust": "Adjust"
+    "adjust": "Adjust",
+    "minimize": "Minimize rest to set up the next set",
+    "expand": "Rest, {{clock}}, expand"
   },
   "note": {
     "title": "Note",

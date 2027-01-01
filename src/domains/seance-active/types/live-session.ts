@@ -19,7 +19,12 @@ export type SetDraft = {
   rir: RirValue | null
 }
 
-export type LiveRest = { endsAt: number; totalSeconds: number }
+export type LiveRest = {
+  endsAt: number
+  totalSeconds: number
+  // Réduit en pastille, pour préparer la série suivante
+  isMinimized?: boolean
+}
 
 export type SetPosition = { exerciseId: string; setIndex: number }
 
