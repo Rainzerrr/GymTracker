@@ -1,0 +1,6 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.session-actions-sheet__moves {
+  display: flex;
+  gap: $spacing-xs;
+}

@@ -1,59 +1,82 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { Button } from '@shared/atoms/button'
 import { BackHeader } from '@shared/molecules/back-header'
+import { ScreenTitle } from '@shared/molecules/screen-title'
 import { PageTemplate } from '@shared/templates/page-template'
-import { getWeekdayNames } from '@shared/utils/date/get-weekday-names'
-import { useSessions } from '../../hooks/use-sessions'
-import { useWeekPlan } from '../../hooks/use-week-plan'
-import { WeekPlanList } from '../../organisms/week-plan-list'
+import { useGoBack } from '../../hooks/use-go-back'
+import { useLeaveGuard } from '../../hooks/use-leave-guard'
+import { useWeekPlanDraft } from '../../hooks/use-week-plan-draft'
+import { WeekDayRow } from '../../molecules/week-day-row'
+import { DayAssignmentSheet } from '../../organisms/day-assignment-sheet'
+import { LeaveConfirmSheet } from '../../organisms/leave-confirm-sheet'
 import type { DayAssignmentValue } from '../../types/day-assignment'
+import './week-plan-page.scss'
 
 export const WeekPlanPage = () => {
-  const navigate = useNavigate()
   const { t } = useTranslation('seances')
-  const { sessions } = useSessions()
-  const { weekPlan, setAssignment } = useWeekPlan()
+  const { t: tCommon } = useTranslation('common')
+  const goBack = useGoBack('/seances')
+  const { sessions, days, sessionCount, isDirty, assign, save } = useWeekPlanDraft()
+  const guard = useLeaveGuard({ isDirty })
+  const [openDayIndex, setOpenDayIndex] = useState<number | null>(null)
+  const openDay = openDayIndex === null ? undefined : days[openDayIndex]
+  const subtitle = [
+    t('weekPlan.sessions', { count: sessionCount }),
+    t('weekPlan.restDays', { count: days.length - sessionCount }),
+  ].join(', ')
 
-  const weekdayNames = getWeekdayNames()
-  const cycleOptions: DayAssignmentValue[] = [
-    'rest',
-    'free',
-    ...sessions.map((session) => session.id),
-  ]
-
-  const resolveLabel = (value: DayAssignmentValue) => {
-    if (value === 'rest') return t('weekPlan.restTotal')
-    if (value === 'free') return t('weekPlan.free')
-
-    return sessions.find((session) => session.id === value)?.name ?? t('weekPlan.free')
+  const handleSave = () => {
+    guard.release()
+    save()
+    goBack()
   }
 
-  const days = weekdayNames.map((dayName, index) => {
-    const value = weekPlan[index] ?? 'free'
-    const isRestLike = value === 'rest' || value === 'free'
-    const session = isRestLike ? undefined : sessions.find((item) => item.id === value)
+  const handleSaveAndLeave = () => {
+    save()
+    guard.leave()
+  }
 
-    return {
-      dayIndex: index,
-      dayName,
-      currentLabel: resolveLabel(value),
-      isRestLike,
-      thumbnailUrl: session?.imageUrl,
+  const handleSelect = (value: DayAssignmentValue) => {
+    if (openDay) {
+      assign(openDay.index, value)
+      setOpenDayIndex(null)
     }
-  })
-
-  const handleCycle = (dayIndex: number) => {
-    const current = weekPlan[dayIndex] ?? 'free'
-    const currentPosition = cycleOptions.indexOf(current)
-    const next = cycleOptions[(currentPosition + 1) % cycleOptions.length]
-    setAssignment(dayIndex, next)
   }
 
   return (
     <PageTemplate
-      header={<BackHeader title={t('weekPlan.headerTitle')} onBack={() => navigate('/seances')} />}
+      header={
+        <BackHeader
+          onBack={goBack}
+          action={<Button label={tCommon('actions.save')} onClick={handleSave} />}
+        />
+      }
     >
-      <WeekPlanList days={days} onCycle={handleCycle} onSave={() => navigate('/seances')} />
+      <ScreenTitle title={t('weekPlan.title')} subtitle={subtitle} />
+      <ul className="week-plan-page__days">
+        {days.map((day) => (
+          <li key={day.index}>
+            <WeekDayRow day={day} onClick={() => setOpenDayIndex(day.index)} />
+          </li>
+        ))}
+      </ul>
+      {openDay && (
+        <DayAssignmentSheet
+          day={openDay}
+          sessions={sessions}
+          onSelect={handleSelect}
+          onClose={() => setOpenDayIndex(null)}
+        />
+      )}
+      {guard.isBlocked && (
+        <LeaveConfirmSheet
+          canSave
+          onSave={handleSaveAndLeave}
+          onDiscard={guard.leave}
+          onStay={guard.stay}
+        />
+      )}
     </PageTemplate>
   )
 }

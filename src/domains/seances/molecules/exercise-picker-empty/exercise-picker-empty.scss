@@ -9,17 +9,6 @@
   text-align: center;
 }
 
-.exercise-picker-empty__icon {
-  display: grid;
-  place-items: center;
-  width: 4rem;
-  height: 4rem;
-  margin-bottom: $spacing-2xs;
-  border-radius: $radius-pill;
-  background-color: $color-surface;
-  color: $color-text-muted;
-}
-
 .exercise-picker-empty__title {
   font-size: $font-size-lg;
   font-weight: $font-weight-semibold;
@@ -27,6 +16,5 @@
 }
 
 .exercise-picker-empty__hint {
-  margin-bottom: $spacing-sm;
   color: $color-text-muted;
 }

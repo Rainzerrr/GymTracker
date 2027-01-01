@@ -1,0 +1,27 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.session-exercise-list,
+.session-exercise-list__members {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+}
+
+.session-exercise-list__superset {
+  padding: $spacing-2xs;
+  border-radius: $radius-2xl;
+  background-color: $color-accent-wash;
+}
+
+.session-exercise-list__superset-label {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  padding: $spacing-3xs $spacing-sm $spacing-xs;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.session-exercise-list__members {
+  gap: $spacing-2xs;
+}

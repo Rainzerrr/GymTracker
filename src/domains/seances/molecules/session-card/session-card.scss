@@ -1,0 +1,61 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.session-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: $radius-2xl;
+  background-color: $color-surface;
+}
+
+.session-card--today {
+  background-color: $color-accent;
+}
+
+.session-card__main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 8.125rem;
+  padding: 1.25rem 9rem 1.25rem 1.25rem;
+  text-align: left;
+}
+
+// Place du bouton « Commencer », posé par-dessus.
+.session-card--today .session-card__main {
+  min-height: 11.125rem;
+  padding-right: 10rem;
+  padding-bottom: 4.5rem;
+}
+
+.session-card__photo {
+  position: absolute;
+  inset: $spacing-xs $spacing-sm 0 auto;
+  width: 6.75rem;
+}
+
+.session-card--today .session-card__photo {
+  right: $spacing-2xs;
+  width: 9.375rem;
+}
+
+.session-card__name {
+  margin-bottom: $spacing-xs;
+  font-size: 1.875rem;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-heading;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.session-card__details {
+  color: $color-text-soft;
+  font-size: $font-size-md;
+  line-height: 1.4;
+}
+
+.session-card__start {
+  position: absolute;
+  bottom: $spacing-md;
+  left: $spacing-md;
+}

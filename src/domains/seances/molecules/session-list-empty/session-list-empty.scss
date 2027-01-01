@@ -1,0 +1,35 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.session-list-empty {
+  position: relative;
+  overflow: hidden;
+  padding: 1.25rem;
+  border-radius: $radius-2xl;
+  background-color: $color-accent;
+}
+
+.session-list-empty__photo {
+  position: absolute;
+  inset: $spacing-md $spacing-md 0 auto;
+  width: 8rem;
+}
+
+.session-list-empty__title {
+  width: 56%;
+  font-size: $font-size-3xl;
+}
+
+.session-list-empty__text {
+  width: 56%;
+  margin: $spacing-xs 0 $spacing-lg;
+  color: $color-text-soft;
+  font-size: $font-size-md;
+}
+
+.session-list-empty__actions {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-xs;
+}

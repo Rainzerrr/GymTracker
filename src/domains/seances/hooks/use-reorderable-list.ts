@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
 type UseReorderableListOptions<T> = {
   items: T[]
@@ -12,9 +12,25 @@ export const useReorderableList = <T>({
   onReorder,
 }: UseReorderableListOptions<T>) => {
   const itemRefs = useRef(new Map<string, HTMLElement>())
-  const dragState = useRef<{ id: string; order: T[]; lastY: number } | null>(null)
+  const dragState = useRef<{ id: string; order: T[]; grabY: number; lastY: number } | null>(null)
   const [draggingId, setDraggingId] = useState<string | null>(null)
   const [dragOffset, setDragOffset] = useState(0)
+
+  // Écart entre le doigt et la place naturelle de l'élément, qui change à chaque réordonnancement.
+  const followPointer = () => {
+    const drag = dragState.current
+    const element = drag && itemRefs.current.get(drag.id)
+
+    if (!drag || !element) {
+      return
+    }
+
+    const shift = new DOMMatrix(getComputedStyle(element).transform).m42
+    const naturalTop = element.getBoundingClientRect().top - shift
+    setDragOffset(drag.lastY - drag.grabY - naturalTop)
+  }
+
+  useLayoutEffect(followPointer, [items])
 
   const registerItemRef = (id: string) => (element: HTMLElement | null) => {
     if (element) {
@@ -26,7 +42,8 @@ export const useReorderableList = <T>({
 
   const handlePointerDown = (id: string) => (event: React.PointerEvent) => {
     event.preventDefault()
-    dragState.current = { id, order: items, lastY: event.clientY }
+    const top = itemRefs.current.get(id)?.getBoundingClientRect().top ?? event.clientY
+    dragState.current = { id, order: items, grabY: event.clientY - top, lastY: event.clientY }
     setDraggingId(id)
     setDragOffset(0)
 
@@ -37,7 +54,6 @@ export const useReorderableList = <T>({
       }
 
       const deltaY = moveEvent.clientY - drag.lastY
-      setDragOffset((current) => current + deltaY)
       drag.lastY = moveEvent.clientY
 
       const draggedElement = itemRefs.current.get(drag.id)
@@ -80,6 +96,8 @@ export const useReorderableList = <T>({
         nextOrder.splice(targetIndex, 0, moved)
         drag.order = nextOrder
         onReorder(nextOrder)
+      } else {
+        followPointer()
       }
     }
 
@@ -89,10 +107,13 @@ export const useReorderableList = <T>({
       setDragOffset(0)
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('pointerup', handlePointerUp)
+      window.removeEventListener('pointercancel', handlePointerUp)
     }
 
     window.addEventListener('pointermove', handlePointerMove)
     window.addEventListener('pointerup', handlePointerUp)
+    // Sur mobile, le système peut interrompre le geste : sans cela la ligne resterait « en l'air ».
+    window.addEventListener('pointercancel', handlePointerUp)
   }
 
   return { draggingId, dragOffset, registerItemRef, handlePointerDown }

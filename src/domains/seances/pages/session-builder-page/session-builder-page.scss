@@ -1,0 +1,16 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.session-builder-page {
+  padding: 0 $spacing-2xs $spacing-3xs;
+}
+
+.session-builder-page__summary {
+  margin-top: $spacing-2xs;
+  color: $color-text-muted;
+}
+
+.session-builder-page__hint {
+  color: $color-text-muted;
+  font-size: $font-size-md;
+  text-align: center;
+}

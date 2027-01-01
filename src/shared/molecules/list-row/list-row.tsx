@@ -6,6 +6,7 @@ export const ListRow = ({
   title,
   leading,
   icon,
+  overline,
   subtitle,
   meta,
   trailing,
@@ -23,6 +24,7 @@ export const ListRow = ({
         </span>
       )}
       <span className="list-row__text">
+        {overline && <span className="list-row__overline">{overline}</span>}
         <span className="list-row__title">{title}</span>
         {subtitle && <span className="list-row__subtitle">{subtitle}</span>}
         {meta}

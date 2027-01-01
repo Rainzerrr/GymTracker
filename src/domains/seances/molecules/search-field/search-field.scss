@@ -5,7 +5,7 @@
   align-items: center;
   gap: $spacing-xs;
   height: 3.5rem;
-  padding: 0 $spacing-2xs 0 $spacing-lg;
+  padding: 0 $spacing-lg;
   border-radius: $radius-pill;
   background-color: $color-surface;
   color: $color-text-muted;
@@ -33,7 +33,6 @@
   opacity: 1;
 }
 
-// La croix native ferait doublon avec le bouton d'effacement.
 .search-field__input::-webkit-search-cancel-button {
   display: none;
 }

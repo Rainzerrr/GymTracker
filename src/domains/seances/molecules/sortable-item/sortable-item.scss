@@ -1,0 +1,18 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.sortable-item {
+  position: relative;
+  border-radius: $radius-xl;
+}
+
+.sortable-item--dragged {
+  z-index: 1;
+  box-shadow: $shadow-accent;
+}
+
+// Seulement pendant le geste : au relâcher, la liste prend son nouvel ordre sans animation parasite.
+@media (prefers-reduced-motion: no-preference) {
+  .sortable-item--shifting {
+    transition: transform $duration-fast $ease-out;
+  }
+}

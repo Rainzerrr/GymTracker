@@ -1,0 +1,21 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.seances-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9375rem;
+}
+
+.seances-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  min-height: 3.25rem;
+}
+
+.seances-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+}

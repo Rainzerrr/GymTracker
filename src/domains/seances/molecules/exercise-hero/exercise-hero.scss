@@ -1,0 +1,44 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.exercise-hero {
+  position: relative;
+  padding: $spacing-2xs $spacing-2xs 0;
+}
+
+// Le pratiquant repose sur le panneau juste en dessous.
+.exercise-hero--illustrated {
+  min-height: 11rem;
+}
+
+.exercise-hero__text {
+  position: relative;
+  z-index: 1;
+}
+
+.exercise-hero--illustrated .exercise-hero__text {
+  width: 52%;
+}
+
+.exercise-hero__title {
+  font-size: $font-size-3xl;
+}
+
+.exercise-hero__title--compact {
+  font-size: $font-size-2xl;
+}
+
+.exercise-hero__meta {
+  margin-top: $spacing-2xs;
+  color: $color-text-muted;
+}
+
+.exercise-hero__photo {
+  position: absolute;
+  inset: (-$spacing-xs) (-$spacing-2xs) (-$spacing-sm) 43%;
+}
+
+@media (height <= 700px) {
+  .exercise-hero--illustrated {
+    min-height: 8rem;
+  }
+}

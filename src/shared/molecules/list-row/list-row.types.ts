@@ -6,6 +6,8 @@ export type ListRowProps = {
   leading?: ReactNode
   // Simple icône à gauche, à la place d'une image
   icon?: IconName
+  // Petite ligne au-dessus du titre, par exemple le jour d'une séance prévue
+  overline?: string
   subtitle?: string
   meta?: ReactNode
   // Repère à droite (chevron, jauge), dans la zone cliquable

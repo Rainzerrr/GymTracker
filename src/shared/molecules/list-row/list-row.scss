@@ -15,7 +15,7 @@
 }
 
 .list-row--ghost {
-  background-color: $color-glass;
+  background-color: $color-glass-soft;
 }
 
 .list-row__main {
@@ -50,12 +50,14 @@
   line-height: 1.15;
 }
 
+.list-row__overline,
 .list-row__subtitle {
   color: $color-text-muted;
   font-size: $font-size-md;
   line-height: 1.25;
 }
 
+.list-row--accent .list-row__overline,
 .list-row--accent .list-row__subtitle {
   color: $color-text-soft;
 }

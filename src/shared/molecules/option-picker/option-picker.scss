@@ -1,0 +1,69 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.option-picker__header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $spacing-2xs;
+  padding: 0 $spacing-3xs;
+  font-size: $font-size-md;
+}
+
+.option-picker__label {
+  font-weight: $font-weight-semibold;
+}
+
+.option-picker__hint {
+  color: $color-text-muted;
+}
+
+.option-picker__track {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  min-width: 0;
+  border: 0;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+  touch-action: pan-y;
+}
+
+.option-picker__neighbour {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 3rem;
+  border-radius: $radius-md;
+  background-color: $color-surface-strong;
+  font-size: $font-size-base;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: 1.1;
+}
+
+.option-picker__neighbour--far {
+  flex-grow: 0.82;
+  height: $tap-target-min;
+  border-radius: $radius-sm;
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+}
+
+.option-picker__neighbour--empty {
+  visibility: hidden;
+}
+
+.option-picker__current {
+  display: grid;
+  flex: 1.35 1 0;
+  place-items: center;
+  min-width: 0;
+  height: 3.875rem;
+  border-radius: $radius-lg;
+  background-color: $color-accent;
+  font-size: $font-size-2xl;
+  letter-spacing: $letter-spacing-heading;
+  white-space: nowrap;
+}
+
+.option-picker__current--long {
+  font-size: $font-size-lg;
+}
