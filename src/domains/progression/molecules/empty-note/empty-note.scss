@@ -1,0 +1,26 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.empty-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-xxl $spacing-xl;
+  border-radius: $radius-2xl;
+  background-color: $color-glass;
+  text-align: center;
+}
+
+.empty-note__icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: $radius-pill;
+  background-color: $color-accent-wash;
+}
+
+.empty-note__text {
+  max-width: 17rem;
+  color: $color-text-muted;
+}
