@@ -1,8 +1,11 @@
 import type { ReactNode } from 'react'
+import type { IconName } from '@shared/atoms/icon'
 
 export type ListRowProps = {
   title: string
   leading?: ReactNode
+  // Simple icône à gauche, à la place d'une image
+  icon?: IconName
   subtitle?: string
   meta?: ReactNode
   // Repère à droite (chevron, jauge), dans la zone cliquable

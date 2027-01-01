@@ -23,6 +23,12 @@
   cursor: default;
 }
 
+.button--lg {
+  min-height: 4rem;
+  padding: 0 $spacing-lg;
+  font-size: $font-size-lg;
+}
+
 .button--md {
   min-height: 3.25rem;
   padding: 0 $spacing-lg;
@@ -62,4 +68,8 @@
 
 .button--dashed {
   border: 1.5px dashed $color-border-strong;
+}
+
+.button--soft {
+  background-color: $color-accent-wash;
 }

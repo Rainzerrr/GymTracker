@@ -44,3 +44,21 @@
   font-weight: $font-weight-medium;
   white-space: nowrap;
 }
+
+@media (width <= 375px) {
+  .action-button {
+    padding-right: $spacing-md;
+    font-size: $font-size-base;
+  }
+}
+
+@media (height <= 740px) {
+  .action-button {
+    min-height: 3.5rem;
+  }
+
+  .action-button__icon {
+    width: 2.625rem;
+    height: 2.625rem;
+  }
+}
