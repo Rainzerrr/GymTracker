@@ -13,7 +13,8 @@
     "delete": "Delete",
     "save": "Save",
     "edit": "Edit",
-    "done": "Done"
+    "done": "Done",
+    "clearSearch": "Clear search"
   },
   "navigation": {
     "home": "Home",

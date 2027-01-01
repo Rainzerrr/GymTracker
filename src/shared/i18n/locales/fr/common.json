@@ -13,7 +13,8 @@
     "delete": "Supprimer",
     "save": "Enregistrer",
     "edit": "Modifier",
-    "done": "Terminé"
+    "done": "Terminé",
+    "clearSearch": "Effacer la recherche"
   },
   "navigation": {
     "home": "Accueil",
