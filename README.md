@@ -7,7 +7,7 @@ Application web mobile first (React + TypeScript + Vite).
 - React 19 (React Compiler activé) + TypeScript
 - Vite 8
 - React Router (mode data router)
-- react-i18next (textes en `fr`, aucun texte en dur dans les composants)
+- react-i18next (français et anglais, aucun texte en dur dans les composants)
 - Sass (pas de CSS Modules, pas de nesting, nommage BEM)
 - Oxlint (JS/TS) + Stylelint (SCSS/BEM) + Prettier
 
@@ -39,7 +39,13 @@ Les photos sources (JPEG) vivent dans `assets-src/images` ; l'app ne sert que le
 remplacé une photo source, lancer `npm run optimize:images`.
 
 L'onboarding (`src/domains/onboarding`) s'ouvre tout seul au premier lancement, une fois le splash
-terminé, puis se rouvre depuis le profil (rubrique « Onboarding »).
+terminé, puis se rouvre depuis le profil (« Revoir la présentation »).
+
+La langue suit le téléphone au premier lancement, puis se change dans les réglages. Chaque domaine a ses
+`translations/fr.json` et `en.json` ; un test vérifie qu'ils ont les mêmes clés et les mêmes variables.
+
+Une séance commencée vit dans `src/domains/seance-active/utils/live-session` : des fonctions pures
+(valider, corriger, remplacer, déplacer…) appliquées à un seul état, sauvegardé à chaque action.
 
 Règles à respecter (voir `instructions.md`) :
 

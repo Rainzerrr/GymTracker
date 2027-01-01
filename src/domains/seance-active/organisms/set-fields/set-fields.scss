@@ -1,0 +1,13 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.set-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+@media (height <= 740px) {
+  .set-fields {
+    gap: $spacing-2xs;
+  }
+}

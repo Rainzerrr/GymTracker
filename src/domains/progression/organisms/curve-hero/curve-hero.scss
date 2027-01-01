@@ -1,0 +1,52 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.curve-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.625rem 0 $spacing-sm;
+}
+
+.curve-hero--illustrated {
+  min-height: 11.625rem;
+}
+
+// Le pratiquant monte à hauteur du bouton retour et passe derrière le panneau du dessous. La
+// découpe évite qu'il dépasse à droite de ce panneau.
+.curve-hero__photo {
+  position: absolute;
+  top: -1.5rem;
+  right: -0.5rem;
+  bottom: -1.875rem;
+  width: 12.5rem;
+  clip-path: polygon(
+    -2rem -2rem,
+    calc(100% + 0.5rem) -2rem,
+    calc(100% + 0.5rem) calc(100% - 1.875rem),
+    calc(100% - 2rem) calc(100% - 1.875rem),
+    calc(100% - 2rem) 100%,
+    -2rem 100%
+  );
+}
+
+.curve-hero__title {
+  position: relative;
+  padding-left: $spacing-2xs;
+  font-size: 2.375rem;
+  line-height: 1;
+}
+
+// Un mot long déborde sur le fond vide de la photo plutôt que d'être coupé.
+.curve-hero--illustrated .curve-hero__title {
+  max-width: 44%;
+}
+
+.curve-hero__badge {
+  position: relative;
+  display: flex;
+  align-self: flex-start;
+  margin-top: auto;
+  border-radius: $radius-pill;
+  background-color: $color-surface;
+}

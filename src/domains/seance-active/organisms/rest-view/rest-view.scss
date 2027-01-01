@@ -1,0 +1,58 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.rest-view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.rest-view__stage {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+}
+
+.rest-view__clock {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-sm $spacing-xl $spacing-sm $spacing-sm;
+  border-radius: $radius-pill;
+  background-color: $color-surface;
+}
+
+.rest-view__clock-icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: $radius-pill;
+  background-color: $color-accent;
+}
+
+.rest-view__clock-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 6.5rem;
+}
+
+.rest-view__clock-label {
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+}
+
+.rest-view__clock-value {
+  font-size: 3.125rem;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-heading;
+  line-height: 1;
+}
+
+.rest-view__controls {
+  display: flex;
+  gap: $spacing-xs;
+}

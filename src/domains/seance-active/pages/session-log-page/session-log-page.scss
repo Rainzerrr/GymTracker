@@ -1,7 +1,12 @@
 @use 'shared/styles/abstracts/variables' as *;
 
-.session-log-page__list {
+.session-log-page__notice {
   display: flex;
-  flex-direction: column;
-  gap: $spacing-md;
+  align-items: center;
+  gap: $spacing-sm;
+  min-height: 3.5rem;
+  padding: 0 $spacing-lg;
+  border-radius: $radius-pill;
+  background-color: $color-accent-wash;
+  font-weight: $font-weight-medium;
 }

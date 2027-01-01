@@ -1,0 +1,38 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  height: 3.5rem;
+  padding: 0 $spacing-lg;
+  border-radius: $radius-pill;
+  background-color: $color-surface;
+  color: $color-text-muted;
+}
+
+.search-field:focus-within {
+  outline: 2px solid $color-accent-strong;
+}
+
+.search-field__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: none;
+  color: $color-text;
+  font-weight: $font-weight-medium;
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+.search-field__input::placeholder {
+  color: $color-text-muted;
+  opacity: 1;
+}
+
+.search-field__input::-webkit-search-cancel-button {
+  display: none;
+}

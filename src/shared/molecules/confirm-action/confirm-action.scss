@@ -4,23 +4,18 @@
   display: flex;
   flex-direction: column;
   gap: $spacing-sm;
-  border-radius: $radius-lg;
-  border: 1px solid $color-danger-wash;
   padding: $spacing-md;
+  border-radius: $radius-xl;
+  background-color: $color-danger-wash;
+  scroll-margin-bottom: $spacing-lg;
 }
 
 .confirm-action__warning {
-  margin: 0;
   color: $color-text-soft;
-  font-size: $font-size-sm;
+  font-size: $font-size-md;
 }
 
 .confirm-action__actions {
   display: flex;
-  gap: $spacing-sm;
-}
-
-.confirm-action__actions .button--outline,
-.confirm-action__actions .button--danger {
-  padding: 0.6875rem 0;
+  gap: $spacing-xs;
 }

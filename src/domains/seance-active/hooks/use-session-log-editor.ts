@@ -1,130 +1,87 @@
 import { useState } from 'react'
-import { getLibraryExercise } from '@domains/seances/hooks/use-exercise-library'
 import { useSessions } from '@domains/seances/hooks/use-sessions'
-import { isBodyweightEquipment } from '@domains/seances/utils/is-bodyweight-equipment'
-import { estimateSessionMinutes } from '@domains/seances/utils/estimate-session-duration'
-import { parseRestSeconds } from '@domains/seances/utils/parse-rest-seconds'
-import { parseSetCount } from '@domains/seances/utils/parse-set-count'
-import type { LibraryExercise } from '@domains/seances/types/library-exercise'
-import { useSessionLog } from './use-session-log'
+import type { SessionExercise } from '@domains/seances/types/session-exercise'
+import { getSessionMinutes } from '@domains/seances/utils/session-duration'
+import { buildEditableExercises } from '../utils/build-editable-exercises'
 import { buildLoggedExercises } from '../utils/build-logged-exercises'
+import { findLastEntry } from '../utils/session-entries'
+import { useEditableExercises } from './use-editable-exercises'
+import { useExerciseHistory } from './use-exercise-history'
+import { useSessionLog } from './use-session-log'
 
-type EditableSet = { weight: number; reps: number }
+const parseDate = (dateIso: string | undefined) => {
+  const date = dateIso ? new Date(dateIso) : new Date()
 
-export const useSessionLogEditor = (sessionId: string | undefined, dateIso: string | undefined) => {
+  return Number.isNaN(date.getTime()) ? new Date() : date
+}
+
+const isFuture = (date: Date) => {
+  const endOfToday = new Date()
+  endOfToday.setHours(23, 59, 59, 999)
+
+  return date > endOfToday
+}
+
+type LogTarget = {
+  sessionId: string | undefined
+  dateIso: string | undefined
+  // Séance précise de l'historique, quand il peut y en avoir plusieurs le même jour
+  entryId: string | undefined
+}
+
+/**
+ * Corrige une séance enregistrée, ou saisit après coup une séance oubliée. Dans le second cas, tout
+ * est prérempli avec la dernière fois.
+ */
+export const useSessionLogEditor = ({ sessionId, dateIso, entryId }: LogTarget) => {
   const { getSession } = useSessions()
-  const { getEntryForDate, upsertSessionLogForDate } = useSessionLog()
+  const { sessionLog, getEntry, getEntryForDate, addSessionLogForDate, updateSessionLogEntry } =
+    useSessionLog()
+  const { lastSetsFor, prefillFor } = useExerciseHistory()
 
-  const session = sessionId ? getSession(sessionId) : undefined
-  const parsedDate = dateIso ? new Date(dateIso) : new Date()
-  const date = Number.isNaN(parsedDate.getTime()) ? new Date() : parsedDate
-  const existingEntry = getEntryForDate(date)
+  const program = sessionId ? getSession(sessionId) : undefined
+  const requestedDate = parseDate(dateIso)
+  const entry = entryId ? getEntry(entryId) : getEntryForDate(requestedDate)
+  const date = entry ? new Date(entry.completedAt) : requestedDate
 
-  const todayMidnight = new Date()
-  todayMidnight.setHours(0, 0, 0, 0)
-  const isFutureDate = date.getTime() > todayMidnight.getTime()
-
-  const baseTemplates = (session?.exercises ?? []).map((exercise) => {
-    const libraryExercise = getLibraryExercise(exercise.libraryExerciseId)
-    const setCount = parseSetCount(exercise.targetLabel)
-    const isBodyweight = libraryExercise ? isBodyweightEquipment(libraryExercise.equipment) : false
-    const loggedExercise = existingEntry?.exercises.find(
-      (candidate) => candidate.libraryExerciseId === exercise.libraryExerciseId,
-    )
-    const loggedSets = loggedExercise?.sets
-
-    return {
-      libraryExerciseId: exercise.libraryExerciseId,
-      name: exercise.name,
-      thumbnailUrl: exercise.thumbnailUrl,
-      muscleGroup: libraryExercise?.muscleGroup,
-      // L'édition ne touche pas aux notes saisies pendant la séance.
-      note: loggedExercise?.note,
-      isBodyweight,
-      initialSets: Array.from({ length: setCount }, (_unused, index): EditableSet => ({
-        weight: loggedSets?.[index]?.weight ?? 0,
-        reps: loggedSets?.[index]?.reps ?? 0,
-      })),
-    }
+  const previousFor = (exercise: SessionExercise) => ({
+    lastSets: lastSetsFor(exercise.libraryExerciseId) ?? [],
+    prefill: prefillFor(exercise),
   })
-
-  const [setsByExercise, setSetsByExercise] = useState<EditableSet[][]>(() =>
-    baseTemplates.map((exercise) => exercise.initialSets),
+  const [initialExercises] = useState(() =>
+    buildEditableExercises(program?.exercises ?? [], entry?.exercises, previousFor),
   )
-  // Une séance déjà entamée peut viser le mauvais exercice : on ne touche qu'à son
-  // identité, les séries déjà saisies (indexées par position) restent intactes.
-  const [exerciseOverrides, setExerciseOverrides] = useState<Record<number, LibraryExercise>>({})
-
-  const exerciseTemplates = baseTemplates.map((template, index) => {
-    const override = exerciseOverrides[index]
-
-    if (!override) {
-      return template
-    }
-
-    return {
-      ...template,
-      libraryExerciseId: override.id,
-      name: override.name,
-      thumbnailUrl: override.thumbnailUrl,
-      muscleGroup: override.muscleGroup,
-      isBodyweight: isBodyweightEquipment(override.equipment),
-    }
-  })
-
-  const swapExercise = (index: number, exercise: LibraryExercise) => {
-    setExerciseOverrides((current) => ({ ...current, [index]: exercise }))
-  }
-
-  const updateSet = (
-    exerciseIndex: number,
-    setIndex: number,
-    field: keyof EditableSet,
-    value: number,
-  ) => {
-    setSetsByExercise((current) =>
-      current.map((sets, index) =>
-        index === exerciseIndex
-          ? sets.map((set, setPosition) =>
-              setPosition === setIndex ? { ...set, [field]: value } : set,
-            )
-          : sets,
-      ),
-    )
-  }
+  const editor = useEditableExercises(initialExercises, prefillFor)
 
   const save = () => {
-    if (!session || isFutureDate) {
+    const exercises = buildLoggedExercises(
+      editor.exercises,
+      editor.exercises.map(({ sets }) => sets),
+    )
+
+    if (entry) {
+      updateSessionLogEntry(entry.id, { exercises })
       return
     }
 
-    const finalSetsByExercise = setsByExercise.map((sets) =>
-      sets.map((set) => ({ ...set, rir: null })),
-    )
-    const loggedExercises = buildLoggedExercises(exerciseTemplates, finalSetsByExercise)
-
-    upsertSessionLogForDate(date, {
-      sessionName: session.name,
-      imageUrl: session.imageUrl,
-      durationMinutes: estimateSessionMinutes(
-        session.exercises.map((exercise) => ({
-          setCount: parseSetCount(exercise.targetLabel),
-          restSeconds: parseRestSeconds(exercise.restLabel),
-        })),
-      ),
-      exercises: loggedExercises,
-    })
+    if (program) {
+      addSessionLogForDate(date, {
+        sessionId: program.id,
+        sessionName: program.name,
+        imageUrl: program.imageUrl,
+        durationMinutes: getSessionMinutes(program.exercises, findLastEntry(sessionLog, program)),
+        exercises,
+      })
+    }
   }
 
   return {
-    session,
-    isFutureDate,
-    exercises: exerciseTemplates.map((exercise, index) => ({
-      ...exercise,
-      sets: setsByExercise[index],
-    })),
-    updateSet,
-    swapExercise,
+    name: entry?.sessionName ?? program?.name,
+    date,
+    isRecorded: entry !== undefined,
+    canEdit: !isFuture(date) && (entry !== undefined || program !== undefined),
+    canSave: editor.exercises.some(({ sets }) => sets.length > 0),
+    editor,
     save,
   }
 }

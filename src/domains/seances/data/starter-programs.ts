@@ -6,7 +6,7 @@ export type StarterExercise = {
 }
 
 export type StarterSession = {
-  name: string
+  id: 'push' | 'pull' | 'legs'
   focusLabel: string
   exercises: StarterExercise[]
 }
@@ -22,7 +22,7 @@ export const DEFAULT_STARTER_REST_LABEL = 'repos 90s'
 export const STARTER_PROGRAM: StarterProgram = {
   sessions: [
     {
-      name: 'Push',
+      id: 'push',
       focusLabel: 'Push',
       exercises: [
         { libraryExerciseId: 'developpe-couche-barre', targetLabel: '3 × 6-10' },
@@ -32,7 +32,7 @@ export const STARTER_PROGRAM: StarterProgram = {
       ],
     },
     {
-      name: 'Pull',
+      id: 'pull',
       focusLabel: 'Pull',
       exercises: [
         { libraryExerciseId: 'tirage-vertical-poulie', targetLabel: '3 × 8-12' },
@@ -42,7 +42,7 @@ export const STARTER_PROGRAM: StarterProgram = {
       ],
     },
     {
-      name: 'Jambes',
+      id: 'legs',
       focusLabel: 'Lower',
       exercises: [
         { libraryExerciseId: 'squat-barre-libre', targetLabel: '3 × 6-10' },

@@ -22,8 +22,8 @@ export default defineConfig({
         scope: '/',
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#0e0e10',
-        background_color: '#0e0e10',
+        theme_color: '#e8f1f2',
+        background_color: '#e8f1f2',
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
@@ -40,6 +40,8 @@ export default defineConfig({
         // woff2 seul : tous les navigateurs modernes le gèrent, le woff n'est qu'un repli inutile.
         // Les photos sont précachées pour que l'app reste complète en salle, sans réseau.
         globPatterns: ['**/*.{js,css,html,svg,woff2,webp}'],
+        // Anciennes photos, gardées comme source mais plus affichées : 5 Mo de moins à télécharger.
+        globIgnores: ['images/exercises/**', 'images/workouts/**'],
         runtimeCaching: [
           {
             urlPattern: ({ request }) => request.destination === 'image',

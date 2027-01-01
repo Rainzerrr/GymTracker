@@ -1,0 +1,29 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.rest-hero {
+  position: relative;
+  flex: 1;
+  min-height: 13.5rem;
+  padding-top: $spacing-sm;
+}
+
+// Les pieds passent derrière le panneau du dessous.
+.rest-hero__athlete {
+  position: absolute;
+  inset: 0 $spacing-md -3.125rem auto;
+  width: 45%;
+}
+
+.rest-hero__text {
+  position: relative;
+  max-width: 62%;
+}
+
+.rest-hero__next {
+  padding: 0 $spacing-2xs;
+  color: $color-text-muted;
+}
+
+.rest-hero__next-session {
+  display: block;
+}

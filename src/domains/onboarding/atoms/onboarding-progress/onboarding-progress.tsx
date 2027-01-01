@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { classNames } from '@shared/utils/class-names/class-names'
 import './onboarding-progress.scss'
 
 type OnboardingProgressProps = {
@@ -13,24 +14,24 @@ export const OnboardingProgress = ({ count, current, onSelect }: OnboardingProgr
   return (
     <ol className="onboarding-progress">
       {Array.from({ length: count }, (_unused, index) => {
-        const stateClass =
-          index < current
-            ? 'onboarding-progress__bar--done'
-            : index === current
-              ? 'onboarding-progress__bar--current'
-              : ''
+        const isCurrent = index === current
 
         return (
-          <li key={index} className="onboarding-progress__item">
+          <li
+            key={index}
+            className={classNames(
+              'onboarding-progress__item',
+              isCurrent && 'onboarding-progress__item--current',
+              index < current && 'onboarding-progress__item--done',
+            )}
+          >
             <button
               type="button"
               className="onboarding-progress__button"
               aria-label={t('aria.step', { current: index + 1, total: count })}
-              aria-current={index === current ? 'step' : undefined}
+              aria-current={isCurrent ? 'step' : undefined}
               onClick={() => onSelect(index)}
-            >
-              <span className={`onboarding-progress__bar ${stateClass}`} />
-            </button>
+            />
           </li>
         )
       })}

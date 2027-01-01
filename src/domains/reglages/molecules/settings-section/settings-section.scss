@@ -1,0 +1,15 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  padding-top: $spacing-2xs;
+}
+
+.settings-section__content--card {
+  overflow: hidden;
+  padding: $spacing-3xs $spacing-md;
+  border-radius: $radius-xl;
+  background-color: $color-surface;
+}

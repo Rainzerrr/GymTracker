@@ -1,0 +1,89 @@
+{
+  "streak_zero": "No workout streak yet",
+  "streak_one": "{{count}} workout in a row",
+  "streak_other": "{{count}} workouts in a row",
+  "openList": {
+    "preview": "See the exercises",
+    "week": "See my week"
+  },
+  "action": {
+    "start": "Start workout",
+    "resume": "Resume workout",
+    "view": "View workout",
+    "log": "Log this workout",
+    "preview": "See the exercises"
+  },
+  "subtitle": {
+    "planned_one": "{{day}}, {{count}} exercise",
+    "planned_other": "{{day}}, {{count}} exercises",
+    "resume": "{{day}}, in progress",
+    "done": "{{day}}, done",
+    "missed": "{{day}}, missed"
+  },
+  "stats": {
+    "minutes": "min",
+    "sets_one": "set",
+    "sets_other": "sets"
+  },
+  "dayStatus": {
+    "done": "workout done",
+    "missed": "workout missed",
+    "scheduled": "workout planned",
+    "rest": "no workout",
+    "before-start": "before the program started"
+  },
+  "week": {
+    "title": "Your week",
+    "day": "{{day}}, {{status}}"
+  },
+  "volume": {
+    "muscles": "muscles",
+    "description": "{{reached}} of {{total}} muscles have hit this week’s goal"
+  },
+  "rest": {
+    "title": "Rest",
+    "next": "Next workout:",
+    "nextSession": "{{name}}, {{day}}"
+  },
+  "welcome": {
+    "title": "Welcome",
+    "meta": "Start with a three-day Push, Pull, Legs program, or build your own workout.",
+    "installStarter": "Use this program",
+    "createSession": "Create my workout"
+  },
+  "posture": {
+    "title": "Posture routine",
+    "progress": "{{done}} of {{total}}",
+    "validate": "Mark routine as done",
+    "validated": "Done today"
+  },
+  "postureRoutine": {
+    "defaultSteps": [
+      "Scapular retractions: 2 × 10",
+      "Chest stretch: 30 s",
+      "Chin tucks: 2 × 10",
+      "Hip flexor stretch: 30 s",
+      "Cat-cow: 10 slow reps"
+    ]
+  },
+  "preview": {
+    "summary_one": "About {{duration}} min, {{count}} exercise",
+    "summary_other": "About {{duration}} min, {{count}} exercises",
+    "exercise": "{{target}}, {{rest}}",
+    "lastDone": "Last done {{when}}",
+    "neverDone": "Not done yet",
+    "firstTime": "First time on this exercise",
+    "lastSets": "Last time: {{sets}}",
+    "lastReps": "Last time: {{reps}} reps",
+    "target": {
+      "repeat": "Target: {{weight}} kg × {{reps}}",
+      "moreReps": "Target: {{weight}} kg × {{reps}}, one more rep",
+      "moreWeight": "Target: {{weight}} kg × {{reps}}, adding weight",
+      "consolidate": "Target: {{weight}} kg × {{reps}}, locking in this weight"
+    },
+    "targetReps": {
+      "repeat": "Target: {{reps}} reps",
+      "moreReps": "Target: {{reps}} reps, one more"
+    }
+  }
+}

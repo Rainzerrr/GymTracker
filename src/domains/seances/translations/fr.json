@@ -1,61 +1,58 @@
 {
   "list": {
     "title": "Mes séances",
-    "subtitle_one": "{{count}} séance active dans ton cycle",
-    "subtitle_other": "{{count}} séances actives dans ton cycle",
-    "itemSubtitle_one": "{{count}} exercice",
-    "itemSubtitle_other": "{{count}} exercices",
-    "itemSubtitleWithFocus_one": "{{focus}} · {{count}} exercice",
-    "itemSubtitleWithFocus_other": "{{focus}} · {{count}} exercices",
-    "newSession": "+ Nouvelle séance",
-    "planWeek": "Planning de la semaine",
-    "duplicate": "Dupliquer",
-    "copyName": "{{name}} (copie)",
-    "empty": "Tu n'as encore aucune séance. Crée la tienne, ou pars d'un programme Push / Pull / Jambes sur trois jours que tu pourras ensuite modifier.",
-    "installStarter": "Utiliser un programme de départ",
-    "lastDone": "faite {{when}}"
+    "add": "Ajouter ou organiser",
+    "plannedToday": "Prévue aujourd’hui",
+    "start": "Commencer",
+    "lastDone": "Faite {{when}}",
+    "neverDone": "Pas encore faite",
+    "emptyTitle": "Crée ta première séance",
+    "emptyText": "Pars d’un programme de trois séances, Push, Pull et Jambes, ou compose la tienne.",
+    "installStarter": "Utiliser le programme",
+    "createFirst": "Créer une séance"
   },
   "builder": {
-    "headerTitle": "Modifier",
-    "namePlaceholder": "Nom de la séance",
-    "subtitle_one": "{{count}} exercice",
-    "subtitle_other": "{{count}} exercices",
-    "subtitleWithFocus_one": "{{focus}} · {{count}} exercice",
-    "subtitleWithFocus_other": "{{focus}} · {{count}} exercices",
-    "exercisesLabel": "Exercices",
-    "addExercise": "+ Ajouter un exercice",
-    "save": "Enregistrer la séance",
-    "supersetLink": "Lier en superset",
-    "supersetLinked": "Superset lié",
-    "supersetGroupLabel": "Superset · {{count}} exercices"
+    "namePlaceholder": "Nouvelle séance",
+    "nameLabel": "Nom de la séance",
+    "addExercise": "Ajouter un exercice",
+    "superset": "Superset",
+    "move": "Déplacer {{name}}",
+    "hint": "Glisse pour déplacer, touche pour régler",
+    "remove": "Retirer de la séance",
+    "removed": "Tu as retiré {{name}}",
+    "undo": "Annuler"
   },
   "picker": {
     "headerTitle": "Ajouter un exercice",
     "searchPlaceholder": "Rechercher parmi {{count}} exercices",
-    "subtitle": "{{muscle}} · {{equipment}}"
+    "filtersLabel": "Filtrer par muscle",
+    "repCount_one": "{{count}} rep",
+    "repCount_other": "{{count}} reps",
+    "onDate": "le {{date}}",
+    "neverDone": "jamais fait",
+    "emptyTitle": "Aucun exercice trouvé",
+    "emptyHint": "Essaie un autre mot ou un autre muscle."
   },
   "config": {
-    "headerTitle": "Configurer",
     "sets": "Séries",
-    "objective": "Objectif",
-    "objectiveRange": "Plage de reps",
-    "objectiveMax": "Max",
-    "objectiveMaxHint": "Fais un maximum de répétitions à chaque série.",
-    "objectiveMaxLabel": "Max",
-    "repsMin": "Reps min",
-    "repsMax": "Reps max",
-    "restLabel": "Repos entre les séries",
-    "restLabelValue": "repos {{value}}",
-    "submit": "Ajouter à la séance"
+    "reps": "Reps",
+    "repsRange": "de {{min}} à {{max}}",
+    "repsLowerBound": "Reps minimum",
+    "repsUpperBound": "Reps maximum",
+    "max": "Au maximum à chaque série",
+    "rest": "Repos",
+    "restHint": "entre les séries",
+    "submit": "Ajouter à {{name}}",
+    "submitNew": "Ajouter à la séance"
   },
   "weekPlan": {
-    "headerTitle": "Assigner les séances",
-    "hint": "Tape un jour pour faire défiler : repos · libre · tes séances",
-    "restTotal": "Repos total",
-    "free": "Libre",
-    "tapToAssign": "tap pour assigner une séance",
-    "tapToChange": "tap pour changer",
-    "save": "Enregistrer le planning"
+    "title": "Ta semaine",
+    "sessions_one": "{{count}} séance",
+    "sessions_other": "{{count}} séances",
+    "restDays_one": "{{count}} jour de repos ou libre",
+    "restDays_other": "{{count}} jours de repos ou libres",
+    "rest": "Repos",
+    "free": "Libre"
   },
   "muscleGroups": {
     "all": "Tous",
@@ -66,5 +63,61 @@
     "epaules": "Épaules",
     "bras": "Bras",
     "abdos": "Abdos"
+  },
+  "restAmount": "repos {{duration}}",
+  "equipment": {
+    "Barre": "Barre",
+    "Barre hexagonale": "Barre hexagonale",
+    "Barre de traction": "Barre de traction",
+    "Haltères": "Haltères",
+    "Kettlebell": "Kettlebell",
+    "Lest": "Lest",
+    "Machine": "Machine",
+    "Poulie": "Poulie",
+    "Poids du corps": "Poids du corps",
+    "Roulette": "Roulette"
+  },
+  "focus": {
+    "Push": "Push",
+    "Pull": "Pull",
+    "Upper": "Haut du corps",
+    "Lower": "Bas du corps",
+    "Full Body": "Corps entier"
+  },
+  "exerciseCount_one": "{{count}} exercice",
+  "exerciseCount_other": "{{count}} exercices",
+  "minutes": "{{count}} min",
+  "place": {
+    "label": "Place dans la séance",
+    "hint": "{{position}} sur {{count}}",
+    "inSuperset": "{{position}} sur {{count}}, en superset",
+    "up": "Monter",
+    "down": "Descendre",
+    "linkNext": "Superset avec le suivant",
+    "linkPrevious": "Superset avec le précédent",
+    "leaveSuperset": "Sortir du superset"
+  },
+  "leave": {
+    "title": "Quitter sans enregistrer ?",
+    "message": "Tes changements ne sont pas encore enregistrés.",
+    "stay": "Continuer à modifier",
+    "discard": "Quitter sans enregistrer"
+  },
+  "menu": {
+    "create": "Nouvelle séance",
+    "plan": "Ta semaine",
+    "reorder": "Organiser les séances"
+  },
+  "order": {
+    "duplicate": "Dupliquer",
+    "copyName": "{{name}} (copie)",
+    "remove": "Supprimer la séance",
+    "removeWarning": "La séance disparaît aussi de ta semaine. Ton historique est conservé.",
+    "keep": "Garder"
+  },
+  "starter": {
+    "push": "Push",
+    "pull": "Pull",
+    "legs": "Jambes"
   }
 }

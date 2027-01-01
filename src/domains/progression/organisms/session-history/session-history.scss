@@ -1,0 +1,14 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.session-history {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+}
+
+.session-history__xp {
+  color: $color-text;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+}

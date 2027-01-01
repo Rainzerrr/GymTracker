@@ -1,0 +1,73 @@
+{
+  "aria": {
+    "carousel": "Introduction to GymTracker",
+    "step": "Step {{current}} of {{total}}"
+  },
+  "controls": {
+    "next": "Next",
+    "skip": "Skip"
+  },
+  "intro": {
+    "title": "Lift.\nProgress.\nRepeat.",
+    "text": "Log every set and watch your strength climb, workout after workout.",
+    "floats": {
+      "rank": { "value": "Gold II", "label": "Squat" },
+      "streak": { "value": "12", "label": "in a row" }
+    }
+  },
+  "ranks": {
+    "title": "A rank for every lift.",
+    "text": "From Bronze to Platinum, 12 levels based on real standards and adjusted to your weight.",
+    "floats": {
+      "platine": { "value": "Platinum I", "label": "Pull-ups" },
+      "or": { "value": "Gold I", "label": "Deadlift" },
+      "argent": { "value": "Silver III", "label": "Squat" }
+    }
+  },
+  "target": {
+    "title": "Your next weight, sorted.",
+    "text": "More reps first, then more weight. Your goal builds on your last workout.",
+    "floats": {
+      "last": { "value": "75 kg × 10", "label": "Last time" },
+      "goal": { "value": "80 kg × 6", "label": "Today" }
+    }
+  },
+  "level": {
+    "title": "Every workout counts.",
+    "text": "Earn XP, climb from Beginner to Legend and keep your run of workouts going.",
+    "floats": {
+      "level": { "value": "Veteran", "label": "Level 7" },
+      "xp": { "value": "120 XP", "label": "This workout" },
+      "streak": { "value": "12", "label": "workouts in a row" }
+    }
+  },
+  "volume": {
+    "title": "No muscle left behind.",
+    "text": "Track your weekly sets per muscle and spot what still needs work.",
+    "floats": {
+      "back": { "value": "Back", "label": "12 of 12 sets" },
+      "biceps": { "value": "Biceps", "label": "6 of 8 sets" },
+      "legs": { "value": "Quads", "label": "6 of 12 sets" }
+    }
+  },
+  "features": {
+    "title": "All you need at the gym.",
+    "text": "Supersets, notes, one-tap backup. And it all works offline.",
+    "floats": {
+      "sessions": { "value": "Workouts", "label": "Built your way" },
+      "rest": { "value": "Rest", "label": "Alert when it ends" },
+      "planning": { "value": "Schedule", "label": "Your week" },
+      "history": { "value": "History", "label": "Every set" }
+    }
+  },
+  "start": {
+    "title": "Ready to rank up?",
+    "text": "Every set brings you closer to the next rank. Your turn.",
+    "textFirst": "Start with a three-day Push / Pull / Legs program, or build your own workout.",
+    "installStarter": "Use this program",
+    "createSession": "Create my workout",
+    "later": "Later",
+    "go": "Let’s go",
+    "seeRanks": "See my ranks"
+  }
+}

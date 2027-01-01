@@ -1,110 +1,112 @@
-import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Button } from '@shared/atoms/button'
 import { BackHeader } from '@shared/molecules/back-header'
 import { PageTemplate } from '@shared/templates/page-template'
-import { useSessions } from '../../hooks/use-sessions'
-import { SessionBuilderForm } from '../../organisms/session-builder-form'
-import type { SessionExercise } from '../../types/session-exercise'
-import type { SessionDraft } from '../../types/workout-session'
-import { generateSessionName } from '../../utils/generate-session-name'
+import { useGoBack } from '@shared/hooks/use-go-back'
+import { useLeaveGuard } from '../../hooks/use-leave-guard'
+import { useSessionBuilder } from '../../hooks/use-session-builder'
+import { NEW_SESSION_ID } from '../../hooks/use-session-draft'
+import { SessionNameField } from '../../molecules/session-name-field'
+import { ExerciseSettingsSheet } from '../../organisms/exercise-settings-sheet'
+import { LeaveConfirmSheet } from '../../organisms/leave-confirm-sheet'
+import { SessionExerciseList } from '../../organisms/session-exercise-list'
+import { SessionBuilderFooter } from './session-builder-footer'
+import { SessionSummary } from './session-summary'
+import './session-builder-page.scss'
 
-const EMPTY_DRAFT: SessionDraft = { name: '', focusLabel: '', imageUrl: '', exercises: [] }
+const PICKER_PATH = '/seances/exercices'
 
 export const SessionBuilderPage = () => {
-  const { sessionId } = useParams<{ sessionId: string }>()
+  const { sessionId = NEW_SESSION_ID } = useParams<{ sessionId: string }>()
   const navigate = useNavigate()
-  const location = useLocation()
+  const goBack = useGoBack('/seances')
   const { t } = useTranslation('seances')
-  const { sessions, getSession, createSession, updateSession } = useSessions()
+  const { t: tCommon } = useTranslation('common')
+  const builder = useSessionBuilder(sessionId)
+  const { draft, isDirty, openExerciseIndex } = builder
+  const guard = useLeaveGuard({ isDirty, allowedPathPrefix: PICKER_PATH })
+  const canSave = draft.name.trim() !== '' || draft.exercises.length > 0
 
-  const isNew = sessionId === 'nouvelle'
-  const existingSession = !isNew ? getSession(sessionId!) : undefined
-  const otherSessions = sessions.filter((session) => session.id !== sessionId)
-
-  const [draft, setDraft] = useState<SessionDraft>(() => {
-    const relayedDraft = (location.state as { draft?: SessionDraft } | null)?.draft
-    if (relayedDraft) {
-      const generated = generateSessionName(relayedDraft.exercises, otherSessions)
-      return generated ? { ...relayedDraft, ...generated } : relayedDraft
-    }
-    if (existingSession) {
-      const { name, focusLabel, imageUrl, exercises } = existingSession
-      return { name, focusLabel, imageUrl, exercises }
-    }
-    return EMPTY_DRAFT
-  })
-
-  useEffect(() => {
-    if (!isNew && !existingSession) {
-      navigate('/seances', { replace: true })
-    }
-  }, [isNew, existingSession, navigate])
-
-  const handleExerciseTargetChange = (exerciseId: string, value: string) => {
-    setDraft((current) => ({
-      ...current,
-      exercises: current.exercises.map((exercise) =>
-        exercise.id === exerciseId ? { ...exercise, targetLabel: value } : exercise,
-      ),
-    }))
-  }
-
-  const handleExerciseRemove = (exerciseId: string) => {
-    setDraft((current) => {
-      const exercises = current.exercises.filter((exercise) => exercise.id !== exerciseId)
-      const generated = generateSessionName(exercises, otherSessions)
-      return { ...current, ...generated, exercises }
-    })
-  }
-
-  const handleToggleSuperset = (exerciseId: string) => {
-    setDraft((current) => ({
-      ...current,
-      exercises: current.exercises.map((exercise) =>
-        exercise.id === exerciseId
-          ? { ...exercise, linkedToNext: !exercise.linkedToNext }
-          : exercise,
-      ),
-    }))
-  }
-
-  const handleReorderExercises = (exercises: SessionExercise[]) => {
-    setDraft((current) => ({
-      ...current,
-      exercises: exercises.map((exercise) => ({ ...exercise, linkedToNext: false })),
-    }))
-  }
-
-  const handleAddExercise = () => {
-    navigate('/seances/exercices', { state: { returnTo: sessionId, draft } })
+  if (!builder.exists) {
+    return <Navigate to="/seances" replace />
   }
 
   const handleSave = () => {
-    if (isNew) {
-      const created = createSession(draft)
-      navigate(`/seances/${created.id}`, { replace: true })
+    if (!guard.release()) {
       return
     }
 
-    updateSession(sessionId!, draft)
-    navigate('/seances')
+    builder.save()
+
+    if (builder.isNew) {
+      void navigate('/seances', { replace: true })
+    } else {
+      goBack()
+    }
+  }
+
+  const handleSaveAndLeave = () => {
+    builder.save()
+    guard.leave()
+  }
+
+  const handleDiscard = () => {
+    builder.discard()
+    guard.leave()
   }
 
   return (
     <PageTemplate
-      header={<BackHeader title={t('builder.headerTitle')} onBack={() => navigate('/seances')} />}
+      header={
+        <BackHeader
+          onBack={goBack}
+          action={
+            <Button label={tCommon('actions.save')} disabled={!canSave} onClick={handleSave} />
+          }
+        />
+      }
+      footer={
+        <SessionBuilderFooter
+          removedExercise={builder.removedExercise}
+          hasExercises={draft.exercises.length > 0}
+          onUndo={builder.undoRemoval}
+        />
+      }
     >
-      <SessionBuilderForm
-        draft={draft}
-        onNameChange={(value) => setDraft((current) => ({ ...current, name: value }))}
-        onExerciseTargetChange={handleExerciseTargetChange}
-        onExerciseRemove={handleExerciseRemove}
-        onToggleSuperset={handleToggleSuperset}
-        onReorderExercises={handleReorderExercises}
-        onAddExercise={handleAddExercise}
-        onSave={handleSave}
+      <div className="session-builder-page">
+        <SessionNameField name={draft.name} onChange={builder.setName} />
+        <SessionSummary sessionId={sessionId} draft={draft} isDirty={isDirty} />
+      </div>
+      <SessionExerciseList
+        exercises={draft.exercises}
+        onReorder={builder.setExercises}
+        onSelect={builder.openExercise}
       />
+      <Button
+        label={t('builder.addExercise')}
+        icon="plus"
+        variant="dashed"
+        fullWidth
+        onClick={() => void navigate(PICKER_PATH, { state: { returnTo: sessionId } })}
+      />
+      {openExerciseIndex !== -1 && (
+        <ExerciseSettingsSheet
+          exercises={draft.exercises}
+          exerciseIndex={openExerciseIndex}
+          onChange={builder.setExercises}
+          onRemove={builder.removeOpenExercise}
+          onClose={builder.closeExercise}
+        />
+      )}
+      {guard.isBlocked && (
+        <LeaveConfirmSheet
+          canSave={canSave}
+          onSave={handleSaveAndLeave}
+          onDiscard={handleDiscard}
+          onStay={guard.stay}
+        />
+      )}
     </PageTemplate>
   )
 }

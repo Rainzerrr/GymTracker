@@ -1,0 +1,13 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.backup-sheet__error {
+  padding: 0 $spacing-xs;
+  color: $color-danger;
+  font-size: $font-size-md;
+}
+
+.backup-sheet__member-since {
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+  text-align: center;
+}

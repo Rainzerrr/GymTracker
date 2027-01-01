@@ -1,0 +1,19 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+// On ne coupe que le bas : l'ombre du pratiquant déborde librement sur les autres côtés.
+.athlete-bust {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(-2rem -2rem 0);
+  pointer-events: none;
+}
+
+// La marge automatique pose l'image en bas, et s'annule quand l'image dépasse le cadre.
+.athlete-bust__image {
+  flex: none;
+  width: 100%;
+  margin-top: auto;
+  filter: $shadow-athlete;
+}

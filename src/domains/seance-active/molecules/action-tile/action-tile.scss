@@ -1,0 +1,33 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.action-tile {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+  min-width: 0;
+  height: 5.5rem;
+  border-radius: 1.5rem;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.action-tile--accent {
+  background-color: $color-accent;
+}
+
+.action-tile--quiet {
+  background-color: $color-surface-quiet;
+}
+
+.action-tile--danger {
+  background-color: $color-surface-quiet;
+  color: $color-danger;
+}
+
+.action-tile:disabled {
+  opacity: 0.4;
+}

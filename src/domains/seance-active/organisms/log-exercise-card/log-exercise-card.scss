@@ -1,0 +1,77 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.log-exercise-card {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding: 0.625rem;
+  border-radius: 1.75rem;
+  background-color: $color-surface;
+}
+
+.log-exercise-card__header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.log-exercise-card__name {
+  flex: 1;
+  font-size: $font-size-lg;
+  letter-spacing: $letter-spacing-tight;
+  line-height: 1.15;
+}
+
+.log-exercise-card__row {
+  display: flex;
+  align-items: flex-end;
+  gap: $spacing-2xs;
+}
+
+// Au-delà d'une ligne, les séries passent à la suivante, bien alignées.
+.log-exercise-card__sets {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+  gap: $spacing-2xs;
+  list-style: none;
+}
+
+.log-exercise-card__set {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-3xs;
+  width: 100%;
+  height: 3.375rem;
+  padding: 0 $spacing-xs;
+  border-radius: 1.125rem;
+  background-color: $color-surface-quiet;
+}
+
+.log-exercise-card__value {
+  font-size: 1.0625rem;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+  white-space: nowrap;
+}
+
+.log-exercise-card__rir {
+  color: $color-text-muted;
+  font-size: $font-size-xs;
+}
+
+.log-exercise-card__rir:empty {
+  display: none;
+}
+
+.log-exercise-card__add {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: $tap-target-min;
+  height: 3.375rem;
+  border: 1.5px dashed $color-border-strong;
+  border-radius: 1.125rem;
+}

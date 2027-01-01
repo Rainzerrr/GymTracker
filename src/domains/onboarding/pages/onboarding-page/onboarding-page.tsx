@@ -1,13 +1,15 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { Button } from '@shared/atoms/button'
 import { useSessions } from '@domains/seances/hooks/use-sessions'
 import { useStarterProgram } from '@domains/seances/hooks/use-starter-program'
+import { ActionButton } from '@shared/molecules/action-button'
 import { OnboardingProgress } from '../../atoms/onboarding-progress'
 import { ONBOARDING_STEPS } from '../../data/onboarding-steps'
 import { useOnboardingCarousel } from '../../hooks/use-onboarding-carousel'
 import { useOnboardingStatus } from '../../hooks/use-onboarding-status'
+import { OnboardingPanel } from '../../organisms/onboarding-panel'
 import { OnboardingStage } from '../../organisms/onboarding-stage'
+import { OnboardingStartActions } from '../../organisms/onboarding-start-actions'
 import './onboarding-page.scss'
 
 export const OnboardingPage = () => {
@@ -19,32 +21,39 @@ export const OnboardingPage = () => {
   const carousel = useOnboardingCarousel(ONBOARDING_STEPS.length)
 
   const step = ONBOARDING_STEPS[carousel.index]
+  const hasNoSessions = sessions.length === 0
+  const isFirstLaunchEnd = carousel.isLast && hasNoSessions
+  const text = t(isFirstLaunchEnd ? 'start.textFirst' : `${step.id}.text`)
 
   // Toute sortie (passer, terminer, action finale) compte comme « vu ».
-  const leaveTo = (destination: string) => {
-    markSeen()
-    navigate(destination, { replace: true })
-  }
+  const leaveTo = (destination: string, prepare?: () => void) =>
+    carousel.runUnlessDoubleTap(() => {
+      prepare?.()
+      markSeen()
+      navigate(destination, { replace: true })
+    })
 
   const startProps = {
-    hasNoSessions: sessions.length === 0,
-    onInstallStarter: () => {
-      installStarterProgram()
-      leaveTo('/')
-    },
+    hasNoSessions,
+    onInstallStarter: () => leaveTo('/', installStarterProgram),
     onCreateSession: () => leaveTo('/seances/nouvelle'),
     onSeeRanks: () => leaveTo('/progression/rangs'),
     onFinish: () => leaveTo('/'),
   }
 
+  const actions = carousel.isLast ? (
+    <OnboardingStartActions {...startProps} />
+  ) : (
+    <ActionButton label={t('controls.next')} icon="right" onClick={carousel.next} />
+  )
+
   return (
     <section
-      className={`onboarding-page onboarding-page--${step.tone}`}
+      className="onboarding-page"
       aria-roledescription="carousel"
       aria-label={t('aria.carousel')}
       {...carousel.swipeHandlers}
     >
-      <span className="onboarding-page__glow" aria-hidden="true" />
       <header className="onboarding-page__top">
         <OnboardingProgress
           count={ONBOARDING_STEPS.length}
@@ -58,13 +67,13 @@ export const OnboardingPage = () => {
         )}
       </header>
       <div className="onboarding-page__stage">
-        <OnboardingStage stepId={step.id} direction={carousel.direction} startProps={startProps} />
+        <OnboardingStage step={step} direction={carousel.direction} />
       </div>
-      {!carousel.isLast && (
-        <footer className="onboarding-page__footer">
-          <Button label={t('controls.next')} variant="accent" fullWidth onClick={carousel.next} />
-        </footer>
-      )}
+      <div className="onboarding-page__panel">
+        <OnboardingPanel title={t(`${step.id}.title`)} text={text}>
+          {actions}
+        </OnboardingPanel>
+      </div>
     </section>
   )
 }

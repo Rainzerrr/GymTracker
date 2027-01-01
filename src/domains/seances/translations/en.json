@@ -1,0 +1,123 @@
+{
+  "restAmount": "{{duration}} rest",
+  "muscleGroups": {
+    "all": "All",
+    "quadriceps": "Quads",
+    "ischios": "Hamstrings and glutes",
+    "dos": "Back",
+    "pectoraux": "Chest",
+    "epaules": "Shoulders",
+    "bras": "Arms",
+    "abdos": "Abs"
+  },
+  "equipment": {
+    "Barre": "Barbell",
+    "Barre hexagonale": "Trap bar",
+    "Barre de traction": "Pull-up bar",
+    "Haltères": "Dumbbells",
+    "Kettlebell": "Kettlebell",
+    "Lest": "Added weight",
+    "Machine": "Machine",
+    "Poulie": "Cable",
+    "Poids du corps": "Bodyweight",
+    "Roulette": "Ab wheel"
+  },
+  "focus": {
+    "Push": "Push",
+    "Pull": "Pull",
+    "Upper": "Upper body",
+    "Lower": "Lower body",
+    "Full Body": "Full body"
+  },
+  "picker": {
+    "headerTitle": "Add an exercise",
+    "searchPlaceholder": "Search {{count}} exercises",
+    "filtersLabel": "Filter by muscle",
+    "repCount_one": "{{count}} rep",
+    "repCount_other": "{{count}} reps",
+    "onDate": "on {{date}}",
+    "neverDone": "never done",
+    "emptyTitle": "No exercises found",
+    "emptyHint": "Try another word or another muscle."
+  },
+  "exerciseCount_one": "{{count}} exercise",
+  "exerciseCount_other": "{{count}} exercises",
+  "minutes": "{{count}} min",
+  "builder": {
+    "namePlaceholder": "New workout",
+    "nameLabel": "Workout name",
+    "addExercise": "Add an exercise",
+    "superset": "Superset",
+    "move": "Move {{name}}",
+    "hint": "Drag to move, tap to adjust",
+    "remove": "Remove from workout",
+    "removed": "Removed {{name}}",
+    "undo": "Undo"
+  },
+  "place": {
+    "label": "Position in workout",
+    "hint": "{{position}} of {{count}}",
+    "inSuperset": "{{position}} of {{count}}, in a superset",
+    "up": "Move up",
+    "down": "Move down",
+    "linkNext": "Superset with the next one",
+    "linkPrevious": "Superset with the one before",
+    "leaveSuperset": "Leave superset"
+  },
+  "leave": {
+    "title": "Leave without saving?",
+    "message": "Your changes haven’t been saved yet.",
+    "stay": "Keep editing",
+    "discard": "Leave without saving"
+  },
+  "config": {
+    "sets": "Sets",
+    "reps": "Reps",
+    "repsRange": "{{min}} to {{max}}",
+    "repsLowerBound": "Minimum reps",
+    "repsUpperBound": "Maximum reps",
+    "max": "Go to max on every set",
+    "rest": "Rest",
+    "restHint": "between sets",
+    "submit": "Add to {{name}}",
+    "submitNew": "Add to workout"
+  },
+  "list": {
+    "title": "My workouts",
+    "add": "Add or organize",
+    "plannedToday": "Planned for today",
+    "start": "Start",
+    "lastDone": "Done {{when}}",
+    "neverDone": "Not done yet",
+    "emptyTitle": "Create your first workout",
+    "emptyText": "Start from a three-day program, Push, Pull and Legs, or build your own.",
+    "installStarter": "Use the program",
+    "createFirst": "Create a workout"
+  },
+  "menu": {
+    "create": "New workout",
+    "plan": "Your week",
+    "reorder": "Organize workouts"
+  },
+  "order": {
+    "duplicate": "Duplicate",
+    "copyName": "{{name}} (copy)",
+    "remove": "Delete workout",
+    "removeWarning": "It will also leave your week. Your history is kept.",
+    "keep": "Keep"
+  },
+  "weekPlan": {
+    "title": "Your week",
+    "sessions_one": "{{count}} workout",
+    "sessions_other": "{{count}} workouts",
+    "restDays_one": "{{count}} rest or open day",
+    "restDays_other": "{{count}} rest or open days",
+    "rest": "Rest",
+    "free": "Open"
+  },
+  "starter": {
+    "push": "Push",
+    "pull": "Pull",
+    "legs": "Legs"
+  }
+}

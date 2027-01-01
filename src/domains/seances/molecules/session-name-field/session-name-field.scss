@@ -1,0 +1,34 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+// Le texte invisible et le champ partagent la même case : le premier donne sa hauteur au second.
+.session-name-field {
+  display: grid;
+  font-size: $font-size-4xl;
+}
+
+.session-name-field__sizer,
+.session-name-field__input {
+  grid-area: 1 / 1;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.session-name-field__sizer {
+  min-height: $tap-target-min;
+  visibility: hidden;
+}
+
+.session-name-field__input {
+  width: 100%;
+  overflow: hidden;
+  border: 0;
+  outline: none;
+  background: none;
+  letter-spacing: inherit;
+  resize: none;
+}
+
+.session-name-field__input::placeholder {
+  color: $color-text-dim;
+  opacity: 1;
+}

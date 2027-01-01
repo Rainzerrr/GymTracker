@@ -1,0 +1,24 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.program-proposal {
+  padding: $spacing-md;
+  border-radius: $radius-xl;
+  background-color: $color-surface;
+}
+
+.program-proposal__title {
+  font-size: 1.0625rem;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.program-proposal__changes {
+  margin-top: $spacing-3xs;
+  color: $color-text-muted;
+  font-size: $font-size-md;
+}
+
+.program-proposal__actions {
+  display: flex;
+  gap: $spacing-xs;
+  margin-top: $spacing-sm;
+}

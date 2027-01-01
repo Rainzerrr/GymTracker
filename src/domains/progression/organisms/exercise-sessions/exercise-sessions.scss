@@ -1,0 +1,30 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.exercise-sessions {
+  padding: 0.25rem 1.125rem;
+  border-radius: $radius-xl;
+  background-color: $color-surface;
+}
+
+.exercise-sessions__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  min-height: 2.625rem;
+  padding: $spacing-2xs 0;
+}
+
+.exercise-sessions__row + .exercise-sessions__row {
+  border-top: 1.5px solid $color-border-soft;
+}
+
+.exercise-sessions__date {
+  flex: none;
+  color: $color-text-muted;
+}
+
+.exercise-sessions__sets {
+  font-weight: $font-weight-semibold;
+  text-align: right;
+}

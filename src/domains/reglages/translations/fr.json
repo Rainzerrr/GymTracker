@@ -1,25 +1,57 @@
 {
   "title": "Réglages",
-  "session": {
-    "label": "Séance",
-    "restAlert": "Alerte de fin de repos",
-    "restAlertHint": "Son et vibration quand le repos est terminé (la vibration n'est pas disponible sur iPhone).",
-    "keepScreenAwake": "Garder l'écran allumé",
-    "keepScreenAwakeHint": "Empêche la mise en veille pendant une séance.",
-    "defaultRest": "Repos par défaut"
+  "language": {
+    "label": "Langue",
+    "names": {
+      "fr": "Français",
+      "en": "English"
+    }
   },
-  "volume": {
-    "label": "Objectifs de volume",
-    "hint": "Séries effectives par semaine et par muscle (une série indirecte compte pour une demie).",
-    "reset": "Rétablir les objectifs par défaut"
+  "session": {
+    "label": "Pendant la séance",
+    "autoStartRest": "Lancer le repos tout seul",
+    "autoStartRestHint": "Dès qu’une série est validée",
+    "restAlert": "Alerte de fin de repos",
+    "restAlertHint": "Son, et vibration hors iPhone",
+    "keepScreenAwake": "Garder l’écran allumé"
+  },
+  "rest": {
+    "label": "Repos par défaut"
   },
   "posture": {
     "label": "Routine posture",
-    "enabled": "Afficher la routine sur l'accueil",
+    "enabled": "Afficher sur l’accueil",
     "stepsLabel": "Étapes",
-    "stepPlaceholder": "Décris l'étape",
-    "addStep": "Ajouter une étape",
-    "newStepPlaceholder": "Nouvelle étape",
-    "reset": "Rétablir les étapes par défaut"
+    "stepsCount_one": "{{count}} étape",
+    "stepsCount_other": "{{count}} étapes",
+    "stepsHint": "Touche une étape pour la modifier.",
+    "stepName": "Étape {{number}}",
+    "stepPlaceholder": "Décris l’étape",
+    "removeStep": "Supprimer l’étape {{number}}",
+    "newStep": "Nouvelle étape",
+    "addStep": "Ajouter l’étape",
+    "reset": {
+      "trigger": "Remettre les étapes de départ",
+      "warning": "Tes étapes seront remplacées par celles de départ.",
+      "cancel": "Annuler",
+      "confirm": "Remplacer"
+    }
+  },
+  "volume": {
+    "label": "Objectifs de volume",
+    "setsPerMuscle": "Séries par muscle",
+    "summary": {
+      "large": "{{sets}} par semaine pour les gros muscles",
+      "range": "De {{min}} à {{max}} par semaine"
+    },
+    "hint": "Par semaine. Un muscle qui aide seulement compte pour une demi-série.",
+    "reset": "Remettre les objectifs de départ"
+  },
+  "resetData": {
+    "label": "Données",
+    "trigger": "Effacer toutes mes données",
+    "warning": "Tes séances, ton historique, ta progression et tes réglages seront supprimés pour de bon. Impossible de revenir en arrière.",
+    "cancel": "Annuler",
+    "confirm": "Tout effacer"
   }
 }

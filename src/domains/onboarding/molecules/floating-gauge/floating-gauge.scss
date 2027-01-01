@@ -1,0 +1,33 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.floating-gauge {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-3xs $spacing-md $spacing-3xs $spacing-3xs;
+  border-radius: $radius-pill;
+  background-color: $color-glass;
+  backdrop-filter: blur(12px);
+}
+
+.floating-gauge__ring {
+  border-radius: $radius-pill;
+  background-color: $color-surface;
+}
+
+.floating-gauge__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.floating-gauge__value {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.floating-gauge__label {
+  color: $color-text-muted;
+  font-size: $font-size-xs;
+}

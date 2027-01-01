@@ -1,0 +1,45 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.step-row {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-height: 4.5rem;
+  padding: $spacing-2xs 0.625rem $spacing-2xs $spacing-sm;
+  border-radius: $radius-xl;
+  background-color: $color-surface;
+}
+
+.step-row__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: $radius-pill;
+  background-color: $color-surface-quiet;
+}
+
+.step-row__icon--highlighted {
+  background-color: $color-accent;
+}
+
+.step-row__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.step-row__title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.step-row__subtitle {
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+  line-height: 1.25;
+}

@@ -1,0 +1,54 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.posture-step-field {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  min-height: 3.75rem;
+  padding: $spacing-xs $spacing-xs $spacing-xs $spacing-md;
+  border: 1.5px solid transparent;
+  border-radius: $radius-xl;
+  background-color: $color-surface;
+}
+
+.posture-step-field--new {
+  border: 1.5px dashed $color-border-strong;
+  background-color: transparent;
+}
+
+.posture-step-field:focus-within {
+  border-color: $color-accent-strong;
+}
+
+// Le champ prend la hauteur de son texte : une copie invisible de la valeur occupe la même case.
+.posture-step-field__grow {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.posture-step-field__grow::after {
+  grid-area: 1 / 1;
+  content: attr(data-value);
+  overflow-wrap: anywhere;
+  visibility: hidden;
+  white-space: pre-wrap;
+}
+
+.posture-step-field__input {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  line-height: inherit;
+  overflow-wrap: anywhere;
+  resize: none;
+}
+
+.posture-step-field__input::placeholder {
+  color: $color-text-muted;
+}

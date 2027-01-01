@@ -1,15 +1,38 @@
 @use 'shared/styles/abstracts/variables' as *;
 
 .thumbnail {
-  display: block;
-  flex-shrink: 0;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: $radius-md;
-  object-fit: cover;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  background-color: $color-background;
+  color: $color-text-muted;
 }
 
-.thumbnail--placeholder {
-  border: 1.4px dashed $color-border-strong;
-  background-color: $color-surface;
+.thumbnail--md {
+  width: 4rem;
+  height: 4rem;
+  border-radius: $radius-lg;
+}
+
+.thumbnail--sm {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: $radius-md;
+}
+
+.thumbnail__image {
+  width: 100%;
+  height: 100%;
+  padding: $spacing-3xs $spacing-3xs 0;
+}
+
+.thumbnail__image--cover {
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.thumbnail__image--contain {
+  object-fit: contain;
 }

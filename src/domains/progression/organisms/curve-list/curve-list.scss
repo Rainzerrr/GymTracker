@@ -1,0 +1,14 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.curve-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+}
+
+.curve-list__value {
+  color: $color-text;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+}

@@ -1,0 +1,24 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.outline-group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  padding: 0 $spacing-2xs $spacing-2xs;
+  border-radius: $radius-2xl;
+  background-color: $color-accent-soft;
+}
+
+.outline-group__header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  padding-left: $spacing-sm;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.outline-group__handle {
+  height: $tap-target-min;
+  margin: 0 $spacing-sm 0 auto;
+}

@@ -1,15 +1,10 @@
-const LEVEL_TITLES = [
-  'Débutant',
-  'Assidu',
-  'Motivé',
-  'Discipliné',
-  'Rigoureux',
-  'Déterminé',
-  'Vétéran',
-  'Expert',
-  'Élite',
-  'Légende',
-]
+import i18n from '@shared/i18n/i18n'
+
+// Au-delà, le niveau monte encore mais garde le dernier titre
+const LAST_TITLED_LEVEL = 10
+
+const getLevelTitle = (level: number): string =>
+  i18n.t(`levels.${Math.min(level, LAST_TITLED_LEVEL)}`, { ns: 'progression' })
 
 const xpRequiredForLevel = (level: number): number => 300 + (level - 1) * 150
 
@@ -31,7 +26,7 @@ export const computeLevel = (totalXp: number): LevelResult => {
 
   return {
     level,
-    levelTitle: LEVEL_TITLES[Math.min(level, LEVEL_TITLES.length) - 1],
+    levelTitle: getLevelTitle(level),
     currentXp: remaining,
     xpToNextLevel: xpRequiredForLevel(level),
   }

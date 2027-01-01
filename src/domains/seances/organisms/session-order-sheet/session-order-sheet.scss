@@ -1,0 +1,7 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.session-order-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}

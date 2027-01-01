@@ -1,39 +1,137 @@
 @use 'shared/styles/abstracts/variables' as *;
 
+// La scène passe un peu sous le panneau, en fondu : le pratiquant semble posé derrière, même quand il
+// dépasse sur les côtés.
 .onboarding-stage {
+  position: absolute;
+  inset: (-$spacing-xs) 0 (-$spacing-lg);
+  overflow: hidden;
+  mask-image: linear-gradient($color-ink calc(100% - #{$spacing-lg}), transparent);
+  pointer-events: none;
+}
+
+// Cadre aux proportions de la photo, calé en haut : le bas est coupé par le panneau. Sur un écran
+// très haut, il s'étire et le pratiquant descend jusqu'au panneau au lieu de flotter.
+.onboarding-stage__athlete {
+  position: absolute;
+  top: 0;
   min-height: 100%;
+}
+
+.onboarding-stage__athlete--intro {
+  left: 24.5%;
+  width: 67%;
+  aspect-ratio: 334 / 732;
+}
+
+.onboarding-stage__athlete--ranks {
+  right: 0;
+  width: 70%;
+  aspect-ratio: 265 / 495;
+}
+
+.onboarding-stage__athlete--target {
+  left: 27%;
+  width: 82%;
+  aspect-ratio: 315 / 600;
+}
+
+.onboarding-stage__athlete--level {
+  right: 4%;
+  width: 62%;
+  aspect-ratio: 240 / 537;
+}
+
+.onboarding-stage__athlete--volume {
+  left: 2%;
+  width: 96%;
+  aspect-ratio: 328 / 468;
+}
+
+.onboarding-stage__athlete--features {
+  left: 14%;
+  width: 72%;
+  aspect-ratio: 231 / 487;
+}
+
+.onboarding-stage__athlete--start {
+  left: 17%;
+  width: 66%;
+  aspect-ratio: 183 / 303;
+}
+
+.onboarding-stage__float {
+  position: absolute;
+}
+
+.onboarding-stage__float--left-high,
+.onboarding-stage__float--left-middle,
+.onboarding-stage__float--left-low {
+  left: $spacing-md;
+}
+
+.onboarding-stage__float--right-high,
+.onboarding-stage__float--right-middle,
+.onboarding-stage__float--right-low {
+  right: $spacing-md;
+}
+
+// Les deux côtés sont décalés : deux repères ne se retrouvent jamais face à face.
+.onboarding-stage__float--left-high {
+  top: 12%;
+}
+
+.onboarding-stage__float--right-high {
+  top: 28%;
+}
+
+.onboarding-stage__float--left-middle {
+  top: 44%;
+}
+
+.onboarding-stage__float--right-middle {
+  top: 60%;
+}
+
+.onboarding-stage__float--left-low {
+  top: 76%;
+}
+
+.onboarding-stage__float--right-low {
+  top: 70%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .onboarding-stage--forward {
-    animation: onboarding-stage-from-right 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: onboarding-stage-from-right 0.45s $ease-out both;
   }
 
   .onboarding-stage--backward {
-    animation: onboarding-stage-from-left 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: onboarding-stage-from-left 0.45s $ease-out both;
+  }
+
+  .onboarding-stage__float {
+    animation: onboarding-stage-pop 0.5s $ease-out var(--onboarding-delay) both;
   }
 }
 
 @keyframes onboarding-stage-from-right {
-  0% {
+  from {
     opacity: 0;
     transform: translateX(2.5rem);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateX(0);
   }
 }
 
 @keyframes onboarding-stage-from-left {
-  0% {
+  from {
     opacity: 0;
     transform: translateX(-2.5rem);
   }
+}
 
-  100% {
-    opacity: 1;
-    transform: translateX(0);
+@keyframes onboarding-stage-pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.9);
   }
 }

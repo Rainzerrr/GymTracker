@@ -1,0 +1,23 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.stat-tile {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  padding: $spacing-md;
+  border-radius: $radius-xl;
+  background-color: $color-surface;
+}
+
+.stat-tile__value {
+  font-size: 1.875rem;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-heading;
+  line-height: 1;
+}
+
+.stat-tile__label {
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+}

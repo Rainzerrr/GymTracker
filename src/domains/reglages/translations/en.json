@@ -1,0 +1,57 @@
+{
+  "title": "Settings",
+  "language": {
+    "label": "Language",
+    "names": {
+      "fr": "Français",
+      "en": "English"
+    }
+  },
+  "session": {
+    "label": "During a workout",
+    "autoStartRest": "Start rest automatically",
+    "autoStartRestHint": "As soon as you log a set",
+    "restAlert": "Rest over alert",
+    "restAlertHint": "Sound, plus vibration except on iPhone",
+    "keepScreenAwake": "Keep the screen on"
+  },
+  "rest": {
+    "label": "Default rest"
+  },
+  "posture": {
+    "label": "Posture routine",
+    "enabled": "Show on the home screen",
+    "stepsLabel": "Steps",
+    "stepsCount_one": "{{count}} step",
+    "stepsCount_other": "{{count}} steps",
+    "stepsHint": "Tap a step to edit it.",
+    "stepName": "Step {{number}}",
+    "stepPlaceholder": "Describe the step",
+    "removeStep": "Delete step {{number}}",
+    "newStep": "New step",
+    "addStep": "Add step",
+    "reset": {
+      "trigger": "Restore the original steps",
+      "warning": "Your steps will be replaced by the original ones.",
+      "cancel": "Cancel",
+      "confirm": "Replace"
+    }
+  },
+  "volume": {
+    "label": "Volume goals",
+    "setsPerMuscle": "Sets per muscle",
+    "summary": {
+      "large": "{{sets}} a week for large muscles",
+      "range": "{{min}} to {{max}} a week"
+    },
+    "hint": "Per week. A muscle that only assists counts as half a set.",
+    "reset": "Restore the original goals"
+  },
+  "resetData": {
+    "label": "Data",
+    "trigger": "Erase all my data",
+    "warning": "Your workouts, history, progress and settings will be deleted for good. There is no way back.",
+    "cancel": "Cancel",
+    "confirm": "Erase everything"
+  }
+}

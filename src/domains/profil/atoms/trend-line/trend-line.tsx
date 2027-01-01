@@ -1,30 +1,26 @@
-import type { TrendLineProps } from './trend-line.types'
+import { buildTrendPath, buildTrendPoints } from '../../utils/build-trend-points'
 import './trend-line.scss'
 
-const WIDTH = 100
-const HEIGHT = 32
-const PADDING = 3
+type TrendLineProps = {
+  values: number[]
+  label: string
+}
+
+const VIEW_WIDTH = 358
+const VIEW_HEIGHT = 62
+// La courbe part du bord de la carte et s'arrête avant l'autre, sur la dernière valeur.
+const FRAME = { width: 330, top: 10, bottom: 52 }
+const MIN_SPAN_KG = 2
 
 export const TrendLine = ({ values, label }: TrendLineProps) => {
-  if (values.length < 2) {
-    return null
-  }
-
-  const min = Math.min(...values)
-  const range = Math.max(...values) - min || 1
-  const points = values
-    .map((value, index) => {
-      const x = PADDING + (index / (values.length - 1)) * (WIDTH - PADDING * 2)
-      const y = HEIGHT - PADDING - ((value - min) / range) * (HEIGHT - PADDING * 2)
-
-      return `${x.toFixed(1)},${y.toFixed(1)}`
-    })
-    .join(' ')
+  const points = buildTrendPoints(values, FRAME, MIN_SPAN_KG)
+  const last = points[points.length - 1]
 
   return (
-    <svg className="trend-line" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none">
+    <svg className="trend-line" viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}>
       <title>{label}</title>
-      <polyline className="trend-line__path" points={points} vectorEffect="non-scaling-stroke" />
+      <path className="trend-line__path" d={buildTrendPath(points)} />
+      <circle className="trend-line__last" cx={last.x} cy={last.y} r="7" />
     </svg>
   )
 }

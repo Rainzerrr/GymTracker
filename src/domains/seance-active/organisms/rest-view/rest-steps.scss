@@ -1,0 +1,16 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.rest-steps {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.rest-steps__note {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  min-height: $tap-target-min;
+  padding: 0 $spacing-2xs;
+  color: $color-text-muted;
+}

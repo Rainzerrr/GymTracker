@@ -1,0 +1,67 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.progress-ring {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.progress-ring--sm {
+  width: 2.875rem;
+  height: 2.875rem;
+}
+
+.progress-ring__drawing {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.progress-ring__track,
+.progress-ring__value {
+  fill: none;
+  stroke-width: 5;
+}
+
+.progress-ring--sm .progress-ring__track,
+.progress-ring--sm .progress-ring__value {
+  stroke-width: 6.5;
+}
+
+.progress-ring__track {
+  stroke: $color-border;
+}
+
+.progress-ring__value {
+  stroke-linecap: round;
+  transition: stroke-dasharray $duration-medium $ease-out;
+}
+
+.progress-ring__value--accent {
+  stroke: $color-accent;
+}
+
+.progress-ring__value--bronze {
+  stroke: $color-tier-bronze;
+}
+
+.progress-ring__value--argent {
+  stroke: $color-tier-argent;
+}
+
+.progress-ring__value--or {
+  stroke: $color-tier-or;
+}
+
+.progress-ring__value--platine {
+  stroke: $color-tier-platine;
+}
+
+.progress-ring__label {
+  position: relative;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+}

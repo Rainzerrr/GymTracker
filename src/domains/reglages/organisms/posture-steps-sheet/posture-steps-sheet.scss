@@ -1,0 +1,7 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.posture-steps-sheet__list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}

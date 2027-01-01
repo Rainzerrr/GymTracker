@@ -1,98 +1,64 @@
-import { useEffect, useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Panel } from '@shared/atoms/panel'
+import { ActionButton } from '@shared/molecules/action-button'
 import { BackHeader } from '@shared/molecules/back-header'
 import { PageTemplate } from '@shared/templates/page-template'
 import { useAppSettings } from '@domains/reglages/hooks/use-app-settings'
 import { getLibraryExercise } from '../../hooks/use-exercise-library'
-import { ExerciseSetConfigForm } from '../../organisms/exercise-set-config-form'
-import type { SessionExercise } from '../../types/session-exercise'
-import { isBodyweightEquipment } from '../../utils/is-bodyweight-equipment'
-import type { SessionDraft } from '../../types/workout-session'
+import { useGoBack } from '@shared/hooks/use-go-back'
+import { useSessionDraft } from '../../hooks/use-session-draft'
+import { ExerciseHero } from '../../molecules/exercise-hero'
+import { ExerciseConfigFields } from '../../organisms/exercise-config-fields'
+import { createSessionExercise } from '../../utils/create-session-exercise'
+import { DEFAULT_EXERCISE_CONFIG } from '../../utils/exercise-config'
+import { parseRestSeconds } from '../../utils/parse-rest-seconds'
 
-type ConfigRelayState = { returnTo?: string; draft?: SessionDraft } | null
-
-const createExerciseId = () => `exercise-${Date.now()}-${Math.round(Math.random() * 10000)}`
+type ConfigRelayState = { returnTo?: string } | null
 
 export const ExerciseConfigPage = () => {
-  const { libraryExerciseId } = useParams<{ libraryExerciseId: string }>()
+  const { libraryExerciseId = '' } = useParams<{ libraryExerciseId: string }>()
   const navigate = useNavigate()
-  const location = useLocation()
+  const goBack = useGoBack('/seances/exercices')
   const { t } = useTranslation('seances')
   const { settings } = useAppSettings()
+  const returnTo = (useLocation().state as ConfigRelayState)?.returnTo ?? ''
+  const { draft, exists, setExercises } = useSessionDraft(returnTo)
+  const [config, setConfig] = useState({
+    ...DEFAULT_EXERCISE_CONFIG,
+    restSeconds: parseRestSeconds(settings.defaultRest),
+  })
+  const isSubmitted = useRef(false)
 
-  const relay = location.state as ConfigRelayState
-  const libraryExercise = libraryExerciseId ? getLibraryExercise(libraryExerciseId) : undefined
-  const isValid = Boolean(libraryExercise) && Boolean(relay?.returnTo)
-  const allowMaxObjective = libraryExercise
-    ? isBodyweightEquipment(libraryExercise.equipment)
-    : false
+  const libraryExercise = getLibraryExercise(libraryExerciseId)
 
-  const [sets, setSets] = useState(3)
-  const [isMaxObjective, setIsMaxObjective] = useState(false)
-  const [repsMin, setRepsMin] = useState(10)
-  const [repsMax, setRepsMax] = useState(12)
-  const [restLabel, setRestLabel] = useState(settings.defaultRest)
-
-  useEffect(() => {
-    if (!isValid) {
-      navigate('/seances', { replace: true })
-    }
-  }, [isValid, navigate])
-
-  if (!libraryExercise || !relay?.returnTo) {
-    return null
+  if (!libraryExercise || !exists) {
+    return <Navigate to="/seances" replace />
   }
 
-  const backTarget = `/seances/${relay.returnTo}`
-
+  // Retour direct à la séance, par-dessus la bibliothèque. Un double appui n'ajoute qu'une fois.
   const handleSubmit = () => {
-    const newExercise: SessionExercise = {
-      id: createExerciseId(),
-      libraryExerciseId: libraryExercise.id,
-      name: libraryExercise.name,
-      thumbnailUrl: libraryExercise.thumbnailUrl,
-      targetLabel: isMaxObjective
-        ? `${sets} × ${t('config.objectiveMaxLabel')}`
-        : `${sets} × ${repsMin}-${repsMax}`,
-      restLabel: t('config.restLabelValue', { value: restLabel }),
-      linkedToNext: false,
+    if (isSubmitted.current) {
+      return
     }
 
-    const draft = relay.draft ?? { name: '', focusLabel: '', imageUrl: '', exercises: [] }
-
-    navigate(backTarget, {
-      replace: true,
-      state: { draft: { ...draft, exercises: [...draft.exercises, newExercise] } },
-    })
+    isSubmitted.current = true
+    setExercises([...draft.exercises, createSessionExercise(libraryExercise, config)])
+    void navigate(-2)
   }
+
+  const submitLabel = draft.name ? t('config.submit', { name: draft.name }) : t('config.submitNew')
 
   return (
     <PageTemplate
-      header={
-        <BackHeader
-          title={t('config.headerTitle')}
-          onBack={() => navigate(backTarget, { state: { draft: relay.draft } })}
-        />
-      }
+      header={<BackHeader onBack={goBack} />}
+      footer={<ActionButton icon="plus" label={submitLabel} onClick={handleSubmit} />}
     >
-      <ExerciseSetConfigForm
-        exerciseName={libraryExercise.name}
-        exerciseMeta={`${t(`muscleGroups.${libraryExercise.muscleGroup}`)} · ${libraryExercise.equipment}`}
-        photoUrl={libraryExercise.thumbnailUrl}
-        sets={sets}
-        onSetsChange={setSets}
-        allowMaxObjective={allowMaxObjective}
-        isMaxObjective={isMaxObjective}
-        onMaxObjectiveChange={setIsMaxObjective}
-        repsMin={repsMin}
-        onRepsMinChange={setRepsMin}
-        repsMax={repsMax}
-        onRepsMaxChange={setRepsMax}
-        restLabel={restLabel}
-        onRestLabelChange={setRestLabel}
-        onSubmit={handleSubmit}
-      />
+      <ExerciseHero exercise={libraryExercise} />
+      <Panel>
+        <ExerciseConfigFields config={config} onChange={setConfig} />
+      </Panel>
     </PageTemplate>
   )
 }

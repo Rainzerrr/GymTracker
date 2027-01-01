@@ -1,0 +1,28 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.session-outline {
+  --page-margin: calc(#{$spacing-lg} + env(safe-area-inset-bottom));
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.session-outline__list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  margin-top: $spacing-2xs;
+  list-style: none;
+}
+
+// Descend jusqu'au bord de l'écran, sinon les lignes réapparaissent sous le panneau.
+// Toujours visible : les actions s'appliquent à l'exercice sélectionné, même tout en haut.
+.session-outline__actions {
+  position: sticky;
+  bottom: calc(-1 * var(--page-margin));
+  margin: auto (-$spacing-md) calc(-1 * var(--page-margin));
+  padding: 0 $spacing-md var(--page-margin);
+  background: linear-gradient(transparent, $color-background-bottom 35%);
+}

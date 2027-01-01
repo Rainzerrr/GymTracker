@@ -1,0 +1,83 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.value-picker__header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $spacing-2xs;
+  padding: 0 $spacing-3xs;
+  font-size: $font-size-md;
+}
+
+.value-picker__label {
+  font-weight: $font-weight-semibold;
+}
+
+.value-picker__hint {
+  color: $color-text-muted;
+}
+
+.value-picker__track {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  touch-action: pan-y;
+}
+
+.value-picker__neighbour {
+  flex: 1 1 0;
+  min-width: 0;
+  background-color: $color-surface-strong;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.value-picker__neighbour--near {
+  height: 3rem;
+  border-radius: $radius-md;
+  font-size: $font-size-lg;
+}
+
+.value-picker__neighbour--far {
+  flex-grow: 0.82;
+  height: $tap-target-min;
+  border-radius: $radius-sm;
+  color: $color-text-muted;
+  font-size: $font-size-md;
+}
+
+.value-picker__neighbour--empty {
+  visibility: hidden;
+}
+
+.value-picker__value {
+  flex: 1.35 1 0;
+  width: 0;
+  min-width: 0;
+  height: 3.875rem;
+  border: 0;
+  border-radius: $radius-lg;
+  background-color: $color-accent;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-heading;
+  text-align: center;
+}
+
+// « 122,75 » : six caractères ne tiennent pas en grand.
+.value-picker__track--long .value-picker__value {
+  font-size: $font-size-xl;
+}
+
+.value-picker__track--long .value-picker__neighbour {
+  font-size: $font-size-xs;
+}
+
+@media (height <= 740px) {
+  .value-picker__value {
+    height: 3.125rem;
+  }
+
+  .value-picker__neighbour--near {
+    height: $tap-target-min;
+  }
+}

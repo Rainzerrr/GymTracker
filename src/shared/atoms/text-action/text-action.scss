@@ -1,0 +1,11 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.text-action {
+  min-height: $tap-target-min;
+  padding: 0 $spacing-2xs;
+  font-weight: $font-weight-semibold;
+}
+
+.text-action--danger {
+  color: $color-danger;
+}

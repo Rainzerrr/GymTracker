@@ -1,21 +1,18 @@
-import type { SettingToggleRowProps } from './setting-toggle-row.types'
-import './setting-toggle-row.scss'
+import { Switch } from '@shared/atoms/switch'
+import { SettingRow } from '../setting-row'
 
-export const SettingToggleRow = ({ title, subtitle, checked, onChange }: SettingToggleRowProps) => (
-  <button
-    type="button"
-    role="switch"
-    aria-checked={checked}
-    className="setting-toggle-row"
-    onClick={() => onChange(!checked)}
-  >
-    <span className="setting-toggle-row__text">
-      <span className="setting-toggle-row__title">{title}</span>
-      {subtitle && <span className="setting-toggle-row__subtitle">{subtitle}</span>}
-    </span>
-    <span
-      className={`setting-toggle-row__switch ${checked ? 'setting-toggle-row__switch--on' : ''}`}
-      aria-hidden="true"
-    />
-  </button>
+type SettingToggleRowProps = {
+  title: string
+  subtitle?: string
+  isOn: boolean
+  onChange: (isOn: boolean) => void
+}
+
+export const SettingToggleRow = ({ title, subtitle, isOn, onChange }: SettingToggleRowProps) => (
+  <SettingRow
+    element="label"
+    title={title}
+    subtitle={subtitle}
+    control={<Switch label={title} isOn={isOn} onChange={onChange} />}
+  />
 )

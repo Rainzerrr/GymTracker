@@ -4,45 +4,73 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: $font-family-base;
-  border-radius: $radius-md;
-  cursor: pointer;
-  transition: opacity 0.15s ease;
+  gap: $spacing-xs;
+  border-radius: $radius-pill;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+  white-space: nowrap;
+  transition:
+    transform $duration-fast $ease-out,
+    opacity $duration-fast;
+}
+
+.button:active {
+  transform: scale(0.97);
 }
 
 .button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
+  opacity: 0.45;
+  cursor: default;
 }
 
-.button--accent {
-  padding: 0.9375rem 0;
-  background-color: $color-accent;
-  color: $color-accent-ink;
-  font-size: $font-size-base;
-  font-weight: $font-weight-semibold;
-  border-radius: $radius-lg;
+.button--lg {
+  min-height: 4rem;
+  padding: 0 $spacing-lg;
+  font-size: $font-size-lg;
 }
 
-.button--outline {
-  padding: 0.5rem 0.875rem;
-  background-color: transparent;
-  border: 1px solid $color-border-strong;
-  color: $color-text;
-  font-size: $font-size-sm;
-  font-weight: $font-weight-medium;
+.button--md {
+  min-height: 3.25rem;
+  padding: 0 $spacing-lg;
 }
 
-.button--danger {
-  padding: 0.9375rem 0;
-  background-color: $color-danger-wash;
-  color: $color-danger;
-  font-size: $font-size-base;
-  font-weight: $font-weight-semibold;
-  border-radius: $radius-lg;
+.button--sm {
+  min-height: $tap-target-min;
+  padding: 0 $spacing-md;
+  font-size: $font-size-md;
 }
 
 .button--full-width {
-  display: flex;
   width: 100%;
+}
+
+.button--accent {
+  background-color: $color-accent;
+  color: $color-accent-ink;
+}
+
+.button--wash {
+  background-color: $color-accent-wash;
+}
+
+.button--surface {
+  background-color: $color-surface;
+}
+
+.button--quiet {
+  background-color: $color-surface-quiet;
+}
+
+.button--ink {
+  background-color: $color-ink;
+  color: $color-on-ink;
+}
+
+.button--danger {
+  color: $color-danger;
+}
+
+.button--dashed {
+  min-height: 3.5rem;
+  border: 1.5px dashed $color-border-strong;
 }

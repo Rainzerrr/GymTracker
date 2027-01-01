@@ -1,8 +1,11 @@
 import { useSessionLog } from '@domains/seance-active/hooks/use-session-log'
 import { deriveActiveExercises } from '@domains/seance-active/utils/derive-active-exercises'
 import { findLastSets, resolveNextTarget } from '@domains/seance-active/utils/set-prefill'
+import { findLastEntry } from '@domains/seance-active/utils/session-entries'
 import { buildExercisePerformanceIndex } from '@domains/progression/utils/build-exercise-performance-index'
 import { useSessions } from '@domains/seances/hooks/use-sessions'
+import { formatRest, formatTarget } from '@domains/seances/utils/format-exercise-target'
+import { getExerciseName } from '@domains/seances/utils/get-exercise-name'
 import { estimateSessionMinutes } from '@domains/seances/utils/estimate-session-duration'
 import type { MuscleGroup } from '@domains/seances/types/muscle-group'
 
@@ -22,10 +25,10 @@ export const useSessionPreview = (sessionId: string | undefined) => {
 
   const exercises = derivedExercises.map((exercise) => ({
     id: exercise.id,
-    name: exercise.name,
-    thumbnailUrl: exercise.thumbnailUrl,
-    targetLabel: exercise.targetLabel,
-    restLabel: exercise.restLabel,
+    libraryExerciseId: exercise.libraryExerciseId,
+    name: getExerciseName(exercise.libraryExerciseId, exercise.name),
+    target: formatTarget(exercise.targetLabel),
+    rest: formatRest(exercise.restLabel),
     isBodyweight: exercise.isBodyweight,
     lastSets: findLastSets(performanceIndex, exercise.libraryExerciseId),
     nextTarget: resolveNextTarget(performanceIndex, exercise),
@@ -37,12 +40,7 @@ export const useSessionPreview = (sessionId: string | undefined) => {
     [],
   )
 
-  const lastEntry = sessionLog
-    .filter((entry) => entry.sessionName === session.name)
-    .reduce<(typeof sessionLog)[number] | undefined>(
-      (latest, entry) => (!latest || entry.completedAt > latest.completedAt ? entry : latest),
-      undefined,
-    )
+  const lastEntry = findLastEntry(sessionLog, session)
 
   // La durée réelle de la dernière fois vaut mieux qu'une estimation.
   const durationMinutes = lastEntry?.durationMinutes || estimateSessionMinutes(derivedExercises)
@@ -51,7 +49,10 @@ export const useSessionPreview = (sessionId: string | undefined) => {
     title: session.name,
     exercises,
     muscleGroups,
+    setCount: derivedExercises.reduce((total, { setCount }) => total + setCount, 0),
     durationMinutes,
     lastDoneAt: lastEntry?.completedAt,
   }
 }
+
+export type SessionPreview = NonNullable<ReturnType<typeof useSessionPreview>>

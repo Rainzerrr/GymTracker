@@ -74,6 +74,15 @@ export const useSessions = () => {
     )
   }
 
+  const moveSession = (from: number, to: number) => {
+    if (to < 0 || to >= sessions.length) {
+      return
+    }
+
+    const others = sessions.filter((_session, index) => index !== from)
+    setSessions([...others.slice(0, to), sessions[from], ...others.slice(to)])
+  }
+
   const removeSession = (id: string) => {
     setSessions(sessions.filter((session) => session.id !== id))
   }
@@ -85,6 +94,7 @@ export const useSessions = () => {
     createSessions,
     duplicateSession,
     updateSession,
+    moveSession,
     removeSession,
   }
 }

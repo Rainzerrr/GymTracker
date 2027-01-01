@@ -1,24 +1,10 @@
 @use 'shared/styles/abstracts/variables' as *;
 
+// La page occupe tout l'écran et descend un peu dans la marge réservée à la barre d'onglets, pour
+// que le panneau du bas s'arrête juste au-dessus d'elle.
 .home-page {
   display: flex;
   flex-direction: column;
-  background-color: $color-background;
-  color: $color-text;
-}
-
-.home-page__content {
-  padding: $spacing-md $spacing-lg $spacing-xl;
-}
-
-// The buttons stretch to the slot height so their size matches the space the
-// rest-day banner reserves for them.
-.home-page__cta {
-  display: flex;
-  gap: $spacing-sm;
-}
-
-.home-page__cta-main {
-  display: flex;
-  flex: 1;
+  min-height: calc(100% + #{$spacing-lg});
+  margin-bottom: -$spacing-lg;
 }

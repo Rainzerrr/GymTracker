@@ -8,118 +8,66 @@
     "skip": "Passer"
   },
   "intro": {
-    "eyebrow": "Bienvenue",
-    "lines": ["Charge.", "Progresse.", "Répète."],
-    "text": "Suis chaque série, débloque des rangs et regarde ta force grimper, séance après séance.",
-    "rankChip": "Or II",
-    "xpChip": "+120 XP",
-    "streakChip": "12 séances"
+    "title": "Charge.\nProgresse.\nRépète.",
+    "text": "Suis chaque série et regarde ta force grimper, séance après séance.",
+    "floats": {
+      "rank": { "value": "Or II", "label": "Squat" },
+      "streak": { "value": "12", "label": "d’affilée" }
+    }
   },
   "ranks": {
-    "eyebrow": "Rangs",
-    "title": "Chaque exercice a son rang",
-    "text": "De Bronze à Platine : ta force est comparée à de vrais standards, ajustés à ton poids de corps.",
-    "tiers": {
-      "bronze": "Bronze",
-      "argent": "Argent",
-      "or": "Or",
-      "platine": "Platine"
-    },
-    "exercise": "Squat barre libre",
-    "rankBefore": "Argent III",
-    "rankAfter": "Or I",
-    "unlocked": "Rang débloqué",
-    "points": [
-      "12 paliers par exercice",
-      "Calculé sur ta 1RM estimée",
-      "Ajusté à ton poids de corps"
-    ]
+    "title": "Un rang par exercice.",
+    "text": "De Bronze à Platine, 12 paliers comparés à de vrais standards et ajustés à ton poids.",
+    "floats": {
+      "platine": { "value": "Platine I", "label": "Tractions" },
+      "or": { "value": "Or I", "label": "Soulevé de terre" },
+      "argent": { "value": "Argent III", "label": "Squat" }
+    }
   },
   "target": {
-    "eyebrow": "Objectifs",
-    "title": "L'app te dit quoi soulever",
-    "text": "Ton objectif se calcule à partir de ta dernière séance : d'abord plus de reps, puis plus de charge.",
-    "exercise": "Squat barre libre",
-    "setLabel": "Série 1 sur 3 · 3 × 6-10",
-    "last": "Dernière fois : 75 kg × 10, 10, 10",
-    "goal": "Objectif : 80 kg × 6",
-    "reason": "on monte la charge",
-    "weight": "Poids (kg)",
-    "reps": "Reps",
-    "validate": "Valider la série",
-    "points": [
-      "Plus de reps, puis plus de charge",
-      "Le RIR module le saut de charge",
-      "Poids et reps déjà pré-remplis"
-    ],
-    "rir": "RIR"
+    "title": "Ta charge, déjà calculée.",
+    "text": "D’abord plus de reps, puis plus de poids. L’objectif part de ta dernière séance.",
+    "floats": {
+      "last": { "value": "75 kg × 10", "label": "La dernière fois" },
+      "goal": { "value": "80 kg × 6", "label": "Aujourd’hui" }
+    }
   },
   "level": {
-    "eyebrow": "Niveau",
-    "title": "Chaque séance rapporte de l'XP",
-    "text": "Grimpe de Débutant à Légende et garde ta streak allumée pour ne jamais casser le rythme.",
-    "levelLabel": "Niveau",
-    "levelValue": "7",
-    "levelTitle": "Vétéran",
-    "xpSuffix": "XP",
-    "streak": "12 séances de suite",
-    "titles": ["Vétéran", "Expert", "Élite", "Légende"]
+    "title": "Chaque séance compte.",
+    "text": "Gagne de l’XP, passe de Débutant à Légende et enchaîne les séances sans casser le rythme.",
+    "floats": {
+      "level": { "value": "Vétéran", "label": "Niveau 7" },
+      "xp": { "value": "120 XP", "label": "Cette séance" },
+      "streak": { "value": "12", "label": "séances d’affilée" }
+    }
   },
   "volume": {
-    "eyebrow": "Volume",
-    "title": "Équilibre ton volume",
-    "text": "Suis tes séries par muscle chaque semaine et repère d'un coup d'œil ce qui reste sous l'objectif.",
-    "target": "objectif {{count}} séries",
-    "muscles": {
-      "pectoraux": "Pectoraux",
-      "dos": "Dos",
-      "epaules": "Épaules",
-      "quadriceps": "Quadriceps",
-      "bras": "Bras"
-    },
-    "sets": "{{done}} / {{goal}}"
+    "title": "Aucun muscle oublié.",
+    "text": "Compte tes séries par muscle chaque semaine et repère ce qui manque encore.",
+    "floats": {
+      "back": { "value": "Dos", "label": "12 sur 12 séries" },
+      "biceps": { "value": "Biceps", "label": "6 sur 8 séries" },
+      "legs": { "value": "Quadriceps", "label": "6 sur 12 séries" }
+    }
   },
   "features": {
-    "eyebrow": "Tout-en-un",
-    "title": "Tout ce qu'il faut à la salle",
-    "text": "Une app pensée pour s'entraîner : rapide, claire, et qui marche même sans réseau.",
-    "items": {
-      "sessions": {
-        "title": "Séances sur-mesure",
-        "text": "90+ exercices illustrés, supersets, notes"
-      },
-      "planning": {
-        "title": "Planning",
-        "text": "Ta semaine en un coup d'œil"
-      },
-      "rest": {
-        "title": "Chrono de repos",
-        "text": "Alerte de fin, écran allumé"
-      },
-      "history": {
-        "title": "Historique",
-        "text": "Chaque série, chaque record"
-      },
-      "backup": {
-        "title": "Sauvegarde",
-        "text": "Export et import en un tap"
-      },
-      "offline": {
-        "title": "Hors ligne",
-        "text": "Thème clair ou sombre, sans réseau"
-      }
+    "title": "Tout pour la salle.",
+    "text": "Supersets, notes, sauvegarde en un geste. Et ça marche même sans réseau.",
+    "floats": {
+      "sessions": { "value": "Séances", "label": "Sur mesure" },
+      "rest": { "value": "Repos", "label": "Alerte de fin" },
+      "planning": { "value": "Planning", "label": "Ta semaine" },
+      "history": { "value": "Historique", "label": "Chaque série" }
     }
   },
   "start": {
-    "eyebrow": "C'est parti",
     "title": "Prêt à monter en rang ?",
-    "textFirst": "Une séance suffit pour débloquer ton premier rang.",
-    "textReturning": "Chaque série te rapproche du prochain rang. À toi de jouer.",
-    "installStarter": "Utiliser le programme Push / Pull / Jambes",
+    "text": "Chaque série te rapproche du prochain rang. À toi de jouer.",
+    "textFirst": "Pars sur un programme Push / Pull / Jambes de trois jours, ou crée ta séance.",
+    "installStarter": "Utiliser ce programme",
     "createSession": "Créer ma séance",
     "later": "Plus tard",
-    "go": "C'est parti",
-    "seeRanks": "Voir mes rangs",
-    "rankLabel": "Platine"
+    "go": "C’est parti",
+    "seeRanks": "Voir mes rangs"
   }
 }

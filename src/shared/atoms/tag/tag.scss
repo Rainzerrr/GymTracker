@@ -1,0 +1,12 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  min-height: 3.25rem;
+  padding: 0 1.25rem;
+  border-radius: $radius-pill;
+  background-color: $color-surface;
+  font-weight: $font-weight-medium;
+}

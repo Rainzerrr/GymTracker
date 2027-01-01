@@ -1,0 +1,10 @@
+.session-conflict__visual {
+  position: relative;
+  flex: 1;
+  min-height: 12rem;
+}
+
+.session-conflict__visual .athlete {
+  position: absolute;
+  inset: 0;
+}

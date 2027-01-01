@@ -1,0 +1,56 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.set-chip {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: $spacing-3xs;
+  min-width: 4rem;
+  height: 4rem;
+  padding: 0 $spacing-2xs 0 $spacing-xs;
+  border-radius: 1.25rem;
+  text-align: left;
+  transition:
+    background-color $duration-fast,
+    color $duration-fast;
+}
+
+.set-chip--done {
+  background-color: $color-surface;
+}
+
+.set-chip--current {
+  background-color: $color-ink;
+  color: $color-on-ink;
+}
+
+.set-chip--todo,
+.set-chip--skipped {
+  background-color: $color-surface-quiet;
+  color: $color-text-muted;
+}
+
+.set-chip--skipped .set-chip__value {
+  text-decoration: line-through;
+}
+
+.set-chip__number {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3xs;
+  font-size: $font-size-xs;
+}
+
+.set-chip__value {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-heading;
+  white-space: nowrap;
+}
+
+@media (height <= 740px) {
+  .set-chip {
+    height: 3.25rem;
+  }
+}

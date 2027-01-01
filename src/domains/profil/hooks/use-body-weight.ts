@@ -6,9 +6,9 @@ import type { BodyWeightEntry } from '../utils/body-weight-history'
 const STORAGE_KEY = 'profil/body-weight'
 const HISTORY_STORAGE_KEY = 'profil/body-weight-history'
 
-export const DEFAULT_BODY_WEIGHT_KG = 80
-const MIN_BODY_WEIGHT_KG = 40
-const MAX_BODY_WEIGHT_KG = 160
+const DEFAULT_BODY_WEIGHT_KG = 80
+export const MIN_BODY_WEIGHT_KG = 40
+export const MAX_BODY_WEIGHT_KG = 160
 
 export const useBodyWeight = () => {
   const [storedBodyWeightKg, setBodyWeightKg] = useLocalStorageState<number>(
@@ -27,16 +27,23 @@ export const useBodyWeight = () => {
     isValid: isArray<BodyWeightEntry>,
   })
 
-  const recordBodyWeight = () =>
-    setHistory(upsertBodyWeightEntry(history, bodyWeightKg, new Date()))
-  const removeEntry = (recordedAt: string) => setHistory(removeBodyWeightEntry(history, recordedAt))
-
-  return {
-    bodyWeightKg,
-    storedBodyWeightKg,
-    setBodyWeightKg,
-    history,
-    recordBodyWeight,
-    removeEntry,
+  const recordBodyWeight = (kg: number) => {
+    setBodyWeightKg(kg)
+    setHistory(upsertBodyWeightEntry(history, kg, new Date()))
   }
+
+  // Supprimer la dernière pesée, souvent une faute de frappe, ramène le poids à la précédente.
+  const removeEntry = (recordedAt: string) => {
+    const remaining = removeBodyWeightEntry(history, recordedAt)
+    const wasLatest = history.at(-1)?.recordedAt === recordedAt
+    const previous = remaining.at(-1)
+
+    setHistory(remaining)
+
+    if (wasLatest) {
+      setBodyWeightKg(previous?.kg ?? DEFAULT_BODY_WEIGHT_KG)
+    }
+  }
+
+  return { bodyWeightKg, history, recordBodyWeight, removeEntry }
 }

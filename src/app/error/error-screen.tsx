@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@shared/atoms/button'
+import { ScreenTitle } from '@shared/molecules/screen-title'
 import { PageTemplate } from '@shared/templates/page-template'
 import './error-screen.scss'
 
@@ -16,8 +17,7 @@ export const ErrorScreen = ({ title, message }: ErrorScreenProps) => {
   return (
     <PageTemplate>
       <div className="error-screen">
-        <h1 className="error-screen__title">{title}</h1>
-        <p className="error-screen__message">{message}</p>
+        <ScreenTitle title={title} subtitle={message} />
         <Button
           label={t('errors.backHome')}
           variant="accent"

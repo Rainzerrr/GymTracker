@@ -1,0 +1,84 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.exercise-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 10rem;
+  padding-bottom: $spacing-3xs;
+}
+
+// La photo descend derrière le panneau de saisie, qui est en verre.
+.exercise-stage__visual {
+  position: absolute;
+  top: -$spacing-xs;
+  right: -0.5rem;
+  bottom: -2rem;
+  display: grid;
+  place-items: center;
+  width: 54%;
+}
+
+.exercise-stage__equipment {
+  display: grid;
+  place-items: center;
+  place-self: end;
+  margin: 0 $spacing-sm 3rem 0;
+  width: 9.5rem;
+  height: 9.5rem;
+  border-radius: $radius-pill;
+  background-color: $color-glass;
+  color: $color-text-muted;
+}
+
+.exercise-stage__position {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  min-height: $tap-target-min;
+  padding: 0 $spacing-2xs;
+  color: $color-text-muted;
+}
+
+.exercise-stage__name {
+  position: relative;
+  max-width: 72%;
+  margin-bottom: $spacing-sm;
+  padding: 0 $spacing-2xs;
+  font-size: 2.125rem;
+  line-height: 1.02;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.exercise-stage__name--beside-photo {
+  max-width: 58%;
+}
+
+.exercise-stage__footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  margin-top: auto;
+}
+
+.exercise-stage__equipment .icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  stroke-width: 1.4;
+}
+
+@media (height <= 740px) {
+  .exercise-stage__equipment {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .exercise-stage__name {
+    font-size: 1.625rem;
+  }
+}
