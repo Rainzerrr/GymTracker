@@ -1,3 +1,4 @@
+import i18n from '@shared/i18n/i18n'
 import { getStartOfWeek } from './get-start-of-week'
 
 export type WeekDay = {
@@ -7,7 +8,10 @@ export type WeekDay = {
   isToday: boolean
 }
 
-export const getWeekDays = (referenceDate: Date = new Date(), locale = 'fr-FR'): WeekDay[] => {
+export const getWeekDays = (
+  referenceDate: Date = new Date(),
+  locale = i18n.language,
+): WeekDay[] => {
   const startOfWeek = getStartOfWeek(referenceDate)
   const formatter = new Intl.DateTimeFormat(locale, { weekday: 'narrow' })
 

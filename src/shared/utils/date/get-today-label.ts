@@ -1,4 +1,6 @@
-export const getTodayLabel = (referenceDate: Date = new Date(), locale = 'fr-FR'): string => {
+import i18n from '@shared/i18n/i18n'
+
+export const getTodayLabel = (referenceDate: Date = new Date(), locale = i18n.language): string => {
   const formatter = new Intl.DateTimeFormat(locale, {
     weekday: 'long',
     day: 'numeric',

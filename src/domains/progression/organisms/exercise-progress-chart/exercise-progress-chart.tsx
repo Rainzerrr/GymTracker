@@ -1,3 +1,4 @@
+import { formatNumber } from '@shared/utils/number/format-number'
 import { useTranslation } from 'react-i18next'
 import {
   CHART_HEIGHT,
@@ -66,7 +67,7 @@ export const ExerciseProgressChart = ({ series }: ExerciseProgressChartProps) =>
               y={tick.y + 3.5}
               className="exercise-progress-chart__tick-label"
             >
-              {tick.value.toLocaleString('fr-FR')}
+              {formatNumber(tick.value)}
             </text>
           </g>
         ))}

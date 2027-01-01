@@ -1,0 +1,32 @@
+{
+  "app": {
+    "name": "GymTracker"
+  },
+  "actions": {
+    "back": "Back",
+    "close": "Close",
+    "validate": "Confirm",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "delete": "Delete",
+    "save": "Save",
+    "edit": "Edit",
+    "done": "Done"
+  },
+  "navigation": {
+    "home": "Home",
+    "workouts": "Workouts",
+    "progress": "Progress",
+    "profile": "Profile"
+  },
+  "comingSoon": {
+    "message": "Coming soon"
+  },
+  "errors": {
+    "backHome": "Back to home",
+    "notFoundTitle": "Page not found",
+    "notFoundMessage": "This page doesn't exist, or no longer does.",
+    "crashTitle": "Something went wrong",
+    "crashMessage": "An unexpected error occurred. Your data is safe: go back home and try again."
+  }
+}
