@@ -62,7 +62,6 @@ export const PerformedExerciseSheets = ({
   return (
     <SetSheet
       number={setIndex + 1}
-      exerciseName={name}
       initialSet={set}
       {...getSetFormat(exerciseId, set)}
       onSave={save}

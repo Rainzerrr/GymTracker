@@ -90,7 +90,6 @@ export const LogSheets = ({ sheet, editor, onOpen, onClose }: LogSheetsProps) =>
   return (
     <SetSheet
       number={setIndex + 1}
-      exerciseName={name}
       initialSet={exercise.sets[setIndex]}
       isBodyweight={exercise.isBodyweight}
       weightIncrement={getWeightIncrement(equipment, exercise.muscleGroup)}
