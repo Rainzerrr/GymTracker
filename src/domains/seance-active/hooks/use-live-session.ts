@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import { useAppSettings } from '@domains/reglages/hooks/use-app-settings'
 import { useSessions } from '@domains/seances/hooks/use-sessions'
 import type { WorkoutSession } from '@domains/seances/types/workout-session'
@@ -6,7 +6,7 @@ import { primeRestAlert } from '@shared/utils/alerts/rest-alert'
 import type { LiveSession, SetDraft } from '../types/live-session'
 import { deriveExerciseDetails } from '../utils/derive-active-exercises'
 import { createLiveSession } from '../utils/live-session/create-live-session'
-import { getCurrentExercise } from '../utils/live-session/live-exercise'
+import { getCurrentExercise, hasProgress } from '../utils/live-session/live-exercise'
 import { isRestDue } from '../utils/live-session/next-exercise'
 import { validateSet } from '../utils/live-session/set-actions'
 import { buildDraft, needsNewDraft } from '../utils/live-session/set-draft'
@@ -17,8 +17,8 @@ import { useLiveSessionStorage } from './use-live-session-storage'
 const DOUBLE_TAP_MS = 700
 
 /**
- * Séance en cours. Une séance neuve n'est enregistrée qu'à la première action, pour ne pas laisser
- * de séance fantôme après un simple coup d'œil.
+ * Séance en cours, enregistrée dès l'ouverture : si le téléphone recharge l'app pendant
+ * l'échauffement, le chrono ne repart pas de zéro.
  */
 export const useLiveSession = (sessionId: string | undefined) => {
   const { getSession } = useSessions()
@@ -43,6 +43,21 @@ export const useLiveSession = (sessionId: string | undefined) => {
   const [freshSession] = useState(() => start(program))
   const isOwnSession = (session: LiveSession | null) => session?.sessionId === sessionId
   const session = isOwnSession(liveSession) ? liveSession : freshSession
+
+  // Une autre séance est déjà entamée : elle serait écrasée.
+  const otherSession =
+    liveSession && !isOwnSession(liveSession) && hasProgress(liveSession) ? liveSession : null
+
+  const persistFreshSession = useEffectEvent(() => {
+    if (session && session === freshSession && !otherSession) {
+      saveLiveSession(() => session)
+    }
+  })
+  const isBlocked = otherSession !== null
+
+  useEffect(() => {
+    persistFreshSession()
+  }, [sessionId, isBlocked])
 
   const apply = (change: (current: LiveSession) => LiveSession) => {
     if (!session) {
@@ -79,8 +94,7 @@ export const useLiveSession = (sessionId: string | undefined) => {
   return {
     program,
     session,
-    // Une autre séance est déjà commencée : elle serait écrasée à la première série.
-    otherSession: liveSession && !isOwnSession(liveSession) ? liveSession : null,
+    otherSession,
     apply,
     validate,
     updateDraft: (patch: Partial<SetDraft>) =>
