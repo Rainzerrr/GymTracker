@@ -1,0 +1,20 @@
+{
+  "label": "Sample data",
+  "cancel": "Cancel",
+  "load": {
+    "trigger": "Try it with sample data",
+    "warning": "The app fills up with three months of made-up workouts. Your data is set aside, and you can get it back here anytime.",
+    "confirm": "Load the samples"
+  },
+  "restore": {
+    "trigger": "Get my data back",
+    "warning": "The samples go away, along with everything you did while trying it out.",
+    "confirm": "Get my data back"
+  },
+  "notes": [
+    "Felt good, keep elbows tucked",
+    "Seat on notch 4",
+    "Right shoulder a bit stiff, longer warm-up",
+    "Slower on the way down next time"
+  ]
+}
