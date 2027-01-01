@@ -43,6 +43,22 @@ describe('resolveSetPrefill', () => {
     expect(resolveSetPrefill(index, squat)).toEqual({ weight: 85, reps: 8 })
   })
 
+  it('ne propose jamais moins que la première série de la dernière fois', () => {
+    const index = new Map([
+      [
+        'squat-barre-libre',
+        performance([
+          [
+            { weight: 85, reps: 9 },
+            { weight: 85, reps: 6 },
+          ],
+        ]),
+      ],
+    ])
+
+    expect(resolveSetPrefill(index, squat)).toEqual({ weight: 85, reps: 9 })
+  })
+
   it('monte la charge quand le haut de fourchette est atteint partout', () => {
     const index = new Map([
       [
