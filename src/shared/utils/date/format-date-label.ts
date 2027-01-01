@@ -1,4 +1,6 @@
-export const formatDateLabel = (iso: string, locale = 'fr-FR'): string => {
+import i18n from '@shared/i18n/i18n'
+
+export const formatDateLabel = (iso: string, locale = i18n.language): string => {
   const formatter = new Intl.DateTimeFormat(locale, {
     day: 'numeric',
     month: 'long',
@@ -8,7 +10,7 @@ export const formatDateLabel = (iso: string, locale = 'fr-FR'): string => {
   return formatter.format(new Date(iso))
 }
 
-export const formatShortDateLabel = (iso: string, locale = 'fr-FR'): string => {
+export const formatShortDateLabel = (iso: string, locale = i18n.language): string => {
   const formatter = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' })
 
   return formatter.format(new Date(iso))

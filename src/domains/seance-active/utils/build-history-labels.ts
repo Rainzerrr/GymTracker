@@ -1,7 +1,6 @@
 import type { TFunction } from 'i18next'
+import { formatNumber } from '@shared/utils/number/format-number'
 import type { NextTarget, TargetSet } from '@domains/progression/utils/suggest-next-target'
-
-const formatNumber = (value: number) => value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })
 
 // Séries consécutives à la même charge : « 80 kg × 8, 8, 7 · 85 kg × 6 ».
 const groupByWeight = (sets: TargetSet[]) =>
