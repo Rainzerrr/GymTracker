@@ -8,7 +8,7 @@ type RankPlateProps = {
   subLevel: TierSubLevel
   // Avancement vers le palier suivant, entre 0 et 1. Sans lui, le disque est montré seul.
   progress?: number
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'xs' | 'sm' | 'md' | 'lg'
 }
 
 // Un rang, c'est un disque de fonte gravé : sa matière dit le rang, ses poignées ouvertes le palier.

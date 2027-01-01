@@ -177,5 +177,12 @@
     "argent": "Argent",
     "or": "Or",
     "platine": "Platine"
+  },
+  "duels": {
+    "title": "Toi contre toi",
+    "streak_one": "{{count}} victoire d'affilée",
+    "streak_other": "{{count}} victoires d'affilée",
+    "wins_one": "{{count}} victoire sur {{total}}",
+    "wins_other": "{{count}} victoires sur {{total}}"
   }
 }

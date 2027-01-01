@@ -177,5 +177,12 @@
     "argent": "Silver",
     "or": "Gold",
     "platine": "Platinum"
+  },
+  "duels": {
+    "title": "You against you",
+    "streak_one": "{{count}} win in a row",
+    "streak_other": "{{count}} wins in a row",
+    "wins_one": "{{count}} win out of {{total}}",
+    "wins_other": "{{count}} wins out of {{total}}"
   }
 }
