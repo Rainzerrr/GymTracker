@@ -216,12 +216,12 @@
     "title": {
       "won": "Plus fort que la dernière fois",
       "tied": "À égalité avec la dernière fois",
-      "lost": "La dernière fois garde l'avantage"
+      "lost": "La dernière fois garde l’avantage"
     },
     "round": {
       "won": "Série {{number}}, tu bats {{set}}",
       "tied": "Série {{number}}, comme la dernière fois",
-      "lost": "Série {{number}}, c'était {{set}}"
+      "lost": "Série {{number}}, c’était {{set}}"
     },
     "rankUp_one": "{{rank}} dès {{count}} rep",
     "rankUp_other": "{{rank}} dès {{count}} reps"
