@@ -55,6 +55,7 @@ export const ICON_PATHS = {
   more: <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth={3.5} />,
   pencil: <path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z" />,
   play: <path d="M7 4.5v15l12-7.5z" fill="currentColor" />,
+  'play-outline': <path d="M7 4.5v15l12-7.5z" />,
   plus: <path d="M12 5v14M5 12h14" />,
   right: <path d="M5 12h14M13 6l6 6-6 6" />,
   search: (

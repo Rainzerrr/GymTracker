@@ -48,3 +48,12 @@
 .progress-bar--platine {
   color: $color-tier-platine;
 }
+
+.progress-bar--on-background {
+  height: 0.625rem;
+}
+
+.progress-bar--on-background,
+.progress-bar--on-background::-webkit-progress-bar {
+  background-color: $color-surface;
+}
