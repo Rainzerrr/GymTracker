@@ -9,6 +9,11 @@
   height: 3.25rem;
 }
 
+.progress-ring--sm {
+  width: 2.875rem;
+  height: 2.875rem;
+}
+
 .progress-ring__drawing {
   position: absolute;
   inset: 0;
@@ -19,6 +24,11 @@
 .progress-ring__value {
   fill: none;
   stroke-width: 5;
+}
+
+.progress-ring--sm .progress-ring__track,
+.progress-ring--sm .progress-ring__value {
+  stroke-width: 6.5;
 }
 
 .progress-ring__track {
