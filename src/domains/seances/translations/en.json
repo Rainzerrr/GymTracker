@@ -85,8 +85,14 @@
   "list": {
     "title": "My workouts",
     "add": "Add or organize",
-    "plannedToday": "Planned for today",
-    "start": "Start",
+    "highlight": {
+      "ongoing": "In progress",
+      "today": "Planned for today"
+    },
+    "action": {
+      "ongoing": "Resume",
+      "today": "Start"
+    },
     "lastDone": "Done {{when}}",
     "neverDone": "Not done yet",
     "emptyTitle": "Create your first workout",
