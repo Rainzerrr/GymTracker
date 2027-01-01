@@ -9,6 +9,7 @@ import { createLiveSession } from '../utils/live-session/create-live-session'
 import { getCurrentExercise, hasProgress } from '../utils/live-session/live-exercise'
 import { isRestDue } from '../utils/live-session/next-exercise'
 import { validateSet } from '../utils/live-session/set-actions'
+import { restartIfUntouched } from '../utils/live-session/session-timing'
 import { buildDraft, needsNewDraft } from '../utils/live-session/set-draft'
 import { useExerciseHistory } from './use-exercise-history'
 import { useLiveSessionStorage } from './use-live-session-storage'
@@ -53,7 +54,21 @@ export const useLiveSession = (sessionId: string | undefined) => {
       saveLiveSession(() => session)
     }
   })
+  const restartUntouched = useEffectEvent(() => {
+    if (liveSession && isOwnSession(liveSession)) {
+      saveLiveSession((stored) => restartIfUntouched(stored ?? liveSession, Date.now()))
+    }
+  })
   const isBlocked = otherSession !== null
+
+  useEffect(() => {
+    const restart = () => restartUntouched()
+
+    restart()
+    document.addEventListener('visibilitychange', restart)
+
+    return () => document.removeEventListener('visibilitychange', restart)
+  }, [])
 
   useEffect(() => {
     persistFreshSession()

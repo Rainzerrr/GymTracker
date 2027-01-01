@@ -27,8 +27,8 @@ export const useSessionCompletion = () => {
       : null
   }
 
-  const completeSession = (session: LiveSession) => {
-    const now = Date.now()
+  // `now` : l'heure affichée quand on a demandé à terminer, pour garder la même durée partout.
+  const completeSession = (session: LiveSession, now = Date.now()) => {
     const completedAt = new Date(resolveEndedAt(session, now)).toISOString()
     const exercises = toLoggedExercises(session)
     const overview = {
