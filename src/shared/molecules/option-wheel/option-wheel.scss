@@ -1,0 +1,55 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.option-wheel {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  min-width: 0;
+  border: 0;
+  touch-action: pan-y;
+}
+
+.option-wheel__slot {
+  flex: 1 1 0;
+  min-width: 0;
+  background-color: $color-surface-strong;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+  white-space: nowrap;
+}
+
+.option-wheel__slot--far {
+  flex-grow: 0.82;
+  height: $tap-target-min;
+  border-radius: $radius-sm;
+  color: $color-text-muted;
+  font-size: $font-size-md;
+}
+
+.option-wheel__slot--near {
+  height: 3rem;
+  border-radius: $radius-md;
+  font-size: $font-size-lg;
+}
+
+.option-wheel__slot--selected {
+  flex-grow: 1.35;
+  height: 3.875rem;
+  border-radius: $radius-lg;
+  background-color: $color-accent;
+  font-size: $font-size-2xl;
+  letter-spacing: $letter-spacing-heading;
+}
+
+.option-wheel__slot--empty {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .option-wheel__slot {
+    transition:
+      flex-grow $duration-medium $ease-out,
+      height $duration-medium $ease-out,
+      background-color $duration-fast;
+  }
+}
