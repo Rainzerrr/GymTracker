@@ -3,6 +3,7 @@ import { Button } from '@shared/atoms/button'
 import { Icon } from '@shared/atoms/icon'
 import { useLiveSessionContext } from '../../contexts/live-session-context'
 import { useExerciseDetails } from '../../hooks/use-exercise-details'
+import { useLiveDuel } from '../../hooks/use-live-duel'
 import { StepRow } from '../../molecules/step-row'
 import { formatRir, formatSet } from '../../utils/format-set'
 import {
@@ -18,6 +19,7 @@ export const RestSteps = () => {
   const { session, openSheet } = useLiveSessionContext()
   const nextExercise = getCurrentExercise(session)
   const { name } = useExerciseDetails(nextExercise)
+  const { lastRound } = useLiveDuel(session)
   const position = session.lastValidatedSet
   const lastExercise = position && findExercise(session, position.exerciseId)
   const lastSet = position && lastExercise?.sets[position.setIndex]
@@ -31,7 +33,10 @@ export const RestSteps = () => {
         <StepRow
           icon="check"
           title={[formatSet(t, lastSet), formatRir(t, lastSet.rir)].filter(Boolean).join(', ')}
-          subtitle={t('rest.lastSet', { number: position.setIndex + 1 })}
+          subtitle={t(lastRound ? `duel.round.${lastRound.outcome}` : 'rest.lastSet', {
+            number: position.setIndex + 1,
+            set: lastRound && formatSet(t, lastRound.previousSet),
+          })}
           action={
             <Button
               label={t('rest.correct')}

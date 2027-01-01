@@ -7,7 +7,7 @@
     "position": "{{current}} of {{total}}",
     "options": "Exercise options"
   },
-  "lastTime": "{{set}} last time",
+  "lastTime": "{{set}} to beat",
   "firstTime": "First time",
   "set": {
     "title": "Set {{number}}",
@@ -158,7 +158,8 @@
       "record_one": "A record today",
       "record_other": "{{count}} records today",
       "tierUp": "You ranked up",
-      "default": "Great workout"
+      "default": "Great workout",
+      "duelWon": "Stronger than last time"
     },
     "e1rm": "Estimated 1RM",
     "bestReps": "reps in a row",
@@ -196,5 +197,26 @@
       "note": "Add a note",
       "remove": "Remove from workout"
     }
+  },
+  "duel": {
+    "you": "You",
+    "past": "Before",
+    "label": "You {{won}}, last time {{lost}}",
+    "title": {
+      "won": "Stronger than last time",
+      "tied": "Level with last time",
+      "lost": "Last time still leads"
+    },
+    "round": {
+      "won": "Set {{number}}, you beat {{set}}",
+      "tied": "Set {{number}}, same as last time",
+      "lost": "Set {{number}}, it was {{set}}"
+    },
+    "rankUp_one": "{{rank}} from {{count}} rep",
+    "rankUp_other": "{{rank}} from {{count}} reps"
+  },
+  "rankUp": {
+    "previous": "You were {{rank}}",
+    "continue": "Continue"
   }
 }

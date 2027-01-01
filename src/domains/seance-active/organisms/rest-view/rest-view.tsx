@@ -5,7 +5,9 @@ import { Icon } from '@shared/atoms/icon'
 import { Panel } from '@shared/atoms/panel'
 import { formatDurationClock } from '@shared/utils/date/format-duration-clock'
 import { useLiveSessionContext } from '../../contexts/live-session-context'
+import { useLiveDuel } from '../../hooks/use-live-duel'
 import { useSessionRest } from '../../hooks/use-session-rest'
+import { DuelScore } from '../../molecules/duel-score'
 import { TickRing } from '../../molecules/tick-ring'
 import { RestSteps } from './rest-steps'
 import './rest-view.scss'
@@ -15,6 +17,7 @@ const ADJUST_SECONDS = 15
 export const RestView = () => {
   const { t } = useTranslation('seanceActive')
   const { session, apply } = useLiveSessionContext()
+  const { duel } = useLiveDuel(session)
   const { remainingSeconds, totalSeconds, adjustRest, skipRest } = useSessionRest(
     session.rest,
     apply,
@@ -54,6 +57,7 @@ export const RestView = () => {
             onClick={() => adjustRest(ADJUST_SECONDS)}
           />
         </div>
+        {duel && <DuelScore duel={duel} />}
         <RestSteps />
       </Panel>
     </div>
