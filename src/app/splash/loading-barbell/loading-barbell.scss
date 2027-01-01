@@ -1,0 +1,91 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+// Trois paires de disques, une toutes les 0,5 s : la dernière est en place quand l'app s'ouvre.
+$plate-interval: 0.5s;
+$line-height: 1.75rem;
+
+.loading-barbell {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-xs $spacing-lg;
+  border-radius: $radius-pill;
+  background-color: $color-ink;
+}
+
+.loading-barbell__bar {
+  flex: 1;
+  min-width: 0;
+  overflow: visible;
+}
+
+.loading-barbell__rod {
+  fill: $color-on-ink-muted;
+}
+
+.loading-barbell__plates--large {
+  --plate-delay: #{$plate-interval};
+
+  fill: $color-accent;
+}
+
+.loading-barbell__plates--medium {
+  --plate-delay: #{$plate-interval * 2};
+
+  fill: $color-on-ink;
+}
+
+.loading-barbell__plates--small {
+  --plate-delay: #{$plate-interval * 3};
+
+  fill: $color-accent-line;
+}
+
+.loading-barbell__weight {
+  flex: none;
+  height: $line-height;
+  overflow: hidden;
+  color: $color-on-ink;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+  line-height: $line-height;
+  text-align: right;
+}
+
+.loading-barbell__weights {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-75%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading-barbell__weights {
+    animation: loading-barbell-count ($plate-interval * 3) steps(3) ($plate-interval * 0.3) both;
+  }
+
+  .loading-barbell__plate {
+    animation: loading-barbell-slide 0.38s $ease-out var(--plate-delay) both;
+  }
+
+  .loading-barbell__plate--left {
+    --plate-origin: -2.5rem;
+  }
+
+  .loading-barbell__plate--right {
+    --plate-origin: 2.5rem;
+  }
+}
+
+@keyframes loading-barbell-count {
+  from {
+    transform: translateY(0);
+  }
+}
+
+@keyframes loading-barbell-slide {
+  from {
+    opacity: 0;
+    transform: translateX(var(--plate-origin));
+  }
+}
