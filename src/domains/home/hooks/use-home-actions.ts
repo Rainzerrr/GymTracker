@@ -1,13 +1,13 @@
 import { useNavigate } from 'react-router-dom'
 import type { HomeDay } from '../types/home-day'
-import type { SessionAction } from '../types/session-action'
+import type { HomeAction } from '../types/session-action'
 
 // Ce que fait chaque action pour le jour choisi : lancer la séance, rouvrir celle d'un jour passé
 // (pour la relire ou la rattraper), ou seulement en voir le contenu.
 export const useHomeActions = (
   { session, entry, date }: HomeDay,
   openPreview: () => void,
-): Record<SessionAction, () => void> => {
+): Record<HomeAction, () => void> => {
   const navigate = useNavigate()
 
   const startSession = () => {
@@ -34,5 +34,6 @@ export const useHomeActions = (
     view: openPerformedSession,
     log: openLog,
     preview: openPreview,
+    plan: () => navigate('/seances/planning'),
   }
 }

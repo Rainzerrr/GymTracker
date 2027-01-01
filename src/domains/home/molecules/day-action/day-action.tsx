@@ -1,19 +1,20 @@
 import { useTranslation } from 'react-i18next'
 import type { IconName } from '@shared/atoms/icon'
 import { ActionButton } from '@shared/molecules/action-button'
-import type { SessionAction } from '../../types/session-action'
+import type { HomeAction } from '../../types/session-action'
 import './day-action.scss'
 
-const ACTION_ICONS: Record<SessionAction, IconName> = {
+const ACTION_ICONS: Record<HomeAction, IconName> = {
   start: 'play',
   resume: 'play',
   view: 'right',
   log: 'pencil',
   preview: 'list',
+  plan: 'calendar',
 }
 
 type DayActionProps = {
-  action: SessionAction
+  action: HomeAction
   onClick: () => void
 }
 
