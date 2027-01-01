@@ -1,31 +1,18 @@
-import type { LiveExercise, LiveSession } from '../../types/live-session'
+import type { LiveSession } from '../../types/live-session'
 import { groupExercises } from './live-exercise'
 
-// Nouvel ordre issu d'un glisser-déposer, superset par superset.
-export const reorderGroups = (session: LiveSession, groups: LiveExercise[][]): LiveSession => ({
-  ...session,
-  exercises: groups.flat(),
-  hasReordered: true,
-})
-
-export const moveExercise = (
-  session: LiveSession,
-  exerciseId: string,
-  direction: 1 | -1,
-): LiveSession => {
+// Déplace un exercice, ou tout son superset d'un bloc. Les positions comptent les blocs.
+export const moveGroup = (session: LiveSession, from: number, to: number): LiveSession => {
   const groups = groupExercises(session.exercises)
-  const from = groups.findIndex((group) => group.some(({ id }) => id === exerciseId))
-  const to = from + direction
 
-  if (from === -1 || to < 0 || to >= groups.length) {
+  if (to < 0 || to >= groups.length) {
     return session
   }
 
-  const reordered = [...groups]
-  reordered[from] = groups[to]
-  reordered[to] = groups[from]
+  const [moved] = groups.splice(from, 1)
+  groups.splice(to, 0, moved)
 
-  return reorderGroups(session, reordered)
+  return { ...session, exercises: groups.flat(), hasReordered: true }
 }
 
 export const toggleSuperset = (session: LiveSession, exerciseId: string): LiveSession => ({

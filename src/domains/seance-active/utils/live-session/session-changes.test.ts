@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createLiveSession } from './create-live-session'
 import { addExercise, postponeExercise, replaceExercise } from './exercise-actions'
-import { moveExercise } from './order-actions'
+import { moveGroup } from './order-actions'
 import { START, aSet, program, replacement } from './live-session.fixtures'
 import { applyChanges, describeChanges, hasChanges } from './session-changes'
 import { addSet, skipExercise, validateSet } from './set-actions'
@@ -44,7 +44,7 @@ describe('applyChanges', () => {
 
   it('remet à sa place un exercice fait plus tard, mais garde un ordre choisi', () => {
     expect(idsFrom(postponeExercise(fresh, 'a'))).toEqual(['a', 'b', 'c'])
-    expect(idsFrom(moveExercise(fresh, 'a', 1))).toEqual(['b', 'c', 'a'])
+    expect(idsFrom(moveGroup(fresh, 0, 1))).toEqual(['b', 'c', 'a'])
   })
 
   it('remplace l’exercice avec son nombre de séries complet', () => {

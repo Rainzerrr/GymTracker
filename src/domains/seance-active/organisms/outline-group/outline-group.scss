@@ -18,16 +18,7 @@
   font-weight: $font-weight-semibold;
 }
 
-// Seule la poignée capte le glissement : le reste de la ligne laisse défiler la page.
 .outline-group__handle {
-  display: grid;
-  place-items: center;
-  width: $tap-target-min;
   height: $tap-target-min;
-  color: $color-text-muted;
-  touch-action: none;
-}
-
-.outline-group__header .outline-group__handle {
-  margin-left: auto;
+  margin: 0 $spacing-sm 0 auto;
 }
