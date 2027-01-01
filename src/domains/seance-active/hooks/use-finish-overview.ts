@@ -1,6 +1,6 @@
 import type { LiveSession } from '../types/live-session'
 import { isSessionFinished } from '../utils/live-session/live-exercise'
-import { computeDurationMinutes } from '../utils/live-session/session-timing'
+import { computeDurationMinutes, isCountedToLastSet } from '../utils/live-session/session-timing'
 import { toLoggedExercises } from '../utils/live-session/to-logged-exercises'
 import { findSessionRecords } from '../utils/session-records'
 import { useExerciseHistory } from './use-exercise-history'
@@ -13,6 +13,7 @@ export const useFinishOverview = (session: LiveSession, now: number) => {
 
   return {
     isFinished: isSessionFinished(session),
+    isCountedToLastSet: isCountedToLastSet(session, now),
     doneSets: sum(session.exercises.map(({ sets }) => sets.length)),
     totalSets: sum(session.exercises.map(({ setCount }) => setCount)),
     durationMinutes: computeDurationMinutes(session, now),

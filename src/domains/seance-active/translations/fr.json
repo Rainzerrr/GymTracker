@@ -141,7 +141,12 @@
     "continue": "Continuer la séance",
     "discard": "Supprimer sans enregistrer",
     "discardConfirm": "Touche encore pour tout supprimer",
-    "leave": "Quitter la séance"
+    "leave": "Quitter la séance",
+    "idle": {
+      "title": "Tu t'arrêtes là ?",
+      "text_one": "{{count}} série sur {{total}} est faite. La durée s'arrête à ta dernière série.",
+      "text_other": "{{count}} séries sur {{total}} sont faites. La durée s'arrête à ta dernière série."
+    }
   },
   "conflict": {
     "title": "{{name}} est en cours",

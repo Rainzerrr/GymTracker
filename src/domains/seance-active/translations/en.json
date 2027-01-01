@@ -141,7 +141,12 @@
     "continue": "Keep going",
     "discard": "Delete without saving",
     "discardConfirm": "Tap again to delete everything",
-    "leave": "Leave workout"
+    "leave": "Leave workout",
+    "idle": {
+      "title": "Stopping here?",
+      "text_one": "{{count}} set of {{total}} done. The duration stops at your last set.",
+      "text_other": "{{count}} sets of {{total}} done. The duration stops at your last set."
+    }
   },
   "conflict": {
     "title": "{{name}} is in progress",

@@ -18,7 +18,7 @@ export type LiveSessionContextValue = {
   apply: (change: (current: LiveSession) => LiveSession) => void
   validate: () => void
   updateDraft: (patch: Partial<SetDraft>) => void
-  complete: () => void
+  complete: (endedAt: number) => void
   discard: () => void
   openSheet: (sheet: LiveSheet) => void
   closeSheet: () => void

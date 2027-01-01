@@ -20,8 +20,8 @@ export const useLiveSessionNavigation = (
     openOutline: () => setSearchParams({ [VIEW_PARAM]: OUTLINE_VIEW }),
     closeOutline: () => setSearchParams({}, { replace: true }),
     collapse: () => navigate('/'),
-    complete: () => {
-      completeSession(session)
+    complete: (endedAt: number) => {
+      completeSession(session, endedAt)
       navigate('/seance-recap', { replace: true })
     },
     discard: () => {
