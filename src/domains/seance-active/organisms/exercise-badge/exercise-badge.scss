@@ -2,6 +2,7 @@
 
 .exercise-badge {
   display: flex;
+  flex-wrap: wrap;
   gap: $spacing-2xs;
 }
 
@@ -22,4 +23,11 @@
 .exercise-badge__rest {
   min-height: $tap-target-min;
   background-color: $color-accent-wash;
+}
+
+// Sur un petit écran, le rang à portée suffit : deux pastilles repousseraient le bouton de validation.
+@media (height <= 740px) {
+  .exercise-badge__last-time:has(+ .rank-up-hint) {
+    display: none;
+  }
 }

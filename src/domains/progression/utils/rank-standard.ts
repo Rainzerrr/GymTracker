@@ -10,7 +10,7 @@ export type ExerciseSetPoint = {
 export const STEPS_PER_TIER = 3
 // En dessous de la moitié du niveau « Débutant », on reste en début de Bronze I
 const ENTRY_RATIO = 0.5
-const EPLEY_DIVISOR = 30
+export const EPLEY_DIVISOR = 30
 
 /**
  * 13 bornes pour 12 paliers : Bronze démarre sous le niveau « Débutant », Argent au « Novice »,

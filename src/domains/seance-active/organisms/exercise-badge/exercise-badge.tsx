@@ -5,6 +5,7 @@ import { primeRestAlert } from '@shared/utils/alerts/rest-alert'
 import { useLiveSessionContext } from '../../contexts/live-session-context'
 import { useExerciseDetails } from '../../hooks/use-exercise-details'
 import { getCurrentExercise } from '../../utils/live-session/live-exercise'
+import { RankUpHint } from '../rank-up-hint'
 import './exercise-badge.scss'
 
 type ExerciseBadgeProps = { canStartRest: boolean }
@@ -26,6 +27,7 @@ export const ExerciseBadge = ({ canStartRest }: ExerciseBadgeProps) => {
   return (
     <div className="exercise-badge">
       <span className="exercise-badge__last-time">{lastTimeLabel}</span>
+      <RankUpHint />
       {canStartRest && (
         <button
           type="button"

@@ -7,7 +7,7 @@
     "position": "{{current}} sur {{total}}",
     "options": "Options de l’exercice"
   },
-  "lastTime": "{{set}} la dernière fois",
+  "lastTime": "{{set}} à battre",
   "firstTime": "Première fois",
   "set": {
     "title": "Série {{number}}",
@@ -167,7 +167,8 @@
       "record_one": "Un record aujourd’hui",
       "record_other": "{{count}} records aujourd’hui",
       "tierUp": "Un palier de franchi",
-      "default": "Belle séance"
+      "default": "Belle séance",
+      "duelWon": "Plus fort que la dernière fois"
     },
     "e1rm": "1RM estimé",
     "bestReps": "reps d’affilée",
@@ -207,5 +208,26 @@
       "note": "Ajouter une note",
       "remove": "Retirer de la séance"
     }
+  },
+  "duel": {
+    "you": "Toi",
+    "past": "Avant",
+    "label": "Toi {{won}}, ta dernière fois {{lost}}",
+    "title": {
+      "won": "Plus fort que la dernière fois",
+      "tied": "À égalité avec la dernière fois",
+      "lost": "La dernière fois garde l’avantage"
+    },
+    "round": {
+      "won": "Série {{number}}, tu bats {{set}}",
+      "tied": "Série {{number}}, comme la dernière fois",
+      "lost": "Série {{number}}, c’était {{set}}"
+    },
+    "rankUp_one": "{{rank}} dès {{count}} rep",
+    "rankUp_other": "{{rank}} dès {{count}} reps"
+  },
+  "rankUp": {
+    "previous": "Tu étais {{rank}}",
+    "continue": "Continuer"
   }
 }

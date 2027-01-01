@@ -1,0 +1,82 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.rank-up-ceremony {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.rank-up-ceremony__stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 60rem;
+  text-align: center;
+}
+
+.rank-up-ceremony__exercise {
+  color: $color-text-muted;
+  font-size: $font-size-lg;
+}
+
+.rank-up-ceremony__coin {
+  position: relative;
+  width: 11.5rem;
+  height: 11.5rem;
+  margin: 4rem 0 3rem;
+  scale: 1.35;
+  transform: rotateY(540deg);
+  transform-style: preserve-3d;
+}
+
+.rank-up-ceremony__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.rank-up-ceremony__face--new {
+  transform: rotateY(180deg);
+}
+
+.rank-up-ceremony__rank {
+  margin-top: $spacing-xl;
+  font-size: $font-size-5xl;
+  letter-spacing: $letter-spacing-heading;
+  line-height: 1;
+}
+
+.rank-up-ceremony__previous {
+  margin-top: $spacing-xs;
+  color: $color-text-muted;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rank-up-ceremony__coin {
+    animation: rank-up-flip 1.8s $ease-out both 0.25s;
+  }
+
+  .rank-up-ceremony__rank,
+  .rank-up-ceremony__previous {
+    animation: rank-up-reveal 0.5s $ease-out both 1.2s;
+  }
+}
+
+@keyframes rank-up-flip {
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(540deg);
+  }
+}
+
+@keyframes rank-up-reveal {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}

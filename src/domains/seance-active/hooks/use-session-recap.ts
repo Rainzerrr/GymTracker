@@ -4,7 +4,8 @@ import { buildExercisePerformanceIndex } from '@domains/progression/utils/build-
 import { computeSessionXp } from '@domains/progression/utils/compute-session-xp'
 import { useLocalStorageState } from '@shared/hooks/use-local-storage-state'
 import type { SessionSummary } from '../types/session-summary'
-import { findTierUps } from '../utils/find-tier-ups'
+import { buildDuelHistory } from '../utils/duel/build-duel-history'
+import { findRankUps } from '../utils/find-rank-ups'
 import { findSessionRecords } from '../utils/session-records'
 import { useSessionLog } from './use-session-log'
 import { useSessionStreak } from './use-session-streak'
@@ -34,7 +35,9 @@ export const useSessionRecap = () => {
     setCount: exercises.reduce((total, { sets }) => total + sets.length, 0),
     xpGained: computeSessionXp(exercises),
     records: findSessionRecords(exercises, previousPerformances),
-    tierUps: findTierUps(exercises, previousPerformances, performances, bodyWeightKg),
+    rankUps: findRankUps(exercises, previousPerformances, performances, bodyWeightKg),
+    duel: buildDuelHistory(sessionLog).find(({ entryId }) => entryId === entry?.id) ?? null,
+    markRankUpsSeen: () => setSummary((current) => current && { ...current, hasSeenRankUps: true }),
     clearProposal: () => setSummary((current) => current && { ...current, proposal: null }),
   }
 }

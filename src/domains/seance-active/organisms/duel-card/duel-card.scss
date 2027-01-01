@@ -1,0 +1,13 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.duel-card {
+  padding: $spacing-sm 0 $spacing-3xs;
+  border-radius: $radius-xl;
+  background-color: $color-surface;
+}
+
+.duel-card__title {
+  padding: 0 $spacing-md;
+  font-size: 1.0625rem;
+  letter-spacing: $letter-spacing-tight;
+}

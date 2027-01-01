@@ -1,0 +1,26 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.duel-record {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding: 0.875rem $spacing-md;
+  border-radius: $radius-xl;
+  background-color: $color-surface;
+}
+
+.duel-record__title {
+  font-size: $font-size-lg;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.duel-record__summary {
+  margin-top: $spacing-3xs;
+  color: $color-text-muted;
+  font-size: $font-size-md;
+}
+
+.duel-record__marks {
+  flex: none;
+}
