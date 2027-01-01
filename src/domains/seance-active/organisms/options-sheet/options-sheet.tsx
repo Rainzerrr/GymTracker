@@ -5,7 +5,7 @@ import { BottomSheet } from '@shared/organisms/bottom-sheet'
 import { useLiveSessionContext } from '../../contexts/live-session-context'
 import { useExerciseDetails } from '../../hooks/use-exercise-details'
 import type { LiveSession } from '../../types/live-session'
-import { postponeExercise } from '../../utils/live-session/exercise-actions'
+import { canPostpone, postponeExercise } from '../../utils/live-session/exercise-actions'
 import { getCurrentExercise, isExerciseComplete } from '../../utils/live-session/live-exercise'
 import {
   canRemoveSet,
@@ -39,11 +39,11 @@ export const OptionsSheet = () => {
     {
       key: 'postpone',
       icon: 'timer',
-      isAvailable: isPending && session.exercises.length > 1,
+      isAvailable: isPending && canPostpone(session, exercise.id),
       onSelect: applyAndClose((current) => postponeExercise(current, exercise.id)),
     },
     {
-      key: 'note',
+      key: exercise.note ? 'editNote' : 'note',
       icon: 'pencil',
       isAvailable: true,
       onSelect: () => openSheet({ kind: 'note', exerciseId: exercise.id }),

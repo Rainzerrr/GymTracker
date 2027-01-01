@@ -1,4 +1,4 @@
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import type { LiveSession } from '../types/live-session'
 import type { useLiveSession } from './use-live-session'
 import { useSessionCompletion } from './use-session-completion'
@@ -12,13 +12,24 @@ export const useLiveSessionNavigation = (
   session: LiveSession,
 ) => {
   const navigate = useNavigate()
+  const state = useLocation().state as { isOpenedFromSession?: boolean } | null
   const [searchParams, setSearchParams] = useSearchParams()
   const { completeSession } = useSessionCompletion()
 
+  // Ouvert depuis la séance, le plan se referme en revenant en arrière ; sinon il n'y a rien derrière.
+  const closeOutline = () => {
+    if (state?.isOpenedFromSession) {
+      void navigate(-1)
+    } else {
+      setSearchParams({}, { replace: true })
+    }
+  }
+
   return {
     isOutlineOpen: searchParams.get(VIEW_PARAM) === OUTLINE_VIEW,
-    openOutline: () => setSearchParams({ [VIEW_PARAM]: OUTLINE_VIEW }),
-    closeOutline: () => setSearchParams({}, { replace: true }),
+    openOutline: () =>
+      setSearchParams({ [VIEW_PARAM]: OUTLINE_VIEW }, { state: { isOpenedFromSession: true } }),
+    closeOutline,
     collapse: () => navigate('/'),
     complete: (endedAt: number) => {
       completeSession(session, endedAt)

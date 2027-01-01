@@ -7,18 +7,29 @@ export type SetSlot = {
   reps: number
 }
 
-// Les séries d'un exercice dans l'ordre d'affichage : faites, passées, en cours, à venir.
+const getStatus = (index: number, doneCount: number, skippedFrom: number): SetSlot['status'] => {
+  if (index < doneCount) {
+    return 'done'
+  }
+
+  if (index >= skippedFrom) {
+    return 'skipped'
+  }
+
+  return index === doneCount ? 'current' : 'todo'
+}
+
+// Les séries d'un exercice dans l'ordre d'affichage. Passer une série, c'est en faire une de moins :
+// elle est barrée au bout, et les numéros restent ceux des séries vraiment faites.
 export const buildSetSlots = (
   { sets, skippedSets, setCount }: LiveExercise,
   draft: SetDraft,
 ): SetSlot[] => {
-  const handled = sets.length + skippedSets
+  const length = Math.max(setCount, sets.length + skippedSets)
 
-  return Array.from({ length: Math.max(setCount, handled) }, (_unused, index) => {
+  return Array.from({ length }, (_unused, index) => {
     const { weight, reps } = sets[index] ?? draft
-    const isSkipped = index >= sets.length && index < handled
-    const pendingStatus = index === handled ? 'current' : 'todo'
-    const status = index < sets.length ? 'done' : isSkipped ? 'skipped' : pendingStatus
+    const status = getStatus(index, sets.length, length - skippedSets)
 
     return { number: index + 1, status, weight, reps }
   })

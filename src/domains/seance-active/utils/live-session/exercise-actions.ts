@@ -1,12 +1,22 @@
 import type { LibraryExercise } from '@domains/seances/types/library-exercise'
 import type { SessionExercise } from '@domains/seances/types/session-exercise'
-import { findExercise, findGroup, isExerciseComplete, toLiveExercise } from './live-exercise'
+import {
+  findExercise,
+  findGroup,
+  getCurrentExercise,
+  isExerciseComplete,
+  toLiveExercise,
+} from './live-exercise'
 import { goToNextExercise } from './next-exercise'
 import type { LiveExercise, LiveSession } from '../../types/live-session'
 
+// Ajouté une fois l'exercice en cours terminé, le nouveau est celui qu'on va faire.
 export const addExercise = (session: LiveSession, exercise: SessionExercise): LiveSession => ({
   ...session,
   exercises: [...session.exercises, toLiveExercise({ ...exercise, linkedToNext: false })],
+  currentExerciseId: isExerciseComplete(getCurrentExercise(session))
+    ? exercise.id
+    : session.currentExerciseId,
 })
 
 const swapIdentity = (exercise: LiveExercise, replacement: LibraryExercise): LiveExercise => ({
@@ -98,15 +108,28 @@ export const removeExercise = (session: LiveSession, exerciseId: string): LiveSe
   return isExerciseComplete(neighbour) ? goToNextExercise(onNeighbour) : onNeighbour
 }
 
+// Il faut autre chose à faire en attendant.
+export const canPostpone = (session: LiveSession, exerciseId: string): boolean => {
+  const group = findGroup(session.exercises, exerciseId)
+
+  return session.exercises.some(
+    (exercise) => !group.includes(exercise) && !isExerciseComplete(exercise),
+  )
+}
+
 // Un superset se déplace d'un bloc : le séparer changerait l'entraînement.
 export const postponeExercise = (session: LiveSession, exerciseId: string): LiveSession => {
   const group = findGroup(session.exercises, exerciseId)
   const others = session.exercises.filter((exercise) => !group.includes(exercise))
   const nextExercise = others.find((exercise) => !isExerciseComplete(exercise))
 
+  if (!nextExercise) {
+    return session
+  }
+
   return {
     ...session,
     exercises: [...others, ...group],
-    currentExerciseId: nextExercise?.id ?? session.currentExerciseId,
+    currentExerciseId: nextExercise.id,
   }
 }

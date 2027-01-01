@@ -4,12 +4,8 @@ import { Icon } from '@shared/atoms/icon'
 import { useLiveSessionContext } from '../../contexts/live-session-context'
 import { useExerciseDetails } from '../../hooks/use-exercise-details'
 import { StepRow } from '../../molecules/step-row'
-import { formatRir, formatSet } from '../../utils/format-set'
-import {
-  countHandledSets,
-  findExercise,
-  getCurrentExercise,
-} from '../../utils/live-session/live-exercise'
+import { formatLoad, formatRir } from '../../utils/format-set'
+import { findExercise, getCurrentExercise } from '../../utils/live-session/live-exercise'
 import './rest-steps.scss'
 
 // Pendant le repos : la série qu'on vient de faire, encore corrigeable, et celle qui arrive.
@@ -30,7 +26,7 @@ export const RestSteps = () => {
       {position && lastSet && (
         <StepRow
           icon="check"
-          title={[formatSet(t, lastSet), formatRir(t, lastSet.rir)].filter(Boolean).join(', ')}
+          title={[formatLoad(t, lastSet), formatRir(t, lastSet.rir)].filter(Boolean).join(', ')}
           subtitle={t('rest.lastSet', { number: position.setIndex + 1 })}
           action={
             <Button
@@ -45,11 +41,11 @@ export const RestSteps = () => {
       <StepRow
         icon="right"
         isHighlighted
-        title={formatSet(t, session.draft)}
+        title={formatLoad(t, session.draft)}
         subtitle={t(nextSetKey, {
           name,
-          number: countHandledSets(nextExercise) + 1,
-          total: nextExercise.setCount,
+          number: nextExercise.sets.length + 1,
+          total: nextExercise.setCount - nextExercise.skippedSets,
         })}
         action={
           <Button

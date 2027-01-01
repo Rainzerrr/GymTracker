@@ -33,7 +33,10 @@ export const SessionBuilderPage = () => {
   }
 
   const handleSave = () => {
-    guard.release()
+    if (!guard.release()) {
+      return
+    }
+
     builder.save()
 
     if (builder.isNew) {

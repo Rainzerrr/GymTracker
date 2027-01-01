@@ -100,6 +100,10 @@
     "skipExercise": {
       "title": "Passer l'exercice",
       "subtitle": "Les séries déjà faites sont gardées"
+    },
+    "editNote": {
+      "title": "Modifier la note",
+      "subtitle": "Sensations, réglage de la machine"
     }
   },
   "replace": {

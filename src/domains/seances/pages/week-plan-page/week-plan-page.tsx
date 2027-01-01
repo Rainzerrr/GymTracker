@@ -27,9 +27,10 @@ export const WeekPlanPage = () => {
   ].join(', ')
 
   const handleSave = () => {
-    guard.release()
-    save()
-    goBack()
+    if (guard.release()) {
+      save()
+      goBack()
+    }
   }
 
   const handleSaveAndLeave = () => {
