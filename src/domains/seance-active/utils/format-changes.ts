@@ -8,6 +8,7 @@ const CHANGE_KINDS = [
   'removedExercises',
   'replacedExercises',
   'reordered',
+  'supersets',
 ] as const
 
 // « 1 série ajoutée, 1 exercice remplacé »

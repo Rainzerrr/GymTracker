@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createLiveSession } from './create-live-session'
-import { addExercise, postponeExercise, replaceExercise } from './exercise-actions'
-import { moveGroup } from './order-actions'
+import { addExercise, postponeExercise, removeExercise, replaceExercise } from './exercise-actions'
+import { moveGroup, toggleSuperset } from './order-actions'
 import { START, aSet, program, replacement } from './live-session.fixtures'
 import { applyChanges, describeChanges, hasChanges } from './session-changes'
 import { addSet, skipExercise, validateSet } from './set-actions'
@@ -33,6 +33,34 @@ describe('describeChanges', () => {
       removedExercises: 0,
       replacedExercises: 1,
       reordered: 0,
+      supersets: 0,
+    })
+  })
+
+  it('ne compte pas ce qui revient au point de départ', () => {
+    const replaced = replaceExercise(fresh, 'a', replacement, 'x')
+    const original = { ...replacement, id: 'lib-a', name: 'a' }
+
+    expect(hasChanges(describeFrom(moveGroup(moveGroup(fresh, 0, 1), 1, 0)))).toBe(false)
+    expect(hasChanges(describeFrom(replaceExercise(replaced, 'x', original, 'y')))).toBe(false)
+    expect(hasChanges(describeFrom(toggleSuperset(toggleSuperset(fresh, 'b'), 'b')))).toBe(false)
+  })
+
+  it('compte un exercice ajouté puis remplacé comme un simple ajout', () => {
+    const added = addExercise(fresh, { ...program.exercises[0], id: 'd' })
+
+    expect(describeFrom(replaceExercise(added, 'd', replacement, 'x'))).toMatchObject({
+      addedExercises: 1,
+      replacedExercises: 0,
+    })
+  })
+
+  it('signale un superset formé ou défait, mais pas celui d’un exercice retiré', () => {
+    expect(describeFrom(toggleSuperset(fresh, 'a')).supersets).toBe(1)
+    expect(describeFrom(toggleSuperset(fresh, 'b')).supersets).toBe(1)
+    expect(describeFrom(removeExercise(fresh, 'c'))).toMatchObject({
+      removedExercises: 1,
+      supersets: 0,
     })
   })
 })
