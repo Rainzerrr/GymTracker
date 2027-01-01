@@ -1,0 +1,6 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.day-panel__tiles {
+  display: flex;
+  gap: $spacing-xs;
+}

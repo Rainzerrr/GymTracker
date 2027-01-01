@@ -38,7 +38,7 @@ export const ProgramProposalCard = ({ proposal, onAnswered }: ProgramProposalCar
         />
         <Button
           label={t('proposal.update')}
-          variant="soft"
+          variant="wash"
           size="sm"
           fullWidth
           onClick={handleUpdate}

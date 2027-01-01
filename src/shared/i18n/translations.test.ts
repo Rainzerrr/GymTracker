@@ -5,11 +5,20 @@ import reglagesEn from '@domains/reglages/translations/en.json'
 import reglagesFr from '@domains/reglages/translations/fr.json'
 import seanceActiveEn from '@domains/seance-active/translations/en.json'
 import seanceActiveFr from '@domains/seance-active/translations/fr.json'
+import homeEn from '@domains/home/translations/en.json'
+import homeFr from '@domains/home/translations/fr.json'
+import profilEn from '@domains/profil/translations/en.json'
+import profilFr from '@domains/profil/translations/fr.json'
+import seancesEn from '@domains/seances/translations/en.json'
+import seancesFr from '@domains/seances/translations/fr.json'
 import commonEn from './locales/en/common.json'
 import commonFr from './locales/fr/common.json'
 
 // À compléter avec chaque domaine dès que ses textes anglais sont prêts.
 const NAMESPACES = {
+  seances: { fr: seancesFr, en: seancesEn },
+  profil: { fr: profilFr, en: profilEn },
+  home: { fr: homeFr, en: homeEn },
   common: { fr: commonFr, en: commonEn },
   onboarding: { fr: onboardingFr, en: onboardingEn },
   reglages: { fr: reglagesFr, en: reglagesEn },

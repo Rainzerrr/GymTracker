@@ -1,78 +1,63 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { PageTemplate } from '@shared/templates/page-template'
+import { usePlayerLevel } from '@domains/progression/hooks/use-player-level'
 import { useDataBackup } from '@shared/hooks/use-data-backup'
-import { useResetAllData } from '@shared/hooks/use-reset-all-data'
-import { formatDateLabel } from '@shared/utils/date/format-date-label'
 import { useBodyWeight } from '../../hooks/use-body-weight'
 import { useProfilIdentity } from '../../hooks/use-profil-identity'
 import { useProfilOverview } from '../../hooks/use-profil-overview'
-import { ProfilBackup } from '../../organisms/profil-backup'
+import { BackupSheet } from '../../organisms/backup-sheet'
+import { BodyWeightSheet } from '../../organisms/body-weight-sheet'
 import { ProfilBodyWeight } from '../../organisms/profil-body-weight'
 import { ProfilHeader } from '../../organisms/profil-header'
-import { ProfilMuscleSplit } from '../../organisms/profil-muscle-split'
-import { ProfilOnboarding } from '../../organisms/profil-onboarding'
-import { ProfilRecentSessions } from '../../organisms/profil-recent-sessions'
-import { ProfilResetData } from '../../organisms/profil-reset-data'
-import { ProfilShortcuts } from '../../organisms/profil-shortcuts'
-import { ProfilStats } from '../../organisms/profil-stats'
-import { formatTrainingDuration } from '../../utils/format-training-duration'
+import { ProfilMenu } from '../../organisms/profil-menu'
+import { ProfilTotals } from '../../organisms/profil-totals'
+import './profil-page.scss'
 
 export const ProfilPage = () => {
+  const { t } = useTranslation('profil')
   const navigate = useNavigate()
-  const { resetAllData } = useResetAllData()
-  const { importState, exportData, readFile, cancelImport, confirmImport } = useDataBackup()
-  const { storedBodyWeightKg, setBodyWeightKg, history, recordBodyWeight, removeEntry } =
-    useBodyWeight()
+  const [openSheet, setOpenSheet] = useState<'weight' | 'backup' | null>(null)
   const { displayName, setDisplayName, memberSinceIso } = useProfilIdentity()
-  const {
-    sessionsCompletedCount,
-    totalMinutesTrained,
-    totalSets,
-    currentStreakSessions,
-    muscleSplit,
-    recentEntries,
-  } = useProfilOverview()
+  const { level, levelTitle, currentXp, xpToNextLevel } = usePlayerLevel()
+  const { bodyWeightKg, history, recordBodyWeight, removeEntry } = useBodyWeight()
+  const totals = useProfilOverview()
+  const backup = useDataBackup()
+
+  const closeSheet = () => setOpenSheet(null)
 
   return (
-    <PageTemplate
-      header={
-        <ProfilHeader
-          displayName={displayName}
-          memberSinceLabel={formatDateLabel(memberSinceIso)}
-          onSaveName={setDisplayName}
-        />
-      }
-    >
-      <ProfilStats
-        sessionsCompletedCount={sessionsCompletedCount}
-        trainingDurationLabel={formatTrainingDuration(totalMinutesTrained)}
-        totalSets={totalSets}
-        currentStreakSessions={currentStreakSessions}
+    <main className="profil-page">
+      <ProfilHeader
+        displayName={displayName}
+        levelLabel={t('header.level', { level, title: levelTitle })}
+        levelProgress={currentXp / xpToNextLevel}
+        onSaveName={setDisplayName}
+        onOpenSettings={() => navigate('/profil/reglages')}
       />
+      <ProfilTotals {...totals} />
       <ProfilBodyWeight
-        bodyWeightKg={storedBodyWeightKg}
-        onChange={setBodyWeightKg}
+        bodyWeightKg={bodyWeightKg}
         history={history}
-        onRecord={recordBodyWeight}
-        onRemoveEntry={removeEntry}
+        onWeigh={() => setOpenSheet('weight')}
       />
-      <ProfilMuscleSplit items={muscleSplit} />
-      <ProfilRecentSessions entries={recentEntries} />
-      <ProfilShortcuts
-        onSessionsClick={() => navigate('/seances')}
-        onPlanningClick={() => navigate('/seances/planning')}
-        onProgressionClick={() => navigate('/progression')}
-        onSettingsClick={() => navigate('/profil/reglages')}
+      <ProfilMenu
+        onOpenPlanning={() => navigate('/seances/planning')}
+        onOpenBackup={() => setOpenSheet('backup')}
+        onOpenTour={() => navigate('/onboarding')}
       />
-      <ProfilOnboarding onOpen={() => navigate('/onboarding')} />
-      <ProfilBackup
-        importState={importState}
-        onExport={exportData}
-        onFileSelected={readFile}
-        onCancelImport={cancelImport}
-        onConfirmImport={confirmImport}
-      />
-      <ProfilResetData onReset={resetAllData} />
-    </PageTemplate>
+      {openSheet === 'weight' && (
+        <BodyWeightSheet
+          bodyWeightKg={bodyWeightKg}
+          history={history}
+          onRecord={recordBodyWeight}
+          onRemoveEntry={removeEntry}
+          onClose={closeSheet}
+        />
+      )}
+      {openSheet === 'backup' && (
+        <BackupSheet backup={backup} memberSinceIso={memberSinceIso} onClose={closeSheet} />
+      )}
+    </main>
   )
 }

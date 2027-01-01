@@ -49,6 +49,10 @@
   color: $color-accent-ink;
 }
 
+.button--wash {
+  background-color: $color-accent-wash;
+}
+
 .button--surface {
   background-color: $color-surface;
 }
@@ -68,8 +72,4 @@
 
 .button--dashed {
   border: 1.5px dashed $color-border-strong;
-}
-
-.button--soft {
-  background-color: $color-accent-wash;
 }

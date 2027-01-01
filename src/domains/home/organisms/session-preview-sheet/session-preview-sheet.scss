@@ -1,70 +1,24 @@
 @use 'shared/styles/abstracts/variables' as *;
 
-.session-preview-sheet__summary {
-  margin: 0;
-  color: $color-text;
-  font-size: $font-size-base;
-  font-weight: $font-weight-semibold;
-}
+$sheet-bottom: calc(#{$spacing-lg} + env(safe-area-inset-bottom));
 
-.session-preview-sheet__muted {
+.session-preview-sheet__facts {
+  padding: 0 $spacing-2xs;
   color: $color-text-muted;
-  font-size: $font-size-xs;
-}
-
-.session-preview-sheet__summary + .session-preview-sheet__muted {
-  display: block;
-  margin: $spacing-3xs 0 0;
-}
-
-.session-preview-sheet__muscles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $spacing-xs;
-  margin: $spacing-sm 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.session-preview-sheet__muscle {
-  padding: $spacing-3xs $spacing-sm;
-  border-radius: $radius-pill;
-  background-color: $color-accent-wash;
-  color: $color-accent-strong;
-  font-size: $font-size-xs;
-  font-weight: $font-weight-medium;
+  font-size: $font-size-md;
 }
 
 .session-preview-sheet__exercises {
   display: flex;
   flex-direction: column;
-  gap: $spacing-md;
-  margin: $spacing-md 0;
-  padding: 0;
-  list-style: none;
+  gap: $spacing-xs;
 }
 
-.session-preview-sheet__exercise {
-  display: flex;
-  align-items: flex-start;
-  gap: $spacing-sm;
-}
-
-.session-preview-sheet__text {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-3xs;
-  min-width: 0;
-}
-
-.session-preview-sheet__name {
-  color: $color-text;
-  font-size: $font-size-md;
-  font-weight: $font-weight-medium;
-}
-
-.session-preview-sheet__target {
-  color: $color-accent-strong;
-  font-size: $font-size-xs;
-  font-weight: $font-weight-semibold;
+// Reste sous le pouce, même avec dix exercices, et couvre la marge basse de la feuille.
+.session-preview-sheet__start {
+  position: sticky;
+  bottom: calc(-1 * #{$sheet-bottom});
+  margin-bottom: calc(-1 * #{$sheet-bottom});
+  padding: $spacing-lg 0 $sheet-bottom;
+  background: linear-gradient(transparent, $color-surface-quiet 45%);
 }

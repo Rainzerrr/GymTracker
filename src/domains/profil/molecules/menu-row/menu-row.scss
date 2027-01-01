@@ -1,0 +1,19 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  width: 100%;
+  min-height: 3.375rem;
+  font-weight: $font-weight-medium;
+  text-align: left;
+}
+
+.menu-row__label {
+  flex: 1;
+}
+
+.menu-row__arrow {
+  color: $color-text-dim;
+}

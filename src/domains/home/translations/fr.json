@@ -1,66 +1,89 @@
 {
-  "cta": "Commencer la séance",
-  "resumeCta": "Reprendre la séance",
-  "viewSessionCta": "Voir la séance",
-  "previewCta": "Aperçu",
-  "weekStrip": {
-    "status": {
-      "done": "Terminé",
-      "missed": "Manqué",
-      "scheduled": "Prévu",
-      "rest": "Repos",
-      "before-start": "Avant le début"
-    }
+  "streak_zero": "Aucune séance d'affilée",
+  "streak_one": "{{count}} séance d'affilée",
+  "streak_other": "{{count}} séances d'affilée",
+  "openList": {
+    "preview": "Voir les exercices",
+    "week": "Voir ma semaine"
   },
-  "nextWorkout": {
-    "meta": "~{{duration}} min · {{count}} exercices",
-    "completedBadge": "Terminé",
-    "missedBadge": "Manqué"
+  "action": {
+    "start": "Commencer la séance",
+    "resume": "Reprendre la séance",
+    "view": "Voir la séance",
+    "log": "Rattraper la séance",
+    "preview": "Voir les exercices"
   },
-  "restDay": {
-    "title": "Jour de repos",
-    "meta": "Profite de ta récupération, ou fais ta routine posture ci-dessous.",
-    "metaNoRoutine": "Profite de ta récupération."
+  "subtitle": {
+    "planned_one": "{{day}}, {{count}} exercice",
+    "planned_other": "{{day}}, {{count}} exercices",
+    "resume": "{{day}}, séance en cours",
+    "done": "{{day}}, séance faite",
+    "missed": "{{day}}, séance manquée"
   },
-  "todaySection": {
-    "label": "Cette semaine",
-    "streakTitle": "Streak séances",
-    "streakSubtitle": "séances d'affilée, repos compris",
-    "postureTitle": "Routine posture",
-    "postureNotValidated": "Pas encore validée aujourd'hui",
-    "postureValidated": "Validée aujourd'hui",
-    "validate": "Valider",
-    "viewSteps_one": "Voir l'étape",
-    "viewSteps_other": "Voir les {{count}} étapes"
+  "stats": {
+    "minutes": "min",
+    "sets_one": "série",
+    "sets_other": "séries"
   },
-  "progressSection": {
-    "label": "Progression",
-    "volumeTitle": "Objectifs de la semaine",
-    "volumeSubtitle": "{{reached}}/{{total}} muscles ont atteint l'objectif"
+  "dayStatus": {
+    "done": "séance faite",
+    "missed": "séance manquée",
+    "scheduled": "séance prévue",
+    "rest": "pas de séance",
+    "before-start": "avant le début du programme"
+  },
+  "week": {
+    "title": "Ta semaine",
+    "day": "{{day}}, {{status}}"
+  },
+  "volume": {
+    "muscles": "muscles",
+    "description": "{{reached}} muscles sur {{total}} ont atteint l'objectif de la semaine"
+  },
+  "rest": {
+    "title": "Repos",
+    "next": "Prochaine séance :",
+    "nextSession": "{{name}}, {{day}}"
   },
   "welcome": {
-    "title": "Bienvenue sur GymTracker",
-    "meta": "Commence avec un programme Push / Pull / Jambes sur trois jours, ou crée ta propre séance.",
-    "installStarter": "Utiliser le programme de départ",
+    "title": "Bienvenue",
+    "meta": "Pars d'un programme Push, Pull, Jambes sur trois jours, ou crée ta propre séance.",
+    "installStarter": "Utiliser ce programme",
     "createSession": "Créer ma séance"
   },
-  "postureRoutine": {
-    "sheetTitle": "Routine posture",
-    "sheetEyebrow": "Aujourd'hui",
+  "posture": {
+    "title": "Routine posture",
+    "progress": "{{done}} sur {{total}}",
     "validate": "Valider la routine",
+    "validated": "Faite aujourd'hui"
+  },
+  "postureRoutine": {
     "defaultSteps": [
-      "Rétraction scapulaire : 2 × 10 répétitions",
-      "Étirement des pectoraux dans l'encadrement d'une porte : 30 s de chaque côté",
-      "Chin tucks (menton rentré) : 2 × 10 répétitions",
-      "Étirement des fléchisseurs de hanche : 30 s de chaque côté",
-      "Chat-vache : 10 répétitions lentes"
+      "Rétraction scapulaire : 2 × 10",
+      "Étirement des pectoraux : 30 s",
+      "Chin tucks : 2 × 10",
+      "Fléchisseurs de hanche : 30 s",
+      "Chat-vache : 10 lentes"
     ]
   },
   "preview": {
-    "eyebrow": "Aperçu de la séance",
-    "summary": "~{{duration}} min · {{count}} exercices",
-    "lastDone": "Dernière fois {{when}}",
+    "summary_one": "Environ {{duration}} min, {{count}} exercice",
+    "summary_other": "Environ {{duration}} min, {{count}} exercices",
+    "exercise": "{{target}}, {{rest}}",
+    "lastDone": "Faite {{when}}",
     "neverDone": "Pas encore faite",
-    "firstTime": "Première fois : on part de zéro"
+    "firstTime": "Première fois sur cet exercice",
+    "lastSets": "Dernière fois : {{sets}}",
+    "lastReps": "Dernière fois : {{reps}} reps",
+    "target": {
+      "repeat": "Objectif : {{weight}} kg × {{reps}}",
+      "moreReps": "Objectif : {{weight}} kg × {{reps}}, une rep de plus",
+      "moreWeight": "Objectif : {{weight}} kg × {{reps}}, on monte la charge",
+      "consolidate": "Objectif : {{weight}} kg × {{reps}}, on confirme cette charge"
+    },
+    "targetReps": {
+      "repeat": "Objectif : {{reps}} reps",
+      "moreReps": "Objectif : {{reps}} reps, une de plus"
+    }
   }
 }

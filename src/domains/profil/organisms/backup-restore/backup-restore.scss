@@ -1,0 +1,26 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.backup-restore {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  padding: $spacing-md;
+  border-radius: $radius-xl;
+  background-color: $color-danger-wash;
+}
+
+.backup-restore__title {
+  font-size: $font-size-lg;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.backup-restore__warning {
+  font-weight: $font-weight-medium;
+}
+
+.backup-restore__actions {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  margin-top: $spacing-sm;
+}

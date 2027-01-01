@@ -1,0 +1,58 @@
+@use 'shared/styles/abstracts/variables' as *;
+@use 'shared/styles/abstracts/mixins' as *;
+
+.posture-checklist__item + .posture-checklist__item {
+  border-top: 1.5px solid $color-border;
+}
+
+.posture-checklist__step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-height: $tap-target-min;
+  padding: $spacing-2xs;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.posture-checklist__input {
+  @include visually-hidden;
+}
+
+.posture-checklist__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 2px solid $color-border-strong;
+  border-radius: $radius-pill;
+}
+
+.posture-checklist__input:checked + .posture-checklist__mark {
+  border-color: $color-accent;
+  background-color: $color-accent;
+}
+
+.posture-checklist__input:focus-visible + .posture-checklist__mark {
+  outline: 2px solid $color-accent-strong;
+  outline-offset: 2px;
+}
+
+.posture-checklist__name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.posture-checklist__input:checked ~ .posture-checklist__name {
+  color: $color-text-muted;
+}
+
+.posture-checklist__detail {
+  max-width: 45%;
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+  text-align: right;
+}

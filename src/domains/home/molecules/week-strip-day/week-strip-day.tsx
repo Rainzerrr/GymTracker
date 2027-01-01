@@ -1,38 +1,45 @@
 import { useTranslation } from 'react-i18next'
+import { Icon, type IconName } from '@shared/atoms/icon'
+import { classNames } from '@shared/utils/class-names/class-names'
 import { getTodayLabel } from '@shared/utils/date/get-today-label'
-import type { WeekStripDayProps } from './week-strip-day.types'
+import type { HomeDay } from '../../types/home-day'
+import type { WeekDayStatus } from '../../types/week-day-status'
 import './week-strip-day.scss'
 
-export const WeekStripDay = ({
-  date,
-  initial,
-  status,
-  isToday,
-  isSelected,
-  onClick,
-}: WeekStripDayProps) => {
+const STATUS_ICONS: Partial<Record<WeekDayStatus, IconName>> = {
+  done: 'check',
+  missed: 'close',
+}
+
+type WeekStripDayProps = {
+  day: HomeDay
+  isSelected: boolean
+  onClick: () => void
+}
+
+export const WeekStripDay = ({ day, isSelected, onClick }: WeekStripDayProps) => {
   const { t } = useTranslation('home')
-  const rootClassName = ['week-strip-day', isSelected && 'week-strip-day--selected']
-    .filter(Boolean)
-    .join(' ')
-  const letterClassName = ['week-strip-day__letter', isToday && 'week-strip-day__letter--today']
-    .filter(Boolean)
-    .join(' ')
-  const dotClassName = [
-    'week-strip-day__dot',
-    `week-strip-day__dot--${status}`,
-    isToday && 'week-strip-day__dot--today',
-  ]
-    .filter(Boolean)
-    .join(' ')
-  const ariaLabel = `${getTodayLabel(date)} — ${t(`weekStrip.status.${status}`)}`
+  const { date, initial, status, isToday } = day
+  const icon = STATUS_ICONS[status]
+  const className = classNames(
+    'week-strip-day',
+    `week-strip-day--${status}`,
+    isSelected && 'week-strip-day--selected',
+  )
 
   return (
-    <button type="button" className={rootClassName} onClick={onClick} aria-label={ariaLabel}>
-      <span className={letterClassName} aria-hidden="true">
-        {initial}
+    <button
+      type="button"
+      className={className}
+      aria-label={`${getTodayLabel(date)}, ${t(`dayStatus.${status}`)}`}
+      aria-pressed={isSelected}
+      aria-current={isToday ? 'date' : undefined}
+      onClick={onClick}
+    >
+      <span>{initial}</span>
+      <span className="week-strip-day__mark">
+        {icon ? <Icon name={icon} size="sm" /> : <span className="week-strip-day__dot" />}
       </span>
-      <span className={dotClassName} aria-hidden="true" />
     </button>
   )
 }

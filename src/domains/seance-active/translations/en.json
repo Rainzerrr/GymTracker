@@ -196,17 +196,5 @@
       "note": "Add a note",
       "remove": "Remove from workout"
     }
-  },
-  "lastSets": "Last time: {{sets}}",
-  "lastSetsReps": "Last time: {{reps}} reps",
-  "target": {
-    "repeat": "Goal: {{weight}} kg × {{reps}}",
-    "moreReps": "Goal: {{weight}} kg × {{reps}}, one more rep",
-    "moreWeight": "Goal: {{weight}} kg × {{reps}}, adding weight",
-    "consolidate": "Goal: {{weight}} kg × {{reps}}, locking in this weight"
-  },
-  "targetReps": {
-    "repeat": "Goal: {{reps}} reps",
-    "moreReps": "Goal: {{reps}} reps, one more"
   }
 }

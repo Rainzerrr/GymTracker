@@ -1,6 +1,6 @@
 import type { IconName } from '@shared/atoms/icon'
 
-export type ButtonVariant = 'accent' | 'surface' | 'quiet' | 'ink' | 'danger' | 'dashed' | 'soft'
+export type ButtonVariant = 'accent' | 'wash' | 'surface' | 'quiet' | 'ink' | 'danger' | 'dashed'
 
 export type ButtonProps = {
   label: string

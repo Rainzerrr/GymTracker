@@ -196,17 +196,5 @@
       "note": "Ajouter une note",
       "remove": "Retirer de la séance"
     }
-  },
-  "lastSets": "Dernière fois : {{sets}}",
-  "lastSetsReps": "Dernière fois : {{reps}} reps",
-  "target": {
-    "repeat": "Objectif : {{weight}} kg × {{reps}}",
-    "moreReps": "Objectif : {{weight}} kg × {{reps}} · une rep de plus",
-    "moreWeight": "Objectif : {{weight}} kg × {{reps}} · on monte la charge",
-    "consolidate": "Objectif : {{weight}} kg × {{reps}} · on confirme cette charge"
-  },
-  "targetReps": {
-    "repeat": "Objectif : {{reps}} reps",
-    "moreReps": "Objectif : {{reps}} reps · une de plus"
   }
 }

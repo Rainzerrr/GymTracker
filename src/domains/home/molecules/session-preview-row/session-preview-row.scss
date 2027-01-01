@@ -1,0 +1,14 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.session-preview-row__target {
+  color: $color-accent-strong;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  line-height: 1.3;
+}
+
+.session-preview-row__history {
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+  line-height: 1.3;
+}
