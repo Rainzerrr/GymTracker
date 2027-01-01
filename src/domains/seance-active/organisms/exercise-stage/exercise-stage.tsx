@@ -6,7 +6,7 @@ import { IconButton } from '@shared/atoms/icon-button'
 import { classNames } from '@shared/utils/class-names/class-names'
 import { useLiveSessionContext } from '../../contexts/live-session-context'
 import { useExerciseDetails } from '../../hooks/use-exercise-details'
-import { getCurrentExercise } from '../../utils/live-session/live-exercise'
+import { findGroup, getCurrentExercise } from '../../utils/live-session/live-exercise'
 import './exercise-stage.scss'
 
 type ExerciseStageProps = {
@@ -19,7 +19,8 @@ export const ExerciseStage = ({ badge }: ExerciseStageProps) => {
   const { session, openOutline, openSheet } = useLiveSessionContext()
   const exercise = getCurrentExercise(session)
   const { name, illustration } = useExerciseDetails(exercise)
-  const position = t('stage.position', {
+  const isInSuperset = findGroup(session.exercises, exercise.id).length > 1
+  const position = t(isInSuperset ? 'stage.supersetPosition' : 'stage.position', {
     current: session.exercises.indexOf(exercise) + 1,
     total: session.exercises.length,
   })

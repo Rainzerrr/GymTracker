@@ -5,7 +5,8 @@
   },
   "stage": {
     "position": "{{current}} of {{total}}",
-    "options": "Exercise options"
+    "options": "Exercise options",
+    "supersetPosition": "{{current}} of {{total}}, superset"
   },
   "lastTime": "{{set}} to beat",
   "firstTime": "First time",
