@@ -1,37 +1,33 @@
+import { Athlete } from '@shared/atoms/athlete'
+import type { OnboardingStep } from '../../data/onboarding-steps'
+import { delayStyle } from '../../utils/delay-style'
 import type { CarouselDirection } from '../../utils/move-to-step'
-import type { OnboardingStepId } from '../../data/onboarding-steps'
-import { OnboardingFeatures } from '../onboarding-features'
-import { OnboardingIntro } from '../onboarding-intro'
-import { OnboardingLevel } from '../onboarding-level'
-import { OnboardingRanks } from '../onboarding-ranks'
-import { OnboardingStart } from '../onboarding-start'
-import type { OnboardingStartProps } from '../onboarding-start'
-import { OnboardingTarget } from '../onboarding-target'
-import { OnboardingVolume } from '../onboarding-volume'
+import { OnboardingFloat } from './onboarding-float'
 import './onboarding-stage.scss'
 
+const FIRST_FLOAT_DELAY_S = 0.25
+const FLOAT_INTERVAL_S = 0.12
+
 type OnboardingStageProps = {
-  stepId: OnboardingStepId
+  step: OnboardingStep
   direction: CarouselDirection
-  startProps: OnboardingStartProps
 }
 
-// L'étape est remontée à chaque changement (`key`) : ses animations repartent du début, et le
-// cadre glisse depuis le côté d'où l'on vient.
-export const OnboardingStage = ({ stepId, direction, startProps }: OnboardingStageProps) => {
-  const content = {
-    intro: <OnboardingIntro />,
-    ranks: <OnboardingRanks />,
-    target: <OnboardingTarget />,
-    level: <OnboardingLevel />,
-    volume: <OnboardingVolume />,
-    features: <OnboardingFeatures />,
-    start: <OnboardingStart {...startProps} />,
-  }[stepId]
-
-  return (
-    <div key={stepId} className={`onboarding-stage onboarding-stage--${direction}`}>
-      {content}
+// La scène est remontée à chaque étape (`key`) : elle glisse depuis le côté d'où l'on vient, puis
+// les repères arrivent l'un après l'autre.
+export const OnboardingStage = ({ step, direction }: OnboardingStageProps) => (
+  <div key={step.id} className={`onboarding-stage onboarding-stage--${direction}`}>
+    <div className={`onboarding-stage__athlete onboarding-stage__athlete--${step.id}`}>
+      <Athlete src={`/images/athletes/${step.athlete}.webp`} />
     </div>
-  )
-}
+    {step.floats.map((float, index) => (
+      <div
+        key={float.id}
+        className={`onboarding-stage__float onboarding-stage__float--${float.spot}`}
+        style={delayStyle(FIRST_FLOAT_DELAY_S + index * FLOAT_INTERVAL_S)}
+      >
+        <OnboardingFloat stepId={step.id} float={float} />
+      </div>
+    ))}
+  </div>
+)

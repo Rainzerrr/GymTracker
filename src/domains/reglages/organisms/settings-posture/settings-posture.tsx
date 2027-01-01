@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@shared/atoms/button'
-import { SectionLabel } from '@shared/atoms/section-label'
+import { SettingRow } from '../../molecules/setting-row'
 import { SettingToggleRow } from '../../molecules/setting-toggle-row'
-import './settings-posture.scss'
+import { SettingsSection } from '../../molecules/settings-section'
+import { PostureStepsSheet } from '../posture-steps-sheet'
 
 type SettingsPostureProps = {
   isEnabled: boolean
@@ -21,66 +21,24 @@ export const SettingsPosture = ({
   onResetSteps,
 }: SettingsPostureProps) => {
   const { t } = useTranslation('reglages')
-  const { t: tCommon } = useTranslation('common')
-  const [newStep, setNewStep] = useState('')
-
-  const updateStep = (index: number, value: string) =>
-    onStepsChange(steps.map((step, position) => (position === index ? value : step)))
-
-  const removeStep = (index: number) =>
-    onStepsChange(steps.filter((_step, position) => position !== index))
-
-  const addStep = () => {
-    if (newStep.trim() === '') {
-      return
-    }
-
-    onStepsChange([...steps, newStep.trim()])
-    setNewStep('')
-  }
+  const [isEditing, setIsEditing] = useState(false)
 
   return (
-    <section>
-      <SectionLabel label={t('posture.label')} />
-      <SettingToggleRow
-        title={t('posture.enabled')}
-        checked={isEnabled}
-        onChange={onEnabledChange}
+    <SettingsSection title={t('posture.label')}>
+      <SettingToggleRow title={t('posture.enabled')} isOn={isEnabled} onChange={onEnabledChange} />
+      <SettingRow
+        title={t('posture.stepsLabel')}
+        subtitle={t('posture.stepsCount', { count: steps.length })}
+        onOpen={() => setIsEditing(true)}
       />
-      {isEnabled && (
-        <div className="settings-posture__steps">
-          <span className="settings-posture__label">{t('posture.stepsLabel')}</span>
-          {steps.map((step, index) => (
-            <div key={index} className="settings-posture__row">
-              <input
-                className="settings-posture__input"
-                value={step}
-                placeholder={t('posture.stepPlaceholder')}
-                onChange={(event) => updateStep(index, event.target.value)}
-              />
-              <button
-                type="button"
-                className="settings-posture__remove"
-                onClick={() => removeStep(index)}
-                aria-label={tCommon('actions.delete')}
-              >
-                ×
-              </button>
-            </div>
-          ))}
-          <div className="settings-posture__row">
-            <input
-              className="settings-posture__input"
-              value={newStep}
-              placeholder={t('posture.newStepPlaceholder')}
-              onChange={(event) => setNewStep(event.target.value)}
-              onKeyDown={(event) => event.key === 'Enter' && addStep()}
-            />
-            <Button label={t('posture.addStep')} variant="surface" onClick={addStep} />
-          </div>
-          <Button label={t('posture.reset')} variant="surface" fullWidth onClick={onResetSteps} />
-        </div>
+      {isEditing && (
+        <PostureStepsSheet
+          steps={steps}
+          onChange={onStepsChange}
+          onReset={onResetSteps}
+          onClose={() => setIsEditing(false)}
+        />
       )}
-    </section>
+    </SettingsSection>
   )
 }

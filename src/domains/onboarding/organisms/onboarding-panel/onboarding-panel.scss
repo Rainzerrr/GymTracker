@@ -1,0 +1,53 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.onboarding-panel {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-xs $spacing-3xs 0;
+}
+
+.onboarding-panel__title {
+  font-size: clamp(#{$font-size-4xl}, 11.5vw, #{$font-size-5xl});
+  line-height: 1.02;
+  text-wrap: balance;
+
+  // Les retours à la ligne de la traduction comptent (« Charge. / Progresse. / Répète. »).
+  white-space: pre-line;
+}
+
+.onboarding-panel__text {
+  margin-top: $spacing-sm;
+  color: $color-text-muted;
+  line-height: 1.35;
+}
+
+// Écrans courts : le titre laisse de la place au pratiquant.
+@media (height <= 46rem) {
+  .onboarding-panel {
+    gap: $spacing-sm;
+    padding-top: 0;
+  }
+
+  .onboarding-panel__title {
+    font-size: $font-size-3xl;
+  }
+
+  .onboarding-panel__text {
+    margin-top: $spacing-xs;
+    font-size: $font-size-md;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .onboarding-panel__copy {
+    animation: onboarding-panel-rise 0.5s $ease-out both;
+  }
+}
+
+@keyframes onboarding-panel-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.875rem);
+  }
+}
