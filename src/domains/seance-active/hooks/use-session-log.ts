@@ -51,7 +51,7 @@ export const useSessionLog = () => {
   // toucher aux séries ni à la note déjà enregistrées pour ce créneau.
   const replaceExerciseInEntry = (
     entryId: string,
-    libraryExerciseId: string,
+    exerciseIndex: number,
     exercise: LibraryExercise,
   ) => {
     setSessionLog(
@@ -59,8 +59,8 @@ export const useSessionLog = () => {
         log.id === entryId
           ? {
               ...log,
-              exercises: log.exercises.map((loggedExercise) =>
-                loggedExercise.libraryExerciseId === libraryExerciseId
+              exercises: log.exercises.map((loggedExercise, index) =>
+                index === exerciseIndex
                   ? {
                       ...loggedExercise,
                       libraryExerciseId: exercise.id,
