@@ -7,20 +7,20 @@ import { parseSetCount } from '@domains/seances/utils/parse-set-count'
 import type { SessionExercise } from '@domains/seances/types/session-exercise'
 
 export const deriveExerciseDetails = (exercise: SessionExercise) => {
-    const libraryExercise = getLibraryExercise(exercise.libraryExerciseId)
+  const libraryExercise = getLibraryExercise(exercise.libraryExerciseId)
 
-    return {
-      libraryExerciseId: exercise.libraryExerciseId,
-      restSeconds: parseRestSeconds(exercise.restLabel),
-      repRange: parseRepRange(exercise.targetLabel),
-      muscleGroup: libraryExercise?.muscleGroup,
-      isBodyweight: libraryExercise ? isBodyweightEquipment(libraryExercise.equipment) : false,
-      weightIncrement: getWeightIncrement(
-        libraryExercise?.equipment ?? '',
-        libraryExercise?.muscleGroup,
-      ),
-    }
+  return {
+    libraryExerciseId: exercise.libraryExerciseId,
+    restSeconds: parseRestSeconds(exercise.restLabel),
+    repRange: parseRepRange(exercise.targetLabel),
+    muscleGroup: libraryExercise?.muscleGroup,
+    isBodyweight: libraryExercise ? isBodyweightEquipment(libraryExercise.equipment) : false,
+    weightIncrement: getWeightIncrement(
+      libraryExercise?.equipment ?? '',
+      libraryExercise?.muscleGroup,
+    ),
   }
+}
 
 export type ExerciseDetails = ReturnType<typeof deriveExerciseDetails>
 
