@@ -1,10 +1,10 @@
 @use '../abstracts/variables' as *;
 
 html {
+  color-scheme: light;
   font-family: $font-family-base;
   font-size: 100%;
-  scrollbar-color: $color-border-strong $color-background;
-  scrollbar-width: thin;
+  scrollbar-width: none;
   touch-action: manipulation;
 }
 
@@ -22,33 +22,23 @@ textarea {
 }
 
 *::-webkit-scrollbar {
-  width: 0.5rem;
-  height: 0.5rem;
-}
-
-*::-webkit-scrollbar-track {
-  background-color: $color-background;
-}
-
-*::-webkit-scrollbar-thumb {
-  border-radius: $radius-pill;
-  background-color: $color-border-strong;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background-color: $color-text-dim;
+  display: none;
 }
 
 body {
   height: 100dvh;
   overflow: hidden;
-  background-color: $color-background;
+  background: linear-gradient($color-background-top, $color-background-bottom) fixed;
   color: $color-text;
-  font-size: $font-size-md;
-  line-height: 1.5;
+  font-size: $font-size-base;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
 }
 
 #root {
+  max-width: $content-max-width;
+  margin: 0 auto;
   height: 100dvh;
   padding-top: env(safe-area-inset-top);
 }
@@ -57,5 +47,12 @@ h1,
 h2,
 h3 {
   font-family: $font-family-heading;
-  font-weight: $font-weight-bold;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-heading;
+  line-height: 1.05;
+}
+
+:focus-visible {
+  outline: 2px solid $color-accent-strong;
+  outline-offset: 2px;
 }

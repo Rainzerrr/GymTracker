@@ -51,7 +51,7 @@
   color: $color-text;
   font-family: $font-family-heading;
   font-size: $font-size-3xl;
-  font-weight: $font-weight-bold;
+  font-weight: $font-weight-semibold;
   letter-spacing: -0.01em;
 }
 
@@ -97,12 +97,12 @@
 .rank-detail-hero__hint {
   margin: 0;
   color: $color-text-muted;
-  font-size: $font-size-xs-plus;
+  font-size: $font-size-xs;
 }
 
 .rank-detail-hero__maxed {
   margin: $spacing-xs 0 0;
-  color: $color-accent;
+  color: $color-accent-strong;
   font-size: $font-size-sm;
   font-weight: $font-weight-semibold;
 }

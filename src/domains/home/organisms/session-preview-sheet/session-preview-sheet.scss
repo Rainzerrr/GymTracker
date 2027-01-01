@@ -30,7 +30,7 @@
   padding: $spacing-3xs $spacing-sm;
   border-radius: $radius-pill;
   background-color: $color-accent-wash;
-  color: $color-accent;
+  color: $color-accent-strong;
   font-size: $font-size-xs;
   font-weight: $font-weight-medium;
 }
@@ -64,7 +64,7 @@
 }
 
 .session-preview-sheet__target {
-  color: $color-accent;
+  color: $color-accent-strong;
   font-size: $font-size-xs;
   font-weight: $font-weight-semibold;
 }

@@ -21,7 +21,7 @@
 .muscle-detail-sheet__value {
   font-family: $font-family-heading;
   font-size: $font-size-5xl;
-  font-weight: $font-weight-bold;
+  font-weight: $font-weight-semibold;
   line-height: 1;
 }
 
@@ -62,7 +62,7 @@
 }
 
 .muscle-detail-sheet__status--target {
-  color: $color-accent;
+  color: $color-accent-strong;
 }
 
 .muscle-detail-sheet__split {
@@ -138,7 +138,7 @@
 
 .muscle-detail-sheet__row-sets {
   color: $color-text-muted;
-  font-size: $font-size-xs-plus;
+  font-size: $font-size-xs;
 }
 
 .muscle-detail-sheet__tag {
@@ -153,7 +153,7 @@
 .muscle-detail-sheet__tag--direct {
   border-color: transparent;
   background-color: $color-accent-wash;
-  color: $color-accent;
+  color: $color-accent-strong;
 }
 
 .muscle-detail-sheet__note {

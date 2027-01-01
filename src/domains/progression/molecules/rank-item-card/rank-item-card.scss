@@ -24,7 +24,7 @@
 
 .rank-item-card__tier {
   color: $color-text-muted;
-  font-size: $font-size-xs-plus;
+  font-size: $font-size-xs;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -59,6 +59,6 @@
 }
 
 .rank-item-card__hint--maxed {
-  color: $color-accent;
+  color: $color-accent-strong;
   font-weight: $font-weight-semibold;
 }

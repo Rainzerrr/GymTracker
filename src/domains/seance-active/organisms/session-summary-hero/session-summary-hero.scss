@@ -4,11 +4,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3125rem;
-  border: 1px solid color-mix(in srgb, $color-photo-accent 45%, transparent);
+  border: 1px solid color-mix(in srgb, $color-accent 45%, transparent);
   border-radius: $radius-pill;
-  background-color: $color-photo-accent-wash;
+  background-color: $color-accent-wash;
   padding: $spacing-3xs $spacing-sm;
-  color: $color-photo-accent;
+  color: $color-accent-strong;
   font-weight: $font-weight-semibold;
   font-size: $font-size-2xs;
   letter-spacing: 0.03em;
@@ -27,8 +27,8 @@
   height: 1.875rem;
   border: none;
   border-radius: 50%;
-  background-color: $color-scrim-strong;
-  color: $color-photo-text;
+  background-color: $color-scrim;
+  color: $color-on-ink;
   cursor: pointer;
 }
 
