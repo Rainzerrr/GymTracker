@@ -33,7 +33,7 @@
   border-radius: $radius-pill;
   background-color: $color-accent-wash;
   padding: $spacing-3xs $spacing-xs;
-  color: $color-accent;
+  color: $color-accent-strong;
   font-size: $font-size-2xs;
   font-weight: $font-weight-semibold;
   letter-spacing: 0.03em;
@@ -101,7 +101,7 @@
   color: $color-accent-ink;
   font-family: $font-family-base;
   font-weight: $font-weight-semibold;
-  font-size: $font-size-md-plus;
+  font-size: $font-size-md;
   text-align: center;
   cursor: pointer;
 }
@@ -117,7 +117,7 @@
 }
 
 .active-exercise-card__target {
-  color: $color-accent;
+  color: $color-accent-strong;
   font-size: $font-size-xs;
   font-weight: $font-weight-semibold;
 }

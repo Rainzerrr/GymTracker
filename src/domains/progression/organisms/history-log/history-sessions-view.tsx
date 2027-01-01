@@ -21,7 +21,7 @@ export const HistorySessionsView = ({ entries, onSelectEntry }: HistorySessionsV
       {entries.map((entry) => (
         <ListRow
           key={entry.id}
-          leading={<Thumbnail src={entry.thumbnailUrl} alt={entry.sessionName} />}
+          leading={<Thumbnail src={entry.thumbnailUrl} />}
           title={`${entry.dateLabel} · ${entry.sessionName}`}
           subtitle={entry.metaLabel}
           trailing={

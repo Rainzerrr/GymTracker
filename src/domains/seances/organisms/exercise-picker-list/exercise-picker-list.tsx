@@ -59,7 +59,7 @@ export const ExercisePickerList = ({
         {results.map((exercise) => (
           <ListRow
             key={exercise.id}
-            leading={<Thumbnail src={exercise.thumbnailUrl} alt={exercise.name} />}
+            leading={<Thumbnail src={exercise.thumbnailUrl} />}
             title={exercise.name}
             subtitle={t('picker.subtitle', {
               muscle: t(`muscleGroups.${exercise.muscleGroup}`),

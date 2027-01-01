@@ -64,7 +64,7 @@ export const SeancesPage = () => {
       />
       <Button
         label={t('list.planWeek')}
-        variant="outline"
+        variant="surface"
         fullWidth
         onClick={() => navigate('/seances/planning')}
       />

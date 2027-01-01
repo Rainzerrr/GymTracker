@@ -1,28 +1,39 @@
 import type { ListRowProps } from './list-row.types'
 import './list-row.scss'
 
-export const ListRow = ({ title, leading, subtitle, meta, trailing, onClick }: ListRowProps) => {
+export const ListRow = ({
+  title,
+  leading,
+  subtitle,
+  meta,
+  trailing,
+  action,
+  variant = 'surface',
+  onClick,
+}: ListRowProps) => {
+  const className = `list-row list-row--${variant}`
   const content = (
     <>
-      <span className="list-row__leading-group">
-        {leading}
-        <span className="list-row__text">
-          <span className="list-row__title">{title}</span>
-          {subtitle && <span className="list-row__subtitle">{subtitle}</span>}
-          {meta}
-        </span>
+      {leading}
+      <span className="list-row__text">
+        <span className="list-row__title">{title}</span>
+        {subtitle && <span className="list-row__subtitle">{subtitle}</span>}
+        {meta}
       </span>
-      {trailing}
+      {trailing && <span className="list-row__trailing">{trailing}</span>}
     </>
   )
 
-  if (onClick) {
-    return (
-      <button type="button" className="list-row" onClick={onClick}>
-        {content}
-      </button>
-    )
-  }
-
-  return <div className="list-row">{content}</div>
+  return (
+    <div className={className}>
+      {onClick ? (
+        <button type="button" className="list-row__main" onClick={onClick}>
+          {content}
+        </button>
+      ) : (
+        <div className="list-row__main">{content}</div>
+      )}
+      {action && <div className="list-row__action">{action}</div>}
+    </div>
+  )
 }

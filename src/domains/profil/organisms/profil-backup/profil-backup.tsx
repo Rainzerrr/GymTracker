@@ -32,10 +32,10 @@ export const ProfilBackup = ({
     <section className="profil-backup">
       <SectionLabel label={t('backup.label')} />
       <p className="profil-backup__hint">{t('backup.hint')}</p>
-      <Button label={t('backup.export')} variant="outline" fullWidth onClick={onExport} />
+      <Button label={t('backup.export')} variant="surface" fullWidth onClick={onExport} />
       <Button
         label={t('backup.import')}
-        variant="outline"
+        variant="surface"
         fullWidth
         onClick={() => fileInputRef.current?.click()}
       />
@@ -68,7 +68,7 @@ export const ProfilBackup = ({
             confirmLabel={t('backup.confirm')}
             onConfirm={onConfirmImport}
           />
-          <Button label={t('backup.cancel')} variant="outline" fullWidth onClick={onCancelImport} />
+          <Button label={t('backup.cancel')} variant="surface" fullWidth onClick={onCancelImport} />
         </div>
       )}
     </section>

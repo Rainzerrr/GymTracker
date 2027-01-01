@@ -16,7 +16,7 @@
   border: 1px solid $color-border-strong;
   border-radius: $radius-xl;
   background-color: $color-surface;
-  box-shadow: 0 1rem 2.5rem $color-scrim-soft;
+  box-shadow: 0 1rem 2.5rem $color-scrim;
 }
 
 .onboarding-target__head {
@@ -58,7 +58,7 @@
   padding: $spacing-3xs $spacing-sm;
   border-radius: $radius-pill;
   background-color: $color-accent-wash;
-  color: $color-accent;
+  color: $color-accent-strong;
   font-size: $font-size-sm;
   font-weight: $font-weight-semibold;
 }
@@ -100,7 +100,7 @@
   justify-content: center;
   color: $color-text;
   font-size: $font-size-xl;
-  font-weight: $font-weight-bold;
+  font-weight: $font-weight-semibold;
 }
 
 // Sans animation, on garde la valeur finale.

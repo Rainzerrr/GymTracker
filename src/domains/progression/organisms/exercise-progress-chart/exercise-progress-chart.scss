@@ -54,7 +54,7 @@
 
 .exercise-progress-chart__line {
   fill: none;
-  stroke: $color-accent;
+  stroke: $color-accent-strong;
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -62,19 +62,19 @@
 
 .exercise-progress-chart__dot {
   fill: $color-background;
-  stroke: $color-accent;
+  stroke: $color-accent-strong;
   stroke-width: 2;
 }
 
 .exercise-progress-chart__dot--last {
-  fill: $color-accent;
+  fill: $color-accent-strong;
 }
 
 .exercise-progress-chart__value-label--last {
   font-family: $font-family-heading;
   font-size: 12px;
   font-weight: $font-weight-semibold;
-  fill: $color-accent;
+  fill: $color-accent-strong;
 }
 
 .exercise-progress-chart__period-label {

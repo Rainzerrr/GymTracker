@@ -5,6 +5,11 @@ export type ListRowProps = {
   leading?: ReactNode
   subtitle?: string
   meta?: ReactNode
+  // Repère à droite (chevron, jauge), dans la zone cliquable
   trailing?: ReactNode
+  // Boutons à droite, distincts du clic sur la ligne
+  action?: ReactNode
+  // `accent` pour l'élément du moment, `ghost` pour un élément secondaire ou vide
+  variant?: 'surface' | 'accent' | 'ghost'
   onClick?: () => void
 }

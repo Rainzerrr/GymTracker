@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Thumbnail } from '@shared/atoms/thumbnail'
 import { IconButton } from '@shared/atoms/icon-button'
-import { PencilIcon } from '@shared/atoms/pencil-icon'
 import type { HistoryExerciseCardProps } from './history-exercise-card.types'
 import './history-exercise-card.scss'
 
@@ -17,11 +16,11 @@ export const HistoryExerciseCard = ({
   return (
     <div className="history-exercise-card">
       <div className="history-exercise-card__header">
-        <Thumbnail src={thumbnailUrl} alt={name} />
+        <Thumbnail src={thumbnailUrl} />
         <span className="history-exercise-card__name">{name}</span>
         <div className="history-exercise-card__header-spacer" />
         <IconButton
-          icon={<PencilIcon />}
+          icon="pencil"
           label={t('sessionDetail.changeExercise')}
           onClick={onChangeExercise}
         />

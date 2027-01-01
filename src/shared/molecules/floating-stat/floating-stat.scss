@@ -1,0 +1,61 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.floating-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: 0.4375rem $spacing-md 0.4375rem 0.4375rem;
+  border-radius: $radius-pill;
+  background-color: $color-glass;
+  backdrop-filter: blur(12px);
+}
+
+.floating-stat__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: $radius-pill;
+}
+
+.floating-stat__icon--neutral {
+  background-color: $color-surface-quiet;
+}
+
+.floating-stat__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.floating-stat__value {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.floating-stat__label {
+  color: $color-text-muted;
+  font-size: $font-size-xs;
+}
+
+.floating-stat__icon--accent {
+  background-color: $color-accent;
+}
+
+.floating-stat__icon--bronze {
+  background-color: $color-tier-bronze;
+}
+
+.floating-stat__icon--argent {
+  background-color: $color-tier-argent;
+}
+
+.floating-stat__icon--or {
+  background-color: $color-tier-or;
+}
+
+.floating-stat__icon--platine {
+  background-color: $color-tier-platine;
+}

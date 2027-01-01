@@ -96,10 +96,10 @@ export const ActiveExerciseCard = ({
 
       <div className="active-exercise-card__skip-row">
         <div className="active-exercise-card__skip-item">
-          <Button label={t('skipSet')} variant="outline" fullWidth onClick={onSkipSet} />
+          <Button label={t('skipSet')} variant="surface" fullWidth onClick={onSkipSet} />
         </div>
         <div className="active-exercise-card__skip-item">
-          <Button label={t('skipExercise')} variant="outline" fullWidth onClick={onSkipExercise} />
+          <Button label={t('skipExercise')} variant="surface" fullWidth onClick={onSkipExercise} />
         </div>
       </div>
 

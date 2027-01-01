@@ -32,7 +32,7 @@ export const ProfilBodyWeight = ({
       <div className="profil-body-weight">
         <NumberField label={t('bodyWeight.field')} value={bodyWeightKg} onChange={onChange} />
         <p className="profil-body-weight__hint">{t('bodyWeight.hint')}</p>
-        <Button label={t('bodyWeight.record')} variant="outline" fullWidth onClick={onRecord} />
+        <Button label={t('bodyWeight.record')} variant="surface" fullWidth onClick={onRecord} />
         <TrendLine values={history.map((entry) => entry.kg)} label={t('bodyWeight.trendLabel')} />
         {recentRows.length === 0 ? (
           <p className="profil-body-weight__hint">{t('bodyWeight.historyEmpty')}</p>

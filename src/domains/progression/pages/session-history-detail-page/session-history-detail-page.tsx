@@ -97,8 +97,9 @@ export const SessionHistoryDetailPage = () => {
       {swapExerciseId !== null && (
         <ExercisePickerSheet
           title={t('sessionDetail.changeExerciseTitle', {
-            name: performedExercises.find((exercise) => exercise.libraryExerciseId === swapExerciseId)
-              ?.name,
+            name: performedExercises.find(
+              (exercise) => exercise.libraryExerciseId === swapExerciseId,
+            )?.name,
           })}
           onClose={() => setSwapExerciseId(null)}
           onSelect={(exercise) => {

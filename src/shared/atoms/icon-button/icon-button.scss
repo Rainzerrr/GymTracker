@@ -1,20 +1,45 @@
 @use 'shared/styles/abstracts/variables' as *;
 
 .icon-button {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border: none;
+  display: grid;
+  flex: none;
+  place-items: center;
   border-radius: $radius-pill;
-  background-color: $color-border-medium;
-  color: $color-text-muted;
-  cursor: pointer;
+  color: $color-text;
+  transition: transform $duration-fast $ease-out;
 }
 
-.icon-button svg {
-  width: 1rem;
-  height: 1rem;
+.icon-button:active {
+  transform: scale(0.92);
+}
+
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.icon-button--md {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.icon-button--sm {
+  width: $tap-target-min;
+  height: $tap-target-min;
+}
+
+.icon-button--surface {
+  background-color: $color-surface;
+}
+
+.icon-button--quiet {
+  background-color: $color-surface-quiet;
+}
+
+.icon-button--accent {
+  background-color: $color-accent;
+}
+
+.icon-button--dashed {
+  border: 1.5px dashed $color-border-strong;
 }

@@ -3,26 +3,20 @@
 .back-header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: $spacing-sm;
 }
 
-.back-header__back {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background-color: transparent;
-  color: $color-text;
-  cursor: pointer;
-}
-
-.back-header__back svg {
-  width: 1.125rem;
-  height: 1.125rem;
-}
-
 .back-header__title {
-  color: $color-text;
-  font-size: $font-size-base;
-  font-weight: $font-weight-semibold;
+  flex: 1;
+  font-size: $font-size-xl;
+  letter-spacing: $letter-spacing-tight;
+  text-align: center;
+}
+
+// Aussi large que le bouton retour : le titre reste centré sans action.
+.back-header__action {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 3.25rem;
 }

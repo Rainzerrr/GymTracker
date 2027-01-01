@@ -1,10 +1,23 @@
+import { Icon } from '@shared/atoms/icon'
+import { classNames } from '@shared/utils/class-names/class-names'
 import type { IconButtonProps } from './icon-button.types'
 import './icon-button.scss'
 
-export const IconButton = ({ icon, label, onClick }: IconButtonProps) => {
-  return (
-    <button type="button" className="icon-button" aria-label={label} onClick={onClick}>
-      {icon}
-    </button>
-  )
-}
+export const IconButton = ({
+  icon,
+  label,
+  variant = 'surface',
+  size = 'md',
+  disabled = false,
+  onClick,
+}: IconButtonProps) => (
+  <button
+    type="button"
+    className={classNames('icon-button', `icon-button--${variant}`, `icon-button--${size}`)}
+    aria-label={label}
+    disabled={disabled}
+    onClick={onClick}
+  >
+    <Icon name={icon} />
+  </button>
+)

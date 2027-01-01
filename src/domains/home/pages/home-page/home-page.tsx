@@ -83,7 +83,7 @@ export const HomePage = () => {
           <div className="home-page__cta" style={{ height: `${HOME_CTA_HEIGHT_REM}rem` }}>
             <Button
               label={t('previewCta')}
-              variant="outline"
+              variant="surface"
               fullWidth={!hasPrimaryAction}
               onClick={() => setIsPreviewOpen(true)}
             />

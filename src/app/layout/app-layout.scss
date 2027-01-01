@@ -1,11 +1,13 @@
+@use 'shared/styles/abstracts/variables' as *;
+
 .app-layout {
-  display: flex;
-  flex-direction: column;
+  position: relative;
   height: 100%;
 }
 
+// La barre d'onglets flotte au-dessus du contenu : on réserve sa hauteur en bas.
 .app-layout__content {
-  flex: 1;
-  min-height: 0;
+  height: 100%;
   overflow-y: auto;
+  padding: $spacing-xs $spacing-md calc(7rem + env(safe-area-inset-bottom));
 }

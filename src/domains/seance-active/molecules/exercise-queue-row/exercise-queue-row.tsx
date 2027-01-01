@@ -17,7 +17,7 @@ export const ExerciseQueueRow = ({
   return (
     <button type="button" className={className} onClick={onClick}>
       <span className="exercise-queue-row__leading">
-        <Thumbnail src={thumbnailUrl} alt={name} />
+        <Thumbnail src={thumbnailUrl} />
         <span className="exercise-queue-row__text">
           <span className="exercise-queue-row__name">{name}</span>
           <span className="exercise-queue-row__target">{targetLabel}</span>

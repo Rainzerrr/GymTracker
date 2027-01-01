@@ -45,7 +45,7 @@
 .history-exercise-card__set-label {
   flex: 1;
   color: $color-text-muted;
-  font-size: $font-size-xs-plus;
+  font-size: $font-size-xs;
 }
 
 .history-exercise-card__set-value {
@@ -57,7 +57,7 @@
 
 .history-exercise-card__set-rir {
   min-width: 3.5rem;
-  color: $color-accent;
+  color: $color-accent-strong;
   font-size: $font-size-xs;
   text-align: right;
 }

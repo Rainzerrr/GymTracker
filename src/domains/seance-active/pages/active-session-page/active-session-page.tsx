@@ -97,12 +97,12 @@ export const ActiveSessionPage = () => {
         lastPerformanceLabel={lastPerformanceLabel}
         nextTargetLabel={nextTargetLabel}
       />
-      {canUndo && <Button label={t('undo')} variant="outline" fullWidth onClick={undoLastStep} />}
+      {canUndo && <Button label={t('undo')} variant="surface" fullWidth onClick={undoLastStep} />}
       <ExerciseNote value={note} onChange={setNote} />
       <ExerciseQueue exercises={exercises} onSelect={selectExercise} />
       <ConfirmAction
         triggerLabel={t('abandon.trigger')}
-        triggerVariant="outline"
+        triggerVariant="surface"
         warning={t('abandon.warning')}
         cancelLabel={t('abandon.cancel')}
         confirmLabel={t('abandon.confirm')}

@@ -1,6 +1,7 @@
 // Génère les WebP servis par l'app à partir des photos sources de `assets-src/images` :
 //   public/images/<dossier>/<nom>.webp          version pleine (cartes, héros), 1200 px max
 //   public/images/<dossier>/thumbs/<nom>.webp   vignette carrée (listes, avatars)
+//   public/images/athletes/<nom>.webp           pratiquants détourés (PNG transparents)
 // Usage : npm run optimize:images
 import { mkdir, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -43,3 +44,19 @@ for (const folder of folders) {
 
   console.log(`${folder}: ${files.length} images`)
 }
+
+const athletesSource = join(SOURCE_ROOT, 'athletes')
+const athletesOutput = join(OUTPUT_ROOT, 'athletes')
+await mkdir(athletesOutput, { recursive: true })
+
+const athletes = (await readdir(athletesSource)).filter((file) => file.endsWith('.png'))
+
+await Promise.all(
+  athletes.map((file) =>
+    sharp(join(athletesSource, file))
+      .webp(WEBP_OPTIONS)
+      .toFile(join(athletesOutput, file.replace('.png', '.webp'))),
+  ),
+)
+
+console.log(`athletes: ${athletes.length} images`)

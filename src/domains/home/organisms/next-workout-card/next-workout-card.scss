@@ -8,21 +8,21 @@
 
 .next-workout-card__date-chip {
   border-radius: $radius-pill;
-  background-color: $color-scrim-soft;
+  background-color: $color-scrim;
   padding: $spacing-3xs $spacing-xs;
-  color: $color-photo-text;
-  font-size: $font-size-xs-plus;
+  color: $color-on-ink;
+  font-size: $font-size-xs;
 }
 
 .next-workout-card__done-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.3125rem;
-  border: 1px solid color-mix(in srgb, $color-photo-accent 45%, transparent);
+  border: 1px solid color-mix(in srgb, $color-accent 45%, transparent);
   border-radius: $radius-pill;
-  background-color: $color-photo-accent-wash;
+  background-color: $color-accent-wash;
   padding: $spacing-3xs $spacing-xs;
-  color: $color-photo-accent;
+  color: $color-accent-strong;
   font-weight: $font-weight-semibold;
   font-size: $font-size-2xs;
   letter-spacing: 0.03em;
@@ -57,9 +57,9 @@
   align-items: center;
   gap: $spacing-3xs;
   border-radius: $radius-pill;
-  background-color: $color-scrim-soft;
+  background-color: $color-scrim;
   padding: $spacing-3xs $spacing-xs;
-  color: $color-photo-accent;
+  color: $color-accent-strong;
   font-weight: $font-weight-semibold;
   font-size: $font-size-sm;
 }

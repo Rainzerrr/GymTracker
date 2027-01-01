@@ -51,7 +51,7 @@ export const ProgressSection = ({
       />
       {lastExercise && (
         <ListRow
-          leading={<Thumbnail src={lastExercise.thumbnailUrl} alt={lastExercise.name} />}
+          leading={<Thumbnail src={lastExercise.thumbnailUrl} />}
           title={lastExercise.name}
           subtitle={lastExercise.rankLabel}
           trailing={<ChevronIcon />}

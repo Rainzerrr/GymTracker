@@ -1,0 +1,29 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.segmented-control {
+  display: flex;
+  min-width: 0;
+  padding: $spacing-3xs;
+  border: 0;
+  border-radius: $radius-pill;
+  background-color: $color-glass;
+}
+
+.segmented-control__segment {
+  flex: 1 1 auto;
+  min-height: $tap-target-min;
+  padding: 0 $spacing-xs;
+  border-radius: $radius-pill;
+  color: $color-text-muted;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+  transition:
+    background-color $duration-fast,
+    color $duration-fast;
+}
+
+.segmented-control__segment--active {
+  background-color: $color-ink;
+  color: $color-on-ink;
+}

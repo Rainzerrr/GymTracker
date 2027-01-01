@@ -31,7 +31,7 @@ export const ConfirmAction = ({
       <div className="confirm-action__actions">
         <Button
           label={cancelLabel}
-          variant="outline"
+          variant="surface"
           fullWidth
           onClick={() => setIsConfirming(false)}
         />

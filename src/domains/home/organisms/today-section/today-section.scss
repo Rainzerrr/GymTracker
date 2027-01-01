@@ -3,7 +3,7 @@
 .today-section__streak-count {
   color: $color-text;
   font-family: $font-family-heading;
-  font-size: $font-size-2xl-plus;
+  font-size: $font-size-2xl;
   font-weight: $font-weight-semibold;
 }
 
@@ -12,9 +12,9 @@
   border: none;
   background: none;
   padding: 0;
-  color: $color-accent;
+  color: $color-accent-strong;
   font-family: $font-family-base;
-  font-size: $font-size-xs-plus;
+  font-size: $font-size-xs;
   text-decoration: underline;
   cursor: pointer;
 }

@@ -5,17 +5,17 @@
 }
 
 .xp-progress__xp-number {
-  color: $color-accent;
+  color: $color-accent-strong;
   font-family: $font-family-heading;
   font-size: $font-size-5xl;
-  font-weight: $font-weight-bold;
+  font-weight: $font-weight-semibold;
   line-height: 1;
 }
 
 .xp-progress__xp-label {
   margin: $spacing-2xs 0 0;
   color: $color-text-muted;
-  font-size: $font-size-xs-plus;
+  font-size: $font-size-xs;
 }
 
 .xp-progress__level-row {

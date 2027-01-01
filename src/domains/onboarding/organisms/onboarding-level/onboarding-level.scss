@@ -40,7 +40,7 @@
 }
 
 .onboarding-level__progress {
-  stroke: $color-accent;
+  stroke: $color-accent-strong;
   stroke-dasharray: 100;
   stroke-dashoffset: 28;
   stroke-linecap: round;
@@ -66,12 +66,12 @@
   color: $color-text;
   font-family: $font-family-heading;
   font-size: 4rem;
-  font-weight: $font-weight-bold;
+  font-weight: $font-weight-semibold;
   line-height: 1;
 }
 
 .onboarding-level__title {
-  color: $color-accent;
+  color: $color-accent-strong;
   font-size: $font-size-md;
   font-weight: $font-weight-semibold;
 }
@@ -85,7 +85,7 @@
   background-color: $color-accent;
   color: $color-accent-ink;
   font-size: $font-size-sm;
-  font-weight: $font-weight-bold;
+  font-weight: $font-weight-semibold;
   box-shadow: 0 0 1.5rem $color-accent-soft;
 }
 
@@ -116,7 +116,7 @@
 .onboarding-level__streak svg {
   width: 0.9375rem;
   height: 0.9375rem;
-  color: $color-accent;
+  color: $color-accent-strong;
 }
 
 .onboarding-level__titles {
@@ -140,7 +140,7 @@
 
 .onboarding-level__step--current {
   border-color: $color-accent;
-  color: $color-accent;
+  color: $color-accent-strong;
 }
 
 @media (prefers-reduced-motion: no-preference) {

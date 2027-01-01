@@ -36,7 +36,7 @@
 .onboarding-intro__mark {
   position: relative;
   width: 64%;
-  fill: $color-accent;
+  fill: $color-accent-strong;
   filter: drop-shadow(0 0 1.5rem $color-accent-soft);
 }
 
@@ -52,13 +52,13 @@
   color: $color-text;
   font-size: $font-size-sm;
   font-weight: $font-weight-semibold;
-  box-shadow: 0 0.5rem 1.5rem $color-scrim-soft;
+  box-shadow: 0 0.5rem 1.5rem $color-scrim;
 }
 
 .onboarding-intro__chip svg {
   width: 0.9375rem;
   height: 0.9375rem;
-  color: $color-accent;
+  color: $color-accent-strong;
 }
 
 .onboarding-intro__chip--rank {

@@ -46,7 +46,7 @@ export const SettingsVolumeTargets = ({
         />
       ))}
       {hasCustomTargets && (
-        <Button label={t('volume.reset')} variant="outline" fullWidth onClick={onReset} />
+        <Button label={t('volume.reset')} variant="surface" fullWidth onClick={onReset} />
       )}
     </section>
   )

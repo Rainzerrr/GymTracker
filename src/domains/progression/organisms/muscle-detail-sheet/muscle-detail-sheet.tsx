@@ -12,7 +12,7 @@ export const MuscleDetailSheet = ({ volume, label, onClose }: MuscleDetailSheetP
   const progressPercent = Math.min(100, (effectiveSets / targetSets) * 100)
 
   return (
-    <BottomSheet title={label} eyebrow={t('volume.detail.eyebrow')} onClose={onClose}>
+    <BottomSheet title={label} onClose={onClose}>
       <div className="muscle-detail-sheet">
         <section className="muscle-detail-sheet__hero">
           <div className="muscle-detail-sheet__figures">
@@ -52,7 +52,7 @@ export const MuscleDetailSheet = ({ volume, label, onClose }: MuscleDetailSheetP
             <ul className="muscle-detail-sheet__list">
               {contributions.map((contribution) => (
                 <li key={contribution.exerciseId} className="muscle-detail-sheet__row">
-                  <Thumbnail src={contribution.thumbnailUrl} alt={contribution.name} />
+                  <Thumbnail src={contribution.thumbnailUrl} />
                   <span className="muscle-detail-sheet__row-text">
                     <span className="muscle-detail-sheet__row-name">{contribution.name}</span>
                     <span className="muscle-detail-sheet__row-sets">
