@@ -212,7 +212,8 @@
       "replace": "Replace exercise",
       "note": "Add a note",
       "remove": "Remove from workout"
-    }
+    },
+    "duration": "Duration"
   },
   "duel": {
     "you": "You",

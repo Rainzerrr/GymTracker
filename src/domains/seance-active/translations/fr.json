@@ -212,7 +212,8 @@
       "replace": "Remplacer l’exercice",
       "note": "Ajouter une note",
       "remove": "Retirer de la séance"
-    }
+    },
+    "duration": "Durée"
   },
   "duel": {
     "you": "Toi",
