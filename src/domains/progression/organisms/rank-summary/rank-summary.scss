@@ -1,0 +1,55 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.rank-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.25rem;
+}
+
+.rank-summary__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  margin-bottom: $spacing-xs;
+}
+
+.rank-summary__rank {
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+.rank-summary__best {
+  margin-top: $spacing-xs;
+  color: $color-text-muted;
+}
+
+.rank-summary__medal {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: $radius-pill;
+}
+
+.rank-summary__medal--bronze {
+  background-color: $color-tier-bronze;
+}
+
+.rank-summary__medal--argent {
+  background-color: $color-tier-argent;
+}
+
+.rank-summary__medal--or {
+  background-color: $color-tier-or;
+}
+
+.rank-summary__medal--platine {
+  background-color: $color-tier-platine;
+}
+
+.rank-summary__hint {
+  font-weight: $font-weight-semibold;
+}

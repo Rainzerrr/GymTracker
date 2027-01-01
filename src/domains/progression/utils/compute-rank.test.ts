@@ -79,4 +79,18 @@ describe('computeExerciseRank', () => {
 
     expect(rank).toMatchObject({ tier: 'platine', subLevel: 3, nextRankTarget: null })
   })
+
+  it('donne la meilleure performance et l’entrée de chaque tier', () => {
+    const rank = computeExerciseRank(SQUAT, [{ weight: 100, reps: 1 }], 80)
+
+    expect(rank?.bestMeasure).toMatchObject({ unit: 'kg', value: 103.3 })
+    expect(rank?.tierTargets.map(({ value }) => value)).toEqual([37.5, 101, 132, 168])
+  })
+
+  it('exprime tout en répétitions au poids du corps sans lest', () => {
+    const rank = computeExerciseRank('tractions-supination', [{ weight: 0, reps: 9 }], 80)
+
+    expect(rank?.bestMeasure).toEqual({ unit: 'reps', value: 9 })
+    expect(rank?.tierTargets.every(({ unit }) => unit === 'reps')).toBe(true)
+  })
 })

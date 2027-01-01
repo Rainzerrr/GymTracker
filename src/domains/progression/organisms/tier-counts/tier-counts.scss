@@ -1,0 +1,7 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.tier-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4375rem;
+}

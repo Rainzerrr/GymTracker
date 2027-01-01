@@ -1,0 +1,32 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.tier-steps {
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-xl;
+  background-color: $color-surface;
+}
+
+.tier-steps__step {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-height: 3.375rem;
+}
+
+.tier-steps__step + .tier-steps__step {
+  border-top: 1.5px solid $color-border-soft;
+}
+
+.tier-steps__name {
+  flex: 1;
+  font-weight: $font-weight-semibold;
+}
+
+.tier-steps__status {
+  color: $color-text-muted;
+  font-size: $font-size-md;
+}
+
+.tier-steps__step--locked {
+  opacity: 0.55;
+}
