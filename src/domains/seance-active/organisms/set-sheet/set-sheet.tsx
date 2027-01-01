@@ -9,7 +9,6 @@ import { SetFields } from '../set-fields'
 
 type SetSheetProps = {
   number: number
-  exerciseName: string
   initialSet: SetLogEntry
   isBodyweight: boolean
   weightIncrement: number
@@ -22,7 +21,6 @@ type SetSheetProps = {
 // Correction d'une série déjà faite, pendant la séance ou dans l'historique.
 export const SetSheet = ({
   number,
-  exerciseName,
   initialSet,
   isBodyweight,
   weightIncrement,
@@ -37,12 +35,7 @@ export const SetSheet = ({
   )
 
   return (
-    <BottomSheet
-      title={t('set.title', { number })}
-      subtitle={exerciseName}
-      action={deleteAction}
-      onClose={onClose}
-    >
+    <BottomSheet title={t('set.title', { number })} action={deleteAction} onClose={onClose}>
       <SetFields
         value={set}
         isBodyweight={isBodyweight}

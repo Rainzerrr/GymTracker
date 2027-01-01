@@ -20,7 +20,7 @@ export const PostureRoutineSheet = ({ posture, onClose }: PostureRoutineSheetPro
 
   return (
     <BottomSheet title={t('posture.title')} onClose={onClose}>
-      <PostureChecklist steps={steps} isValidated={isValidated} onToggleStep={toggleStep} />
+      <PostureChecklist steps={steps} onToggleStep={toggleStep} />
       {!isValidated && (
         <ActionButton icon="check" label={t('posture.validate')} onClick={handleValidate} />
       )}

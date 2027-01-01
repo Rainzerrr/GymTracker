@@ -14,6 +14,10 @@ const groupByWeight = (sets: TargetSet[]): WeightGroup[] =>
       : [...groups, { weight, reps: [reps] }]
   }, [])
 
+// Une série sans charge au milieu d'autres : « 8 reps », jamais « 0 kg × 8 ».
+const formatWeightGroup = ({ weight, reps }: WeightGroup): string =>
+  weight > 0 ? `${formatNumber(weight)} kg × ${reps.join(', ')}` : `${reps.join(', ')} reps`
+
 export const formatLastSets = (t: TFunction<'home'>, sets: TargetSet[]): string => {
   const hasWeight = sets.some(({ weight }) => weight > 0)
 
@@ -21,9 +25,7 @@ export const formatLastSets = (t: TFunction<'home'>, sets: TargetSet[]): string 
     return t('preview.lastReps', { reps: sets.map(({ reps }) => reps).join(', ') })
   }
 
-  const summary = groupByWeight(sets)
-    .map(({ weight, reps }) => `${formatNumber(weight)} kg × ${reps.join(', ')}`)
-    .join(' / ')
+  const summary = groupByWeight(sets).map(formatWeightGroup).join(' / ')
 
   return t('preview.lastSets', { sets: summary })
 }

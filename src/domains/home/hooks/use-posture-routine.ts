@@ -29,5 +29,6 @@ export const usePostureRoutine = (todayKey: string) => {
     resetSteps: () => setStoredSteps(null),
     isValidatedToday: validatedOn === todayKey,
     validateToday: () => setValidatedOn(todayKey),
+    cancelValidation: () => setValidatedOn(''),
   }
 }

@@ -36,31 +36,31 @@ export const LogExerciseCard = ({
           onClick={onOpenOptions}
         />
       </header>
-      <ol className="log-exercise-card__sets">
-        {exercise.sets.map((set, index) => (
-          <li key={index} className="log-exercise-card__item">
-            <button
-              type="button"
-              className="log-exercise-card__set"
-              aria-label={t('log.editSet', { number: index + 1, set: formatSet(t, set) })}
-              onClick={() => onOpenSet(index)}
-            >
-              <span className="log-exercise-card__value">{formatSet(t, set)}</span>
-              <span className="log-exercise-card__rir">{formatRir(t, set.rir)}</span>
-            </button>
-          </li>
-        ))}
-        <li>
-          <button
-            type="button"
-            className="log-exercise-card__add"
-            aria-label={t('set.add')}
-            onClick={onAddSet}
-          >
-            <Icon name="plus" />
-          </button>
-        </li>
-      </ol>
+      <div className="log-exercise-card__row">
+        <ol className="log-exercise-card__sets">
+          {exercise.sets.map((set, index) => (
+            <li key={index}>
+              <button
+                type="button"
+                className="log-exercise-card__set"
+                aria-label={t('log.editSet', { number: index + 1, set: formatSet(t, set) })}
+                onClick={() => onOpenSet(index)}
+              >
+                <span className="log-exercise-card__value">{formatSet(t, set)}</span>
+                <span className="log-exercise-card__rir">{formatRir(t, set.rir)}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <button
+          type="button"
+          className="log-exercise-card__add"
+          aria-label={t('set.add')}
+          onClick={onAddSet}
+        >
+          <Icon name="plus" />
+        </button>
+      </div>
     </article>
   )
 }
