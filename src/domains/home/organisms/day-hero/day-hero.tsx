@@ -9,13 +9,14 @@ type DayHeroProps = {
   day: HomeDay
   daySession?: DaySession
   nextTrainingDay?: HomeDay
+  isWeekEmpty: boolean
 }
 
-export const DayHero = ({ day, daySession, nextTrainingDay }: DayHeroProps) => {
+export const DayHero = ({ day, daySession, nextTrainingDay, isWeekEmpty }: DayHeroProps) => {
   const { t } = useTranslation('home')
 
   if (!daySession) {
-    return <RestHero day={day} nextTrainingDay={nextTrainingDay} />
+    return <RestHero day={day} nextTrainingDay={nextTrainingDay} isWeekEmpty={isWeekEmpty} />
   }
 
   const { title, imageUrl, durationMinutes, setCount, action, exerciseCount } = daySession
