@@ -10,54 +10,30 @@
   pointer-events: none;
 }
 
-// Cadre aux proportions de la photo, calé en haut : le bas est coupé par le panneau. Sur un écran
-// très haut, il s'étire et le pratiquant descend jusqu'au panneau au lieu de flotter.
+// Toujours posé sur le panneau, et un peu décalé pour laisser sa place aux repères.
 .onboarding-stage__athlete {
   position: absolute;
-  top: 0;
-  min-height: 100%;
+  inset: 3% 0 0;
 }
 
 .onboarding-stage__athlete--intro {
-  left: 24.5%;
-  width: 67%;
-  aspect-ratio: 334 / 732;
+  left: 14%;
 }
 
 .onboarding-stage__athlete--ranks {
-  right: 0;
-  width: 70%;
-  aspect-ratio: 265 / 495;
+  left: 26%;
 }
 
 .onboarding-stage__athlete--target {
-  left: 27%;
-  width: 82%;
-  aspect-ratio: 315 / 600;
-}
-
-.onboarding-stage__athlete--level {
-  right: 4%;
-  width: 62%;
-  aspect-ratio: 240 / 537;
-}
-
-.onboarding-stage__athlete--volume {
-  left: 2%;
-  width: 96%;
-  aspect-ratio: 328 / 468;
+  inset: 15% 0 0 18%;
 }
 
 .onboarding-stage__athlete--features {
-  left: 14%;
-  width: 72%;
-  aspect-ratio: 231 / 487;
+  inset: 17% 0 0 22%;
 }
 
-.onboarding-stage__athlete--start {
-  left: 17%;
-  width: 66%;
-  aspect-ratio: 183 / 303;
+.onboarding-stage__athlete--level {
+  left: 22%;
 }
 
 .onboarding-stage__float {

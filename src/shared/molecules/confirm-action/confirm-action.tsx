@@ -6,13 +6,14 @@ import './confirm-action.scss'
 // L'encart est plus haut que le bouton qu'il remplace : en bas de page, il faut le ramener à l'écran.
 const revealOnMount = (element: HTMLElement | null) => element?.scrollIntoView({ block: 'nearest' })
 
-// Action destructive en deux temps : un premier bouton, puis un encart d'avertissement à confirmer.
+// Action lourde de conséquences en deux temps : un premier bouton, puis un encart d'avertissement à confirmer.
 export const ConfirmAction = ({
   triggerLabel,
   triggerVariant = 'danger',
   warning,
   cancelLabel,
   confirmLabel,
+  confirmVariant = 'danger',
   onConfirm,
 }: ConfirmActionProps) => {
   const [isConfirming, setIsConfirming] = useState(false)
@@ -43,7 +44,7 @@ export const ConfirmAction = ({
           fullWidth
           onClick={() => setIsConfirming(false)}
         />
-        <Button label={confirmLabel} variant="danger" fullWidth onClick={handleConfirm} />
+        <Button label={confirmLabel} variant={confirmVariant} fullWidth onClick={handleConfirm} />
       </div>
     </div>
   )

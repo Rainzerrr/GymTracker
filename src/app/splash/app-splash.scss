@@ -1,155 +1,91 @@
 @use 'shared/styles/abstracts/variables' as *;
 
+// Deux mots immenses, l'athlète devant, la barre qui se charge au pied.
 .app-splash {
   position: fixed;
   inset: 0;
   z-index: 9999;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: $spacing-md;
+  max-width: $content-max-width;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 7vh) $spacing-md
+    calc(env(safe-area-inset-bottom) + #{$spacing-lg});
+  overflow: hidden;
   background: linear-gradient($color-background-top, $color-background-bottom);
-  opacity: 1;
+  box-shadow: 0 0 0 100vw $color-background;
   transition:
-    opacity 0.38s ease,
-    transform 0.38s ease;
+    opacity 0.4s ease,
+    transform 0.4s $ease-out;
 }
 
+// L'écran se lève et découvre l'app, déjà prête dessous.
 .app-splash--exiting {
   opacity: 0;
-  transform: scale(1.03);
+  transform: translateY(-6%);
   pointer-events: none;
 }
 
-.app-splash__mark {
-  width: 5.5rem;
-  height: 5.5rem;
-  fill: $color-ink;
-}
-
-.app-splash__wordmark {
-  margin: 0;
-  color: $color-text;
+.app-splash__title {
+  display: flex;
+  flex-direction: column;
   font-family: $font-family-heading;
-  font-size: $font-size-2xl;
+  font-size: min(27vw, 8.1rem, 17vh);
   font-weight: $font-weight-semibold;
-  letter-spacing: $letter-spacing-heading;
+  letter-spacing: -0.065em;
+  line-height: 0.84;
 }
 
-.app-splash__tagline {
-  margin: -0.5rem 0 0;
-  color: $color-text-muted;
+.app-splash__word--second {
+  color: $color-accent;
 }
 
-.app-splash__progress {
-  width: 6rem;
-  height: 0.1875rem;
-  overflow: hidden;
-  border-radius: $radius-pill;
-  background-color: $color-border-medium;
+// Le buste passe devant le second mot. Le pied de la photo est caché par la barre.
+.app-splash__athlete {
+  flex: 1;
+  min-height: 0;
+  margin: -12vh (-$spacing-md) (-$spacing-xl);
 }
 
-.app-splash__progress-fill {
-  display: block;
-  width: 0;
-  height: 100%;
-  border-radius: $radius-pill;
-  background-color: $color-accent;
+.app-splash__footer {
+  position: relative;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .app-splash__plate,
-  .app-splash__collar {
-    opacity: 0;
-    animation: app-splash-plate 0.5s ease forwards;
+  .app-splash__word {
+    animation: app-splash-word 0.7s $ease-out both;
   }
 
-  .app-splash__plate--left,
-  .app-splash__collar--left {
-    animation-name: app-splash-plate-left;
+  .app-splash__word--second {
+    animation-delay: 0.08s;
   }
 
-  .app-splash__plate--right,
-  .app-splash__collar--right {
-    animation-name: app-splash-plate-right;
+  .app-splash__athlete {
+    animation: app-splash-athlete 0.9s $ease-out 0.15s both;
   }
 
-  .app-splash__bar-shape {
-    opacity: 0;
-    transform-origin: center;
-    animation: app-splash-bar-shape 0.45s ease 0.18s forwards;
-  }
-
-  .app-splash__wordmark {
-    opacity: 0;
-    animation: app-splash-rise 0.5s ease 0.35s forwards;
-  }
-
-  .app-splash__tagline {
-    opacity: 0;
-    animation: app-splash-rise 0.5s ease 0.5s forwards;
-  }
-
-  .app-splash__progress-fill {
-    animation: app-splash-progress 1.9s ease 0.1s forwards;
+  .app-splash__footer {
+    animation: app-splash-footer 0.5s $ease-out 0.1s both;
   }
 }
 
-@keyframes app-splash-plate-left {
+@keyframes app-splash-word {
   from {
     opacity: 0;
-    transform: translateX(-1rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
+    transform: translateY(35%);
   }
 }
 
-@keyframes app-splash-plate-right {
+@keyframes app-splash-athlete {
   from {
     opacity: 0;
-    transform: translateX(1rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
+    transform: translateY(8%) scale(0.96);
   }
 }
 
-@keyframes app-splash-bar-shape {
+@keyframes app-splash-footer {
   from {
     opacity: 0;
-    transform: scaleX(0.4);
-  }
-
-  to {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes app-splash-rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.625rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes app-splash-progress {
-  from {
-    width: 0;
-  }
-
-  to {
-    width: 100%;
+    transform: translateY(1rem);
   }
 }

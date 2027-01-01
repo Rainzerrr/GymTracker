@@ -14,7 +14,12 @@ export const DEFAULT_EXERCISE_CONFIG: ExerciseConfig = {
 
 // Les objectifs et repos sont enregistrés en texte, toujours dans ce format, quelle que soit la
 // langue de l'app : « 3 × 8-12 », « 3 × Max », « repos 2min30 ».
-export const toTargetLabel = ({ sets, isMax, repsMin, repsMax }: ExerciseConfig): string => {
+export const toTargetLabel = ({
+  sets,
+  isMax,
+  repsMin,
+  repsMax,
+}: Omit<ExerciseConfig, 'restSeconds'>): string => {
   if (isMax) {
     return `${sets} × Max`
   }

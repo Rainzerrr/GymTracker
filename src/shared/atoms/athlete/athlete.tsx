@@ -2,8 +2,8 @@ import './athlete.scss'
 
 type AthleteProps = {
   src: string
-  // Posé sur le bas du cadre (pratiquant coupé à la taille) ou centré dedans.
-  align?: 'bottom' | 'center'
+  // Posé sur le bas du cadre (pratiquant coupé à la taille), dans son coin droit, ou centré dedans.
+  align?: 'bottom' | 'bottom-right' | 'center'
 }
 
 // Pratiquant détouré, purement illustratif : le titre voisin dit de quoi il s'agit.

@@ -23,7 +23,7 @@ export type OnboardingStep = {
 export const ONBOARDING_STEPS: OnboardingStep[] = [
   {
     id: 'intro',
-    athlete: 'tirage-horizontal-machine',
+    athlete: 'charge-disque',
     floats: [
       { id: 'rank', spot: 'left-high', icon: 'medal', tone: 'or' },
       { id: 'streak', spot: 'right-low', icon: 'flame' },
@@ -31,7 +31,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: 'ranks',
-    athlete: 'souleve-terre-classique-barre',
+    athlete: 'shrug-barre',
     floats: [
       { id: 'platine', spot: 'left-high', icon: 'medal', tone: 'platine' },
       { id: 'or', spot: 'left-middle', icon: 'medal', tone: 'or' },
@@ -40,7 +40,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: 'target',
-    athlete: 'curl-concentration-haltere',
+    athlete: 'curl-halteres-alterne',
     floats: [
       { id: 'last', spot: 'left-high', icon: 'undo' },
       { id: 'goal', spot: 'right-low', icon: 'chart', tone: 'accent' },
@@ -48,7 +48,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: 'level',
-    athlete: 'curl-poulie-basse',
+    athlete: 'ecarte-poulie-vis-a-vis',
     floats: [
       { id: 'level', spot: 'left-high', progress: 0.62, figure: '7' },
       { id: 'xp', spot: 'left-middle', icon: 'plus', tone: 'accent' },
@@ -57,7 +57,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: 'volume',
-    athlete: 'tirage-prise-serree-poulie',
+    athlete: 'tractions-pronation',
     floats: [
       { id: 'back', spot: 'left-high', progress: 1 },
       { id: 'biceps', spot: 'right-middle', progress: 0.75 },
@@ -66,7 +66,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: 'features',
-    athlete: 'shrug-halteres',
+    athlete: 'repos-serviette',
     floats: [
       { id: 'sessions', spot: 'left-high', icon: 'dumbbell' },
       { id: 'rest', spot: 'right-high', icon: 'timer' },
@@ -74,5 +74,5 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
       { id: 'history', spot: 'right-middle', icon: 'chart' },
     ],
   },
-  { id: 'start', athlete: 'elevations-laterales-machine', floats: [] },
+  { id: 'start', athlete: 'curl-barre', floats: [] },
 ]

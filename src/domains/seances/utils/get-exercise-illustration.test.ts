@@ -7,7 +7,7 @@ const athletePaths = Object.keys(import.meta.glob('/public/images/athletes/*.web
 
 describe('getExerciseIllustration', () => {
   it('donne l’icône du matériel quand il n’y a pas de photo', () => {
-    expect(getExerciseIllustration('squat-barre-libre')).toEqual({
+    expect(getExerciseIllustration('barre-au-front')).toEqual({
       imageUrl: null,
       icon: 'barbell',
     })
