@@ -20,7 +20,8 @@ export const buildLoggedExercises = (
       name: exercise.name,
       thumbnailUrl: exercise.thumbnailUrl,
       muscleGroup: exercise.muscleGroup,
-      sets: setLogsByExercise[index] ?? [],
+      // Une série laissée à zéro n'a pas été faite.
+      sets: (setLogsByExercise[index] ?? []).filter((set) => set.reps > 0),
       ...(exercise.note?.trim() ? { note: exercise.note.trim() } : {}),
     }))
     .filter(
