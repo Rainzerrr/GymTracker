@@ -1,3 +1,32 @@
 {
-  "restAmount": "{{duration}} rest"
+  "restAmount": "{{duration}} rest",
+  "muscleGroups": {
+    "all": "All",
+    "quadriceps": "Quads",
+    "ischios": "Hamstrings and glutes",
+    "dos": "Back",
+    "pectoraux": "Chest",
+    "epaules": "Shoulders",
+    "bras": "Arms",
+    "abdos": "Abs"
+  },
+  "equipment": {
+    "Barre": "Barbell",
+    "Barre hexagonale": "Trap bar",
+    "Barre de traction": "Pull-up bar",
+    "Haltères": "Dumbbells",
+    "Kettlebell": "Kettlebell",
+    "Lest": "Added weight",
+    "Machine": "Machine",
+    "Poulie": "Cable",
+    "Poids du corps": "Bodyweight",
+    "Roulette": "Ab wheel"
+  },
+  "focus": {
+    "Push": "Push",
+    "Pull": "Pull",
+    "Upper": "Upper body",
+    "Lower": "Lower body",
+    "Full Body": "Full body"
+  }
 }

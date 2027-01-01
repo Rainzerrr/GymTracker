@@ -67,5 +67,24 @@
     "bras": "Bras",
     "abdos": "Abdos"
   },
-  "restAmount": "repos {{duration}}"
+  "restAmount": "repos {{duration}}",
+  "equipment": {
+    "Barre": "Barre",
+    "Barre hexagonale": "Barre hexagonale",
+    "Barre de traction": "Barre de traction",
+    "Haltères": "Haltères",
+    "Kettlebell": "Kettlebell",
+    "Lest": "Lest",
+    "Machine": "Machine",
+    "Poulie": "Poulie",
+    "Poids du corps": "Poids du corps",
+    "Roulette": "Roulette"
+  },
+  "focus": {
+    "Push": "Push",
+    "Pull": "Pull",
+    "Upper": "Haut du corps",
+    "Lower": "Bas du corps",
+    "Full Body": "Corps entier"
+  }
 }
