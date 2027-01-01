@@ -28,7 +28,7 @@ export const ExerciseStage = ({ badge }: ExerciseStageProps) => {
     <section className="exercise-stage">
       <div className="exercise-stage__visual">
         {illustration.imageUrl ? (
-          <Athlete src={illustration.imageUrl} />
+          <Athlete src={illustration.imageUrl} align="bottom-right" />
         ) : (
           <span className="exercise-stage__equipment">
             <Icon name={illustration.icon} size="lg" />

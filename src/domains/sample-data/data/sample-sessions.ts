@@ -1,96 +1,93 @@
 import type { SampleExercise, SampleSession } from '../types/sample-session'
 
-const SHORT_REST = '60s'
-const MEDIUM_REST = '90s'
-const LONG_REST = '120s'
+const SHORT_REST = '90s'
+const LONG_REST = '180s'
 
-type Reps = [min: number, max: number]
 type Load = [startKg: number, stepKg: number]
 
-const exercise = (
-  libraryExerciseId: string,
-  sets: number,
-  [minReps, maxReps]: Reps,
-  [startKg, stepKg]: Load,
-  restLabel = MEDIUM_REST,
-): SampleExercise => ({
+// Mouvement polyarticulaire : 6 à 8 répétitions et un long repos.
+const compound = (libraryExerciseId: string, [startKg, stepKg]: Load): SampleExercise => ({
   libraryExerciseId,
-  sets,
-  minReps,
-  maxReps,
+  sets: 2,
+  minReps: 6,
+  maxReps: 8,
   startKg,
   stepKg,
-  restLabel,
+  restLabel: LONG_REST,
 })
 
-const supersetWithNext = (sample: SampleExercise): SampleExercise => ({
-  ...sample,
-  linkedToNext: true,
+// Isolation : 8 à 10 répétitions et un repos plus court.
+const isolation = (libraryExerciseId: string, load: Load): SampleExercise => ({
+  ...compound(libraryExerciseId, load),
+  minReps: 8,
+  maxReps: 10,
+  restLabel: SHORT_REST,
 })
+
+// Les quatre mouvements qui ouvrent chaque séance. Les tractions se font au maximum.
+const MAIN_LIFTS: SampleExercise[] = [
+  {
+    libraryExerciseId: 'tractions-pronation',
+    sets: 4,
+    isMax: true,
+    minReps: 7,
+    maxReps: 13,
+    startKg: 0,
+    stepKg: 0,
+    restLabel: LONG_REST,
+  },
+  compound('dips-lestes', [10, 2.5]),
+  compound('tirage-horizontal-unilateral', [35, 2.5]),
+  compound('developpe-incline-halteres', [24, 2]),
+]
 
 export const SAMPLE_SESSIONS: SampleSession[] = [
   {
-    id: 'exemple-push',
-    name: 'Push A',
-    focusLabel: 'Push',
+    id: 'exemple-upper-a',
+    name: 'Upper A',
+    focusLabel: 'Upper',
     averageMinutes: 64,
     exercises: [
-      exercise('developpe-couche-barre', 4, [6, 8], [67.5, 2.5], LONG_REST),
-      exercise('developpe-militaire-halteres', 3, [8, 10], [20, 2]),
-      exercise('ecarte-poulie-vis-a-vis', 3, [10, 12], [15, 2.5]),
-      supersetWithNext(exercise('elevations-laterales', 3, [12, 15], [8, 1], SHORT_REST)),
-      exercise('extension-triceps-corde-poulie', 3, [10, 12], [22.5, 2.5], SHORT_REST),
+      ...MAIN_LIFTS,
+      isolation('elevations-laterales', [8, 1]),
+      isolation('curl-incline-unilateral-haltere', [10, 1]),
+      isolation('extension-triceps-overhead-unilaterale-poulie', [10, 1.25]),
     ],
   },
   {
-    id: 'exemple-pull',
-    name: 'Pull A',
-    focusLabel: 'Pull',
-    averageMinutes: 61,
-    exercises: [
-      exercise('tractions-pronation', 4, [6, 12], [0, 0], LONG_REST),
-      exercise('rowing-poulie-basse', 3, [8, 10], [55, 5]),
-      exercise('tirage-vertical-poulie', 3, [10, 12], [50, 2.5]),
-      exercise('face-pull-poulie', 3, [12, 15], [20, 2.5], SHORT_REST),
-      exercise('curl-barre', 3, [8, 10], [27.5, 2.5], SHORT_REST),
-    ],
-  },
-  {
-    id: 'exemple-lower',
-    name: 'Lower A',
-    focusLabel: 'Lower',
-    averageMinutes: 68,
-    exercises: [
-      exercise('squat-barre-libre', 4, [6, 8], [82.5, 5], LONG_REST),
-      exercise('solevele-terre-roumain', 3, [8, 10], [75, 5], LONG_REST),
-      exercise('leg-extension', 3, [10, 12], [45, 5]),
-      exercise('leg-curl-allonge', 3, [10, 12], [35, 2.5]),
-      exercise('mollets-debout', 4, [12, 15], [70, 5], SHORT_REST),
-    ],
-  },
-  {
-    id: 'exemple-upper',
+    id: 'exemple-upper-b',
     name: 'Upper B',
     focusLabel: 'Upper',
-    averageMinutes: 57,
+    averageMinutes: 62,
     exercises: [
-      exercise('presse-pectoraux-machine', 3, [8, 10], [60, 5]),
-      exercise('tirage-horizontal-machine', 3, [8, 10], [50, 5]),
-      exercise('shrug-halteres', 3, [10, 12], [26, 2]),
-      supersetWithNext(exercise('curl-halteres-alterne', 3, [8, 12], [12, 1], SHORT_REST)),
-      exercise('extension-triceps-poulie', 3, [10, 12], [25, 2.5], SHORT_REST),
+      ...MAIN_LIFTS,
+      isolation('elevations-laterales', [8, 1]),
+      isolation('curl-marteau-halteres', [14, 2]),
+      isolation('extension-triceps-unilaterale-poulie', [12.5, 2.5]),
+    ],
+  },
+  {
+    id: 'exemple-upper-c',
+    name: 'Upper C',
+    focusLabel: 'Upper',
+    averageMinutes: 65,
+    exercises: [
+      ...MAIN_LIFTS,
+      isolation('butterfly-inverse-machine', [30, 5]),
+      isolation('curl-concentration-haltere', [10, 1]),
+      isolation('extension-triceps-overhead-unilaterale-poulie', [10, 1.25]),
     ],
   },
 ]
 
-export const SAMPLE_WEEKS = 12
+export const SAMPLE_WEEKS = 6
 
 // Jours d'entraînement comptés depuis aujourd'hui : il y a ainsi toujours une séance à faire le jour
 // où l'on charge les exemples.
-export const TRAINING_DAY_OFFSETS = [0, 2, 3, 5]
+export const TRAINING_DAY_OFFSETS = [0, 2, 4]
 
 // Séances sautées, comptées depuis la plus ancienne : personne ne vient à chaque fois.
-export const SKIPPED_SESSIONS = [6, 15, 16, 29, 37]
+export const SKIPPED_SESSIONS = [7]
 
 export const SAMPLE_FIRST_NAME = 'Alex'
 export const SAMPLE_START_WEIGHT_KG = 81.4

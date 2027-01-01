@@ -30,10 +30,23 @@ describe('historique d’exemple', () => {
   })
 
   it('fait progresser les charges au fil des semaines', () => {
-    const benchLoads = log
-      .filter((entry) => entry.sessionId === SAMPLE_SESSIONS[0].id)
-      .map((entry) => entry.exercises[0].sets[0].weight)
+    const dipsLoads = log.map((entry) => entry.exercises[1].sets[0].weight)
 
-    expect(benchLoads.at(-1)).toBeGreaterThan(benchLoads[0])
+    expect(dipsLoads.at(-1)).toBeGreaterThan(dipsLoads[0])
+  })
+
+  it('fait gagner des répétitions au poids du corps', () => {
+    const pullUpReps = log.map((entry) => entry.exercises[0].sets[0].reps)
+
+    expect(pullUpReps.at(-1)).toBeGreaterThan(pullUpReps[0])
+  })
+
+  it('vise le maximum aux tractions et couvre au moins un mois', () => {
+    const firstDay = new Date(log[0].completedAt).getTime()
+
+    expect(workouts.map((workout) => workout.exercises[0].targetLabel)).toEqual(
+      workouts.map(() => '4 × Max'),
+    )
+    expect(TODAY.getTime() - firstDay).toBeGreaterThan(30 * 24 * 60 * 60 * 1000)
   })
 })

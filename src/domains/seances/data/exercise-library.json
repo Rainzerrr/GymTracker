@@ -791,7 +791,7 @@
   },
   {
     "id": "curl-concentration-haltere",
-    "name": "Curl concentration",
+    "name": "Curl concentré",
     "muscleGroup": "bras",
     "movement": "pull",
     "equipment": "Haltères",
@@ -1028,5 +1028,55 @@
     "thumbnailUrl": "/images/exercises/presse-cuisses.webp",
     "primaryMuscles": ["quadriceps"],
     "secondaryMuscles": ["fessiers", "adducteurs"]
+  },
+  {
+    "id": "tirage-horizontal-unilateral",
+    "name": "Tirage horizontal unilatéral",
+    "muscleGroup": "dos",
+    "movement": "pull",
+    "equipment": "Poulie",
+    "thumbnailUrl": "/images/exercises/rowing-poulie-basse.webp",
+    "primaryMuscles": ["dorsaux", "haut_dos"],
+    "secondaryMuscles": ["biceps", "delto_posterieur"]
+  },
+  {
+    "id": "butterfly-inverse-machine",
+    "name": "Butterfly inversé",
+    "muscleGroup": "epaules",
+    "movement": "pull",
+    "equipment": "Machine",
+    "thumbnailUrl": "/images/exercises/oiseau-halteres.webp",
+    "primaryMuscles": ["delto_posterieur"],
+    "secondaryMuscles": ["haut_dos", "trapezes"]
+  },
+  {
+    "id": "curl-incline-unilateral-haltere",
+    "name": "Curl incliné unilatéral",
+    "muscleGroup": "bras",
+    "movement": "pull",
+    "equipment": "Haltères",
+    "thumbnailUrl": "/images/exercises/curl-halteres-alterne.webp",
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["avant_bras"]
+  },
+  {
+    "id": "extension-triceps-overhead-unilaterale-poulie",
+    "name": "Extension triceps overhead unilatérale",
+    "muscleGroup": "bras",
+    "movement": "push",
+    "equipment": "Poulie",
+    "thumbnailUrl": "/images/exercises/extension-triceps.webp",
+    "primaryMuscles": ["triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "id": "extension-triceps-unilaterale-poulie",
+    "name": "Extension triceps poulie unilatérale",
+    "muscleGroup": "bras",
+    "movement": "push",
+    "equipment": "Poulie",
+    "thumbnailUrl": "/images/exercises/extension-triceps.webp",
+    "primaryMuscles": ["triceps"],
+    "secondaryMuscles": []
   }
 ]

@@ -101,5 +101,10 @@
   "souleve-terre-sumo-barre": "Sumo deadlift",
   "developpe-couche-smith-machine": "Smith machine bench press",
   "ecarte-incline-halteres": "Incline dumbbell fly",
-  "presse-a-cuisses-unilaterale": "Single-leg press"
+  "presse-a-cuisses-unilaterale": "Single-leg press",
+  "tirage-horizontal-unilateral": "Single-arm cable row",
+  "butterfly-inverse-machine": "Reverse pec deck",
+  "curl-incline-unilateral-haltere": "Single-arm incline curl",
+  "extension-triceps-overhead-unilaterale-poulie": "Single-arm overhead cable extension",
+  "extension-triceps-unilaterale-poulie": "Single-arm triceps pushdown"
 }
