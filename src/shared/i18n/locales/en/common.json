@@ -23,7 +23,7 @@
   "errors": {
     "backHome": "Back to home",
     "notFoundTitle": "Page not found",
-    "notFoundMessage": "This page doesn't exist, or no longer does.",
+    "notFoundMessage": "This page doesn’t exist, or no longer does.",
     "crashTitle": "Something went wrong",
     "crashMessage": "An unexpected error occurred. Your data is safe: go back home and try again."
   }

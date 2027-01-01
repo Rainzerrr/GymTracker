@@ -10,10 +10,10 @@
   "totals": {
     "sessions_one": "séance",
     "sessions_other": "séances",
-    "duration": "d'entraînement",
+    "duration": "d’entraînement",
     "sets_one": "série",
     "sets_other": "séries",
-    "streak": "d'affilée"
+    "streak": "d’affilée"
   },
   "bodyWeight": {
     "label": "Poids de corps",
@@ -51,8 +51,8 @@
     "cancel": "Annuler",
     "confirm": "Remplacer mes données",
     "errors": {
-      "invalid": "Ce fichier n'est pas une sauvegarde GymTracker.",
-      "unsupportedVersion": "Cette sauvegarde vient d'une version plus récente de l'app.",
+      "invalid": "Ce fichier n’est pas une sauvegarde GymTracker.",
+      "unsupportedVersion": "Cette sauvegarde vient d’une version plus récente de l’app.",
       "unreadable": "Impossible de lire ce fichier."
     }
   }

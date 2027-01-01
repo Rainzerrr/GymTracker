@@ -1,7 +1,7 @@
 {
-  "streak_zero": "Aucune séance d'affilée",
-  "streak_one": "{{count}} séance d'affilée",
-  "streak_other": "{{count}} séances d'affilée",
+  "streak_zero": "Aucune séance d’affilée",
+  "streak_one": "{{count}} séance d’affilée",
+  "streak_other": "{{count}} séances d’affilée",
   "openList": {
     "preview": "Voir les exercices",
     "week": "Voir ma semaine"
@@ -38,7 +38,7 @@
   },
   "volume": {
     "muscles": "muscles",
-    "description": "{{reached}} muscles sur {{total}} ont atteint l'objectif de la semaine"
+    "description": "{{reached}} muscles sur {{total}} ont atteint l’objectif de la semaine"
   },
   "rest": {
     "title": "Repos",
@@ -47,7 +47,7 @@
   },
   "welcome": {
     "title": "Bienvenue",
-    "meta": "Pars d'un programme Push, Pull, Jambes sur trois jours, ou crée ta propre séance.",
+    "meta": "Pars d’un programme Push, Pull, Jambes sur trois jours, ou crée ta propre séance.",
     "installStarter": "Utiliser ce programme",
     "createSession": "Créer ma séance"
   },
@@ -55,7 +55,7 @@
     "title": "Routine posture",
     "progress": "{{done}} sur {{total}}",
     "validate": "Valider la routine",
-    "validated": "Faite aujourd'hui"
+    "validated": "Faite aujourd’hui"
   },
   "postureRoutine": {
     "defaultSteps": [
