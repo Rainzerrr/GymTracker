@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { IconButton } from '@shared/atoms/icon-button'
 import type { StepperProps } from './stepper.types'
 import './stepper.scss'
 
@@ -7,23 +8,23 @@ export const Stepper = ({ value, min = 1, max = 10, onChange }: StepperProps) =>
 
   return (
     <div className="stepper">
-      <button
-        type="button"
-        className="stepper__button"
+      <IconButton
+        icon="minus"
+        label={t('actions.decrease')}
+        variant="quiet"
+        size="sm"
+        disabled={value <= min}
         onClick={() => onChange(Math.max(min, value - 1))}
-        aria-label={t('actions.decrease')}
-      >
-        −
-      </button>
+      />
       <span className="stepper__value">{value}</span>
-      <button
-        type="button"
-        className="stepper__button"
+      <IconButton
+        icon="plus"
+        label={t('actions.increase')}
+        variant="quiet"
+        size="sm"
+        disabled={value >= max}
         onClick={() => onChange(Math.min(max, value + 1))}
-        aria-label={t('actions.increase')}
-      >
-        +
-      </button>
+      />
     </div>
   )
 }

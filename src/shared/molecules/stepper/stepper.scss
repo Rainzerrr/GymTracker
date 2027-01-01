@@ -3,30 +3,18 @@
 .stepper {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 1.625rem;
-}
-
-.stepper__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.375rem;
-  height: 2.375rem;
-  border: 1px solid $color-border-strong;
-  border-radius: 50%;
-  background-color: transparent;
-  color: $color-text;
-  font-family: $font-family-heading;
-  font-size: $font-size-xl;
-  cursor: pointer;
+  justify-content: space-between;
+  gap: $spacing-3xs;
+  padding: $spacing-2xs;
+  border-radius: $radius-pill;
+  background-color: $color-surface;
 }
 
 .stepper__value {
-  min-width: 2.125rem;
-  color: $color-text;
-  font-family: $font-family-heading;
+  min-width: 2.25rem;
   font-size: $font-size-2xl;
   font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-heading;
+  line-height: 1;
   text-align: center;
 }
