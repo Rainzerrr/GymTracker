@@ -98,6 +98,10 @@ $radius-pill: 999px;
 
 // Ombres
 $shadow-accent: 0 0.75rem 1.625rem rgb(90 155 182 / 33%);
+$shadow-plate:
+  inset 0 1px 1px rgb(255 255 255 / 70%),
+  inset 0 -2px 3px rgb(11 15 17 / 18%),
+  0 0.5rem 1rem rgb(60 86 98 / 24%);
 $shadow-athlete: drop-shadow(0 1.125rem 1.125rem rgb(60 86 98 / 20%));
 
 // Mouvement

@@ -1,0 +1,136 @@
+@use 'sass:color';
+@use 'shared/styles/abstracts/variables' as *;
+
+// Métal brossé : reflets clairs et sombres autour de la teinte du rang.
+@mixin metal($tone) {
+  $light: color.mix($color-surface, $tone, 62%);
+  $dark: color.mix($color-ink, $tone, 24%);
+
+  color: color.mix($color-ink, $tone, 78%);
+
+  .rank-plate__disc {
+    background: conic-gradient(
+      from 30deg,
+      $light,
+      $tone 11%,
+      $dark 22%,
+      $tone 33%,
+      $light 46%,
+      $tone 58%,
+      $dark 72%,
+      $tone 86%,
+      $light
+    );
+  }
+
+  .rank-plate__hub {
+    background: linear-gradient(145deg, $light, $tone 55%, $dark);
+  }
+
+  .rank-plate__tick--on {
+    stroke: color.mix($color-ink, $tone, 30%);
+  }
+}
+
+.rank-plate {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+.rank-plate--sm {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: $font-size-2xs;
+}
+
+.rank-plate--md {
+  width: 5rem;
+  height: 5rem;
+  font-size: $font-size-base;
+}
+
+.rank-plate--lg {
+  width: 11.5rem;
+  height: 11.5rem;
+  font-size: $font-size-3xl;
+}
+
+.rank-plate__dial {
+  position: absolute;
+  inset: 0;
+}
+
+.rank-plate__tick {
+  stroke: $color-border-strong;
+  stroke-linecap: round;
+  stroke-opacity: 0.55;
+  stroke-width: 1.7;
+}
+
+.rank-plate__tick--on {
+  stroke-opacity: 1;
+  stroke-width: 2.2;
+}
+
+.rank-plate__disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 82%;
+  height: 82%;
+  border-radius: $radius-pill;
+  box-shadow: $shadow-plate;
+}
+
+.rank-plate__engraving {
+  position: absolute;
+  inset: 0;
+}
+
+.rank-plate__groove {
+  fill: none;
+  stroke: currentcolor;
+  stroke-opacity: 0.22;
+  stroke-width: 1.4;
+}
+
+.rank-plate__slot {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-opacity: 0.16;
+  stroke-width: 7;
+}
+
+.rank-plate__slot--open {
+  stroke-opacity: 0.82;
+}
+
+.rank-plate__hub {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42%;
+  height: 42%;
+  border-radius: $radius-pill;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0;
+}
+
+.rank-plate--bronze {
+  @include metal($color-tier-bronze);
+}
+
+.rank-plate--argent {
+  @include metal($color-tier-argent);
+}
+
+.rank-plate--or {
+  @include metal($color-tier-or);
+}
+
+.rank-plate--platine {
+  @include metal($color-tier-platine);
+}
