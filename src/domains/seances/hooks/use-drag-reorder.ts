@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent } from 'react'
+import { findScrollContainer } from '../utils/find-scroll-container'
+import { getDragOffset } from '../utils/get-drag-offset'
+import type { DragState } from '../utils/get-drag-offset'
 import { getDropIndex } from '../utils/get-drop-index'
 
 const SCROLL_EDGE_PX = 72
@@ -14,8 +17,6 @@ type DragOrigin = {
   centers: number[]
   container: Element | null
 }
-
-type DragState = { from: number; to: number; offset: number; gap: number }
 
 // Espace entre deux lignes voisines (le plus petit : un superset ajoute son propre cadre).
 const getSpacing = (rects: DOMRect[]) =>
@@ -80,7 +81,7 @@ export const useDragReorder = ({ onMove, onStep }: UseDragReorderOptions) => {
     const rects = [...elements.current.entries()]
       .sort(([a], [b]) => a - b)
       .map(([, element]) => element.getBoundingClientRect())
-    const container = event.currentTarget.closest('[data-scroll-container]')
+    const container = findScrollContainer(event.currentTarget)
 
     event.currentTarget.setPointerCapture(event.pointerId)
     origin.current = {
@@ -108,21 +109,6 @@ export const useDragReorder = ({ onMove, onStep }: UseDragReorderOptions) => {
     }
   }
 
-  const getOffset = (index: number) => {
-    if (!drag) {
-      return 0
-    }
-
-    if (index === drag.from) {
-      return drag.offset
-    }
-
-    const movesUp = index > drag.from && index <= drag.to
-    const movesDown = index < drag.from && index >= drag.to
-
-    return (movesDown ? drag.gap : 0) - (movesUp ? drag.gap : 0)
-  }
-
   const getItemProps = (index: number) => ({
     itemRef: (element: HTMLLIElement | null) => {
       if (element) {
@@ -131,7 +117,7 @@ export const useDragReorder = ({ onMove, onStep }: UseDragReorderOptions) => {
         elements.current.delete(index)
       }
     },
-    offset: getOffset(index),
+    offset: getDragOffset(drag, index),
     isDragged: drag?.from === index,
     isReordering: drag !== null,
   })
