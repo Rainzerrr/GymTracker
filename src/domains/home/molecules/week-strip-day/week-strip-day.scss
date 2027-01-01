@@ -4,57 +4,47 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5625rem;
+  justify-content: center;
+  gap: $spacing-3xs;
+  width: 2.5rem;
+  height: 3.125rem;
   border-radius: $radius-md;
-  padding: $spacing-2xs $spacing-3xs;
-  transition: background-color 0.15s ease;
-}
-
-.week-strip-day--selected {
-  background-color: $color-surface;
-}
-
-.week-strip-day__letter {
-  color: $color-text-dim;
-  font-size: $font-size-xs;
-}
-
-.week-strip-day__letter--today {
-  color: $color-text;
+  color: $color-text-muted;
+  font-size: $font-size-sm;
   font-weight: $font-weight-semibold;
+  line-height: 1.2;
+  transition: background-color $duration-fast;
+}
+
+.week-strip-day__mark {
+  display: grid;
+  place-items: center;
+  height: 1.125rem;
 }
 
 .week-strip-day__dot {
-  width: 0.5625rem;
-  height: 0.5625rem;
-  border: 1.4px solid $color-border-strong;
-  border-radius: 50%;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: $radius-pill;
+  background-color: $color-border-strong;
 }
 
-.week-strip-day__dot--done {
+.week-strip-day--scheduled .week-strip-day__dot,
+.week-strip-day--selected .week-strip-day__dot {
+  background-color: $color-text;
+}
+
+.week-strip-day--done,
+.week-strip-day--missed {
+  background-color: $color-surface;
+  color: $color-text;
+}
+
+.week-strip-day--missed .week-strip-day__mark {
+  color: $color-danger;
+}
+
+.week-strip-day--selected {
   background-color: $color-accent;
-  border-color: $color-accent;
-}
-
-.week-strip-day__dot--scheduled {
-  border-color: $color-accent;
-}
-
-.week-strip-day__dot--missed {
-  border-color: $color-danger;
-}
-
-.week-strip-day__dot--rest {
-  border-style: dashed;
-}
-
-// Jour prévu mais antérieur au début du programme : neutre, ni manqué ni à venir.
-.week-strip-day__dot--before-start {
-  border-color: $color-border-soft;
-  border-style: dashed;
-}
-
-.week-strip-day__dot--today {
-  outline: 1.4px solid $color-accent;
-  outline-offset: 1.5px;
+  color: $color-text;
 }

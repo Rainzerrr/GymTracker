@@ -1,21 +1,23 @@
 import { WeekStripDay } from '../../molecules/week-strip-day'
-import type { WeekStripProps } from './week-strip.types'
+import type { HomeDay } from '../../types/home-day'
 import './week-strip.scss'
 
-export const WeekStrip = ({ days, selectedIndex, onSelectDay }: WeekStripProps) => {
-  return (
-    <div className="week-strip">
-      {days.map((day) => (
+type WeekStripProps = {
+  days: HomeDay[]
+  selectedIndex: number
+  onSelectDay: (index: number) => void
+}
+
+export const WeekStrip = ({ days, selectedIndex, onSelectDay }: WeekStripProps) => (
+  <ul className="week-strip">
+    {days.map((day) => (
+      <li key={day.index}>
         <WeekStripDay
-          key={day.index}
-          date={day.date}
-          initial={day.initial}
-          status={day.status}
-          isToday={day.isToday}
+          day={day}
           isSelected={day.index === selectedIndex}
           onClick={() => onSelectDay(day.index)}
         />
-      ))}
-    </div>
-  )
-}
+      </li>
+    ))}
+  </ul>
+)

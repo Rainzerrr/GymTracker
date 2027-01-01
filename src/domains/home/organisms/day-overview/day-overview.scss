@@ -1,0 +1,8 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.day-overview {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: $spacing-sm;
+}

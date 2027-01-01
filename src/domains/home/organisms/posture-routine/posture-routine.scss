@@ -1,0 +1,23 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.posture-routine {
+  padding-bottom: $spacing-2xs;
+}
+
+.posture-routine__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  padding: $spacing-3xs $spacing-2xs $spacing-xs;
+}
+
+.posture-routine__title {
+  font-size: $font-size-lg;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.posture-routine__progress {
+  color: $color-text-muted;
+  white-space: nowrap;
+}
