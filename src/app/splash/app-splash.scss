@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: center;
   gap: $spacing-md;
-  background-color: $color-background;
+  background: linear-gradient($color-background-top, $color-background-bottom);
   opacity: 1;
   transition:
     opacity 0.38s ease,
@@ -25,7 +25,7 @@
 .app-splash__mark {
   width: 5.5rem;
   height: 5.5rem;
-  fill: $color-accent-strong;
+  fill: $color-ink;
 }
 
 .app-splash__wordmark {
@@ -34,16 +34,12 @@
   font-family: $font-family-heading;
   font-size: $font-size-2xl;
   font-weight: $font-weight-semibold;
-  letter-spacing: -0.01em;
+  letter-spacing: $letter-spacing-heading;
 }
 
 .app-splash__tagline {
   margin: -0.5rem 0 0;
-  color: $color-accent-strong;
-  font-size: $font-size-xs;
-  font-weight: $font-weight-semibold;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: $color-text-muted;
 }
 
 .app-splash__progress {
