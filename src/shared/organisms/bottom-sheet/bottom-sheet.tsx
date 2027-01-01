@@ -2,16 +2,25 @@ import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { useDragToClose } from '@shared/hooks/use-drag-to-close'
 import { useModalBehavior } from '@shared/hooks/use-modal-behavior'
+import { CloseOnBack } from './close-on-back'
 import type { BottomSheetProps } from './bottom-sheet.types'
 import './bottom-sheet.scss'
 
-export const BottomSheet = ({ title, subtitle, action, onClose, children }: BottomSheetProps) => {
+export const BottomSheet = ({
+  title,
+  subtitle,
+  action,
+  closesOnBack = true,
+  onClose,
+  children,
+}: BottomSheetProps) => {
   const { t } = useTranslation('common')
   const { panelRef, dragHandlers } = useDragToClose(onClose)
   useModalBehavior(onClose)
 
   return createPortal(
     <div className="bottom-sheet">
+      {closesOnBack && <CloseOnBack onClose={onClose} />}
       <button
         type="button"
         className="bottom-sheet__backdrop"
