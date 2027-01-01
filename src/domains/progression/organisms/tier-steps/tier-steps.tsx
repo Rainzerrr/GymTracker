@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { TierDot } from '../../atoms/tier-dot'
+import { RankPlate } from '../../atoms/rank-plate'
 import type { RankedItem } from '../../types/ranked-item'
 import { buildTierSteps } from '../../utils/build-tier-steps'
 import type { TierStep } from '../../utils/build-tier-steps'
@@ -26,7 +26,7 @@ export const TierSteps = ({ item }: TierStepsProps) => {
     <ol className="tier-steps" aria-label={t('ranks.steps.label')}>
       {buildTierSteps(item).map((step) => (
         <li key={step.tier} className={`tier-steps__step tier-steps__step--${step.status}`}>
-          <TierDot tier={step.tier} />
+          <RankPlate tier={step.tier} subLevel={1} size="sm" />
           <span className="tier-steps__name">{getTierLabel(step.tier)}</span>
           <span className="tier-steps__status">{getStatusLabel(step)}</span>
         </li>

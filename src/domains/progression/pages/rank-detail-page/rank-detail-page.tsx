@@ -6,6 +6,7 @@ import { PageTemplate } from '@shared/templates/page-template'
 import { AthleteBust } from '../../atoms/athlete-bust'
 import { PROGRESSION_VIEW_PATHS } from '../../data/progression-views'
 import { useProgressionRanks } from '../../hooks/use-progression-ranks'
+import { RankUpOptions } from '../../organisms/rank-up-options'
 import { RankSummary } from '../../organisms/rank-summary'
 import { TierSteps } from '../../organisms/tier-steps'
 import type { RankCategory } from '../../types/ranked-item'
@@ -33,6 +34,7 @@ export const RankDetailPage = () => {
           </div>
         )}
         <RankSummary item={item} />
+        <RankUpOptions item={item} />
         <TierSteps item={item} />
       </div>
     </PageTemplate>

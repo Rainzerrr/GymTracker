@@ -1,21 +1,22 @@
 import { useTranslation } from 'react-i18next'
-import { getTierLabel } from '@domains/progression/utils/get-tier-label'
+import { RankPlate } from '@domains/progression/atoms/rank-plate'
+import { getRankLabel } from '@domains/progression/utils/get-rank-label'
 import { getExerciseName } from '@domains/seances/utils/get-exercise-name'
 import { Athlete } from '@shared/atoms/athlete'
 import { FloatingStat } from '@shared/molecules/floating-stat'
 import { formatNumber } from '@shared/utils/number/format-number'
-import type { TierUp } from '../../utils/find-tier-ups'
+import type { RankUp } from '../../utils/find-rank-ups'
 import type { SessionRecord } from '../../utils/session-records'
 import './recap-hero.scss'
 
 type RecapHeroProps = {
   imageUrl: string
   record?: SessionRecord
-  tierUp?: TierUp
+  rankUp?: RankUp
   xpGained: number
 }
 
-export const RecapHero = ({ imageUrl, record, tierUp, xpGained }: RecapHeroProps) => {
+export const RecapHero = ({ imageUrl, record, rankUp, xpGained }: RecapHeroProps) => {
   const { t } = useTranslation('seanceActive')
   const recordValue = formatNumber(record?.value ?? 0, 1)
 
@@ -33,12 +34,11 @@ export const RecapHero = ({ imageUrl, record, tierUp, xpGained }: RecapHeroProps
             label={t(record.isBodyweight ? 'recap.bestReps' : 'recap.e1rm')}
           />
         )}
-        {!record && tierUp && (
+        {rankUp && (
           <FloatingStat
-            icon="medal"
-            tone={tierUp.tier}
-            value={getTierLabel(tierUp.tier)}
-            label={getExerciseName(tierUp.libraryExerciseId, tierUp.name)}
+            visual={<RankPlate {...rankUp.to} size="sm" />}
+            value={getRankLabel(rankUp.to.tier, rankUp.to.subLevel)}
+            label={getExerciseName(rankUp.libraryExerciseId, rankUp.name)}
           />
         )}
         <FloatingStat icon="chart" value={`+${formatNumber(xpGained)}`} label={t('recap.xp')} />

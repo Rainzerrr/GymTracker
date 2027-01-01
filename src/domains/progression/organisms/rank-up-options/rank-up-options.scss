@@ -1,0 +1,26 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.rank-up-options {
+  padding: $spacing-md;
+  border-radius: $radius-xl;
+  background-color: $color-surface;
+}
+
+.rank-up-options__title {
+  font-size: $font-size-lg;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.rank-up-options__hint {
+  margin-top: $spacing-3xs;
+  color: $color-text-muted;
+  font-size: $font-size-md;
+}
+
+.rank-up-options__sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2xs;
+  margin-top: $spacing-sm;
+  list-style: none;
+}

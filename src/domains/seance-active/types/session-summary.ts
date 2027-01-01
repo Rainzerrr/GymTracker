@@ -14,5 +14,7 @@ export type SessionSummary = {
   durationMinutes: number
   completedAt: string
   // Absent des résumés enregistrés avant la modification en cours de séance
+  // Les passages de rang ne se fêtent qu'une fois
+  hasSeenRankUps?: boolean
   proposal?: ProgramProposal | null
 }

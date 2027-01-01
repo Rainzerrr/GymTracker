@@ -1,0 +1,15 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.rank-up-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  min-height: 2.625rem;
+  padding: 0 $spacing-sm 0 $spacing-3xs;
+  border-radius: $radius-pill;
+  background-color: $color-ink;
+  color: $color-on-ink;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+}

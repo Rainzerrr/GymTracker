@@ -23,6 +23,10 @@ export type ExerciseRank = RankResult & {
   nextRankTarget: NextRankTarget | null
   // Meilleure performance retenue, dans l'unité de l'exercice
   bestMeasure: RankMeasure
+  bestSet: ExerciseSetPoint
+  bestMetric: number
+  // Valeur à atteindre pour le palier suivant, `null` au sommet
+  nextMetric: number | null
   // Ce qu'il faut atteindre pour entrer dans chaque tier, du bronze au platine
   tierTargets: RankMeasure[]
 }
@@ -89,15 +93,11 @@ export const computeExerciseRank = (
 
   const score = computeScore(best.metric, thresholds)
   const isMaxed = score >= TOTAL_STEPS
-  const nextRankTarget = isMaxed
-    ? null
-    : buildNextRankTarget(
-        standard,
-        best.set,
-        best.metric,
-        thresholds[Math.floor(score) + 1],
-        bodyWeightKg,
-      )
+  const nextMetric = isMaxed ? null : thresholds[Math.floor(score) + 1]
+  const nextRankTarget =
+    nextMetric === null
+      ? null
+      : buildNextRankTarget(standard, best.set, best.metric, nextMetric, bodyWeightKg)
 
   const toMeasure = (metric: number) => toRankMeasure(standard, best.set, metric, bodyWeightKg)
   const bestMeasure = toMeasure(best.metric)
@@ -106,6 +106,9 @@ export const computeExerciseRank = (
     ...rankFromScore(score),
     score,
     nextRankTarget,
+    nextMetric,
+    bestSet: best.set,
+    bestMetric: best.metric,
     bestMeasure: bestMeasure.unit === 'kg' ? bestMeasure : { ...bestMeasure, value: best.set.reps },
     tierTargets: TIERS.map((_tier, index) => toMeasure(thresholds[index * STEPS_PER_TIER])),
   }

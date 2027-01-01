@@ -1,4 +1,5 @@
 import { useSessionLog } from '@domains/seance-active/hooks/use-session-log'
+import { buildDuelHistory } from '@domains/seance-active/utils/duel/build-duel-history'
 import { detectSessionFocus } from '@domains/seances/utils/detect-session-focus'
 import { useToday } from '@shared/hooks/use-today'
 import type { HistoryItem } from '../types/history-item'
@@ -22,5 +23,9 @@ export const useSessionHistory = () => {
       xpGained: computeSessionXp(entry.exercises),
     }))
 
-  return { items, weeks: buildWeeklyActivity(completedAtDates, today) }
+  return {
+    items,
+    duels: buildDuelHistory(sessionLog),
+    weeks: buildWeeklyActivity(completedAtDates, today),
+  }
 }

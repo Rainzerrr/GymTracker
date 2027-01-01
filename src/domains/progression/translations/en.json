@@ -81,7 +81,6 @@
   },
   "ranks": {
     "empty": "Finish a workout to unlock your first ranks.",
-    "tierCount": "{{tier}}, {{count}}",
     "ofMuscle": "{{name}} rank",
     "remaining": "{{rank}}, {{measure}} to go",
     "top": "{{rank}}, top rank",
@@ -98,6 +97,16 @@
       "current": "Current, {{subLevel}} of 3",
       "locked": "Locked",
       "from": "From {{measure}}"
+    },
+    "unlocks": "unlocks {{rank}}",
+    "withinReach": "Within reach",
+    "overall_one": "Your strength, across {{count}} exercise",
+    "overall_other": "Your strength, across {{count}} exercises",
+    "all": "All your ranks",
+    "options": {
+      "title": "To reach {{rank}}",
+      "hint_one": "This is the set you need",
+      "hint_other": "Any one of these sets is enough"
     }
   },
   "volume": {
@@ -170,5 +179,12 @@
     "argent": "Silver",
     "or": "Gold",
     "platine": "Platinum"
+  },
+  "duels": {
+    "title": "You against you",
+    "streak_one": "{{count}} win in a row",
+    "streak_other": "{{count}} wins in a row",
+    "wins_one": "{{count}} win out of {{total}}",
+    "wins_other": "{{count}} wins out of {{total}}"
   }
 }

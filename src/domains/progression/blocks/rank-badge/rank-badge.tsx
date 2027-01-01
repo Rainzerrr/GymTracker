@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { FloatingStat } from '@shared/molecules/floating-stat'
+import { RankPlate } from '../../atoms/rank-plate'
 import { useProgressionRanks } from '../../hooks/use-progression-ranks'
 import { formatMeasure } from '../../utils/format-measure'
 import { getNextRank } from '../../utils/get-next-rank'
@@ -32,8 +33,7 @@ export const RankBadge = ({ exerciseId }: RankBadgeProps) => {
 
   return (
     <FloatingStat
-      icon="medal"
-      tone={item.tier}
+      visual={<RankPlate tier={item.tier} subLevel={item.subLevel} size="sm" />}
       value={getRankLabel(item.tier, item.subLevel)}
       label={label}
     />

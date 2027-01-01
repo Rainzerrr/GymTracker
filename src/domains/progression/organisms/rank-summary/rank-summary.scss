@@ -25,31 +25,6 @@
   color: $color-text-muted;
 }
 
-.rank-summary__medal {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 4rem;
-  height: 4rem;
-  border-radius: $radius-pill;
-}
-
-.rank-summary__medal--bronze {
-  background-color: $color-tier-bronze;
-}
-
-.rank-summary__medal--argent {
-  background-color: $color-tier-argent;
-}
-
-.rank-summary__medal--or {
-  background-color: $color-tier-or;
-}
-
-.rank-summary__medal--platine {
-  background-color: $color-tier-platine;
-}
-
 .rank-summary__hint {
   font-weight: $font-weight-semibold;
 }

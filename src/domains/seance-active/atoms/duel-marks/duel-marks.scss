@@ -1,0 +1,30 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.duel-marks {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.duel-marks__mark {
+  width: 0.3125rem;
+  border-radius: $radius-pill;
+}
+
+.duel-marks__mark--won {
+  height: 1rem;
+  background-color: $color-accent-line;
+}
+
+.duel-marks__mark--tied {
+  height: 0.5rem;
+  background-color: $color-border-strong;
+}
+
+.duel-marks__mark--lost {
+  height: 0.5rem;
+  border: 1px solid $color-border-strong;
+}

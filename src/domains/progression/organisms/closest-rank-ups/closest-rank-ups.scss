@@ -1,7 +1,7 @@
 @use 'shared/styles/abstracts/variables' as *;
 
-.tier-counts {
+.closest-rank-ups {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4375rem;
+  flex-direction: column;
+  gap: $spacing-xs;
 }

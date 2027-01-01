@@ -48,7 +48,7 @@ export const resolveNextTarget = (
 
 /**
  * Valeurs proposées au début d'un exercice : l'objectif issu de la dernière séance (même charge
- * ou charge supérieure), ou des valeurs génériques s'il n'a jamais été fait.
+ * ou charge supérieure) sans jamais viser moins que la première série d'alors, ou des valeurs génériques s'il n'a jamais été fait.
  */
 export const resolveSetPrefill = (
   performanceIndex: Map<string, ExercisePerformance>,
@@ -56,7 +56,10 @@ export const resolveSetPrefill = (
 ): SetPrefill => {
   const target = resolveNextTarget(performanceIndex, exercise)
 
+  const firstSet = findLastSets(performanceIndex, exercise.libraryExerciseId)?.[0]
+  const repsToMatch = firstSet && firstSet.weight === target?.weight ? firstSet.reps : 0
+
   return target
-    ? { weight: target.weight, reps: target.reps }
+    ? { weight: target.weight, reps: Math.max(target.reps, repsToMatch) }
     : { weight: DEFAULT_WEIGHT, reps: exercise.repRange?.min ?? DEFAULT_REPS }
 }
