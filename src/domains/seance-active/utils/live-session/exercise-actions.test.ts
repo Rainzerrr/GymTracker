@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createLiveSession } from './create-live-session'
 import { addExercise, postponeExercise, removeExercise, replaceExercise } from './exercise-actions'
-import { moveExercise, toggleSuperset } from './order-actions'
+import { moveGroup, toggleSuperset } from './order-actions'
 import { groupExercises } from './live-exercise'
 import { START, aSet, program, replacement } from './live-session.fixtures'
 import { validateSet } from './set-actions'
@@ -65,14 +65,14 @@ describe('ordre', () => {
   })
 
   it('déplace un superset d’un bloc', () => {
-    const session = moveExercise(fresh, 'c', -1)
+    const session = moveGroup(fresh, 1, 0)
 
     expect(idsOf(session)).toEqual(['b+c', 'a'])
     expect(session.hasReordered).toBe(true)
   })
 
   it('ne dépasse pas les bords', () => {
-    expect(moveExercise(fresh, 'a', -1)).toBe(fresh)
+    expect(moveGroup(fresh, 0, -1)).toBe(fresh)
   })
 })
 
