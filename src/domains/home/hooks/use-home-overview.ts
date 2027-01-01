@@ -4,21 +4,20 @@ import { useSessions } from '@domains/seances/hooks/use-sessions'
 import { toLocalDateKey } from '@shared/utils/date/to-local-date-key'
 import { summarizeDaySession } from '../utils/summarize-day-session'
 import { useHomeWeek } from './use-home-week'
-import { useIsSessionResumable } from './use-is-session-resumable'
 import { usePostureChecklist } from './use-posture-checklist'
+import { useResumableDay } from './use-resumable-day'
 import { useSessionPreview } from './use-session-preview'
 
 export const useHomeOverview = () => {
   const today = new Date()
   const { sessions } = useSessions()
-  const { days, selectedDay, selectDay, nextTrainingDay } = useHomeWeek(today)
+  const { days, selectedDay: calendarDay, selectDay, nextTrainingDay } = useHomeWeek(today)
   const { musclesOnTarget, trackedMuscleCount } = useVolumeDistribution()
   const streakCount = useSessionStreak()
   const posture = usePostureChecklist(toLocalDateKey(today))
 
-  const plannedSession = selectedDay.session
-  const hasResumableSession = useIsSessionResumable(plannedSession)
-  const preview = useSessionPreview(plannedSession?.id)
+  const { day: selectedDay, isResumable } = useResumableDay(calendarDay)
+  const preview = useSessionPreview(selectedDay.session?.id)
 
   return {
     hasNoSessions: sessions.length === 0,
@@ -26,7 +25,7 @@ export const useHomeOverview = () => {
     selectedDay,
     selectDay,
     nextTrainingDay,
-    daySession: summarizeDaySession(selectedDay, hasResumableSession, preview),
+    daySession: summarizeDaySession(selectedDay, isResumable, preview),
     preview,
     streakCount,
     volume: { musclesOnTarget, trackedMuscleCount },
