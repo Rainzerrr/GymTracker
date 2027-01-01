@@ -10,13 +10,14 @@ const isPostureProgress = (value: unknown): value is PostureProgress =>
   isRecord<PostureProgress>(value) && Array.isArray(value.doneSteps)
 
 // Étapes cochées dans la journée : elles survivent à un changement d'onglet, et cocher la dernière
-// valide la routine du jour.
+// valide la routine du jour. En décocher une annule la validation.
 export const usePostureChecklist = (todayKey: string) => {
   const {
     isEnabled,
     steps: storedSteps,
     isValidatedToday,
     validateToday,
+    cancelValidation,
   } = usePostureRoutine(todayKey)
   const [progress, setProgress] = useLocalStorageState<PostureProgress>(
     STORAGE_KEY,
@@ -25,10 +26,11 @@ export const usePostureChecklist = (todayKey: string) => {
   )
 
   const labels = storedSteps.filter((step) => step.trim() !== '')
-  const doneToday = progress.date === todayKey ? progress.doneSteps : []
+  const checkedToday = progress.date === todayKey ? progress.doneSteps : []
+  const doneToday = isValidatedToday ? labels.map((_label, index) => index) : checkedToday
   const steps = labels.map((label, index) => ({
     label,
-    isDone: isValidatedToday || doneToday.includes(index),
+    isDone: doneToday.includes(index),
   }))
 
   const toggleStep = (index: number) => {
@@ -40,6 +42,8 @@ export const usePostureChecklist = (todayKey: string) => {
 
     if (labels.every((_label, position) => doneSteps.includes(position))) {
       validateToday()
+    } else if (isValidatedToday) {
+      cancelValidation()
     }
   }
 

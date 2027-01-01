@@ -3,9 +3,9 @@ import type { PostureChecklistState } from '../../hooks/use-posture-checklist'
 import { PostureChecklist } from '../../molecules/posture-checklist'
 import './posture-routine.scss'
 
-type PostureRoutineProps = Pick<PostureChecklistState, 'steps' | 'isValidated' | 'toggleStep'>
+type PostureRoutineProps = Pick<PostureChecklistState, 'steps' | 'toggleStep'>
 
-export const PostureRoutine = ({ steps, isValidated, toggleStep }: PostureRoutineProps) => {
+export const PostureRoutine = ({ steps, toggleStep }: PostureRoutineProps) => {
   const { t } = useTranslation('home')
   const doneCount = steps.filter(({ isDone }) => isDone).length
 
@@ -17,7 +17,7 @@ export const PostureRoutine = ({ steps, isValidated, toggleStep }: PostureRoutin
           {t('posture.progress', { done: doneCount, total: steps.length })}
         </span>
       </div>
-      <PostureChecklist steps={steps} isValidated={isValidated} onToggleStep={toggleStep} />
+      <PostureChecklist steps={steps} onToggleStep={toggleStep} />
     </section>
   )
 }

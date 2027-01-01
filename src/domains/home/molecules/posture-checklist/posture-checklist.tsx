@@ -3,7 +3,7 @@ import { splitPostureStep } from '../../utils/split-posture-step'
 import type { PostureChecklistProps } from './posture-checklist.types'
 import './posture-checklist.scss'
 
-export const PostureChecklist = ({ steps, isValidated, onToggleStep }: PostureChecklistProps) => (
+export const PostureChecklist = ({ steps, onToggleStep }: PostureChecklistProps) => (
   <ul>
     {steps.map(({ label, isDone }, index) => {
       const { name, detail } = splitPostureStep(label)
@@ -15,7 +15,6 @@ export const PostureChecklist = ({ steps, isValidated, onToggleStep }: PostureCh
               type="checkbox"
               className="posture-checklist__input"
               checked={isDone}
-              disabled={isValidated}
               onChange={() => onToggleStep(index)}
             />
             <span className="posture-checklist__mark">
