@@ -2,7 +2,9 @@
 const WHOLE_PHOTOS = [
   'charge-disque',
   'developpe-couche-barre',
+  'developpe-incline-halteres',
   'developpe-militaire-halteres',
+  'dips-lestes',
   'elevations-laterales',
   'extension-triceps-corde-poulie',
   'leg-curl-debout-poulie',
@@ -13,6 +15,7 @@ const WHOLE_PHOTOS = [
   'squat-avant-barre',
   'squat-barre-libre',
   'squat-gobelet',
+  'tirage-horizontal-unilateral',
   'tractions-pronation',
 ]
 
