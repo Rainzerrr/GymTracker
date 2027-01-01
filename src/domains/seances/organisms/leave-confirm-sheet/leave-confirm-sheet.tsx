@@ -19,7 +19,12 @@ export const LeaveConfirmSheet = ({
   const { t: tCommon } = useTranslation('common')
 
   return (
-    <BottomSheet title={t('leave.title')} subtitle={t('leave.message')} onClose={onStay}>
+    <BottomSheet
+      title={t('leave.title')}
+      subtitle={t('leave.message')}
+      closesOnBack={false}
+      onClose={onStay}
+    >
       {canSave && <Button label={tCommon('actions.save')} fullWidth onClick={onSave} />}
       <Button label={t('leave.stay')} variant="surface" fullWidth onClick={onStay} />
       <Button label={t('leave.discard')} variant="danger" fullWidth onClick={onDiscard} />
