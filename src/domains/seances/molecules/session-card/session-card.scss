@@ -7,7 +7,7 @@
   background-color: $color-surface;
 }
 
-.session-card--today {
+.session-card--highlighted {
   background-color: $color-accent;
 }
 
@@ -21,8 +21,8 @@
   text-align: left;
 }
 
-// Place du bouton « Commencer », posé par-dessus.
-.session-card--today .session-card__main {
+// Place du bouton d’action, posé par-dessus.
+.session-card--highlighted .session-card__main {
   min-height: 11.125rem;
   padding-right: 10rem;
   padding-bottom: 4.5rem;
@@ -34,7 +34,7 @@
   width: 6.75rem;
 }
 
-.session-card--today .session-card__photo {
+.session-card--highlighted .session-card__photo {
   right: $spacing-2xs;
   width: 9.375rem;
 }
