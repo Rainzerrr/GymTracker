@@ -40,6 +40,8 @@ export default defineConfig({
         // woff2 seul : tous les navigateurs modernes le gèrent, le woff n'est qu'un repli inutile.
         // Les photos sont précachées pour que l'app reste complète en salle, sans réseau.
         globPatterns: ['**/*.{js,css,html,svg,woff2,webp}'],
+        // Anciennes photos, gardées comme source mais plus affichées : 5 Mo de moins à télécharger.
+        globIgnores: ['images/exercises/**', 'images/workouts/**'],
         runtimeCaching: [
           {
             urlPattern: ({ request }) => request.destination === 'image',
