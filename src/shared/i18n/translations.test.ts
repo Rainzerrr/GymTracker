@@ -3,6 +3,8 @@ import onboardingEn from '@domains/onboarding/translations/en.json'
 import onboardingFr from '@domains/onboarding/translations/fr.json'
 import reglagesEn from '@domains/reglages/translations/en.json'
 import reglagesFr from '@domains/reglages/translations/fr.json'
+import seanceActiveEn from '@domains/seance-active/translations/en.json'
+import seanceActiveFr from '@domains/seance-active/translations/fr.json'
 import commonEn from './locales/en/common.json'
 import commonFr from './locales/fr/common.json'
 
@@ -11,6 +13,7 @@ const NAMESPACES = {
   common: { fr: commonFr, en: commonEn },
   onboarding: { fr: onboardingFr, en: onboardingEn },
   reglages: { fr: reglagesFr, en: reglagesEn },
+  seanceActive: { fr: seanceActiveFr, en: seanceActiveEn },
 }
 
 const listTexts = (node: unknown, path = ''): [string, string][] =>
