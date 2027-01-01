@@ -3,20 +3,20 @@
 .rest-hero {
   position: relative;
   flex: 1;
-  min-height: 13.5rem;
+  min-height: 11.5rem;
   padding-top: $spacing-sm;
 }
 
-// Les pieds passent derrière le panneau du dessous.
+// Le bas de la photo passe juste derrière le panneau du dessous.
 .rest-hero__athlete {
   position: absolute;
-  inset: 0 $spacing-md -3.125rem auto;
-  width: 45%;
+  inset: 0 (-$spacing-2xs) (-$spacing-lg) auto;
+  width: 84%;
 }
 
 .rest-hero__text {
   position: relative;
-  max-width: 62%;
+  max-width: 58%;
 }
 
 .rest-hero__next {

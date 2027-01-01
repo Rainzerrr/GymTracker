@@ -5,7 +5,7 @@ import { formatWeekday, formatWeekdayTitle } from '../../utils/format-weekday'
 import type { HomeDay } from '../../types/home-day'
 import './rest-hero.scss'
 
-const REST_IMAGE_URL = '/images/athletes/leg-curl-debout-poulie.webp'
+const REST_IMAGE_URL = '/images/athletes/repos-assis.webp'
 
 type RestHeroProps = {
   day: HomeDay

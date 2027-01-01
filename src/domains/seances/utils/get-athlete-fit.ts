@@ -1,5 +1,20 @@
-// Pratiquants photographiés en pied : recadrés sur le buste, on ne reconnaît plus le mouvement.
-const FULL_LENGTH_PHOTOS = ['leg-curl-debout-poulie', 'shrug-halteres']
+// Photos en pied ou tout en largeur : recadrées sur le buste, on ne reconnaît plus le mouvement.
+const WHOLE_PHOTOS = [
+  'charge-disque',
+  'developpe-couche-barre',
+  'developpe-militaire-halteres',
+  'elevations-laterales',
+  'extension-triceps-corde-poulie',
+  'leg-curl-debout-poulie',
+  'oiseau-halteres',
+  'pompes-lestees',
+  'solevele-terre-roumain',
+  'souleve-terre-classique-barre',
+  'squat-avant-barre',
+  'squat-barre-libre',
+  'squat-gobelet',
+  'tractions-pronation',
+]
 
 export const getAthleteFit = (imageUrl: string): 'contain' | 'cover' =>
-  FULL_LENGTH_PHOTOS.some((name) => imageUrl.endsWith(`/${name}.webp`)) ? 'contain' : 'cover'
+  WHOLE_PHOTOS.some((name) => imageUrl.endsWith(`/${name}.webp`)) ? 'contain' : 'cover'

@@ -38,6 +38,10 @@ Les photos sources (JPEG) vivent dans `assets-src/images` ; l'app ne sert que le
 `public/images` (qualité 85, 1200 px max, vignettes 320 px dans `thumbs/`). Après avoir ajouté ou
 remplacé une photo source, lancer `npm run optimize:images`.
 
+Les athlètes détourés sont rangés directement dans `public/images/athletes` (WebP transparent, environ
+1300 px de haut) ; le même script crée leurs vignettes. Leur origine est notée dans
+`assets-src/images/CREDITS-athletes.md`.
+
 L'onboarding (`src/domains/onboarding`) s'ouvre tout seul au premier lancement, une fois le splash
 terminé, puis se rouvre depuis le profil (« Revoir la présentation »).
 

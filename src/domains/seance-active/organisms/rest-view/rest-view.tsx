@@ -27,7 +27,7 @@ export const RestView = () => {
     <div className="rest-view">
       <div className="rest-view__stage">
         <TickRing progress={remainingSeconds / Math.max(1, totalSeconds)}>
-          <Athlete src="/images/athletes/curl-concentration-haltere.webp" />
+          <Athlete src="/images/athletes/repos-serviette.webp" />
         </TickRing>
         <div className="rest-view__clock">
           <span className="rest-view__clock-icon">

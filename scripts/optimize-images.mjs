@@ -1,7 +1,8 @@
 // Génère les WebP servis par l'app à partir des photos sources de `assets-src/images` :
 //   public/images/<dossier>/<nom>.webp          version pleine (cartes, héros), 1200 px max
 //   public/images/<dossier>/thumbs/<nom>.webp   vignette carrée (listes, avatars)
-//   public/images/athletes/<nom>.webp           pratiquants détourés (PNG transparents)
+//   public/images/athletes/thumbs/<nom>.webp    vignette des pratiquants détourés, rangés en pleine
+//                                               taille dans public/images/athletes
 // Usage : npm run optimize:images
 import { mkdir, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -45,17 +46,18 @@ for (const folder of folders) {
   console.log(`${folder}: ${files.length} images`)
 }
 
-const athletesSource = join(SOURCE_ROOT, 'athletes')
-const athletesOutput = join(OUTPUT_ROOT, 'athletes')
-await mkdir(athletesOutput, { recursive: true })
+const athletesDir = join(OUTPUT_ROOT, 'athletes')
+await mkdir(join(athletesDir, 'thumbs'), { recursive: true })
 
-const athletes = (await readdir(athletesSource)).filter((file) => file.endsWith('.png'))
+const athletes = (await readdir(athletesDir)).filter((file) => file.endsWith('.webp'))
 
+// Vignettes entières : le cadrage (buste ou photo entière) se décide à l'affichage.
 await Promise.all(
   athletes.map((file) =>
-    sharp(join(athletesSource, file))
+    sharp(join(athletesDir, file))
+      .resize({ width: THUMB_SIZE, height: THUMB_SIZE, fit: 'outside', withoutEnlargement: true })
       .webp(WEBP_OPTIONS)
-      .toFile(join(athletesOutput, file.replace('.png', '.webp'))),
+      .toFile(join(athletesDir, 'thumbs', file)),
   ),
 )
 
