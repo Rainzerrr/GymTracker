@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { useLeaveGuard } from '@domains/seances/hooks/use-leave-guard'
+import { LeaveConfirmSheet } from '@domains/seances/organisms/leave-confirm-sheet'
 import { Button } from '@shared/atoms/button'
 import { Icon } from '@shared/atoms/icon'
 import { BackHeader } from '@shared/molecules/back-header'
@@ -26,13 +28,22 @@ export const SessionLogPage = () => {
     entryId: searchParams.get('entry') ?? undefined,
   })
 
+  const guard = useLeaveGuard({ isDirty: editor.isDirty })
+
   if (!canEdit || !name) {
     return <Navigate to="/" replace />
   }
 
   const handleSave = () => {
+    if (guard.release()) {
+      save()
+      goBack()
+    }
+  }
+
+  const handleSaveAndLeave = () => {
     save()
-    goBack()
+    guard.leave()
   }
 
   return (
@@ -81,6 +92,14 @@ export const SessionLogPage = () => {
         onClick={() => setSheet({ kind: 'add' })}
       />
       <LogSheets sheet={sheet} editor={editor} onOpen={setSheet} onClose={() => setSheet(null)} />
+      {guard.isBlocked && (
+        <LeaveConfirmSheet
+          canSave={canSave}
+          onSave={handleSaveAndLeave}
+          onDiscard={guard.leave}
+          onStay={guard.stay}
+        />
+      )}
     </PageTemplate>
   )
 }
