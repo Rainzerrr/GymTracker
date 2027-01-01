@@ -1,6 +1,7 @@
 import { useSessionLog } from '@domains/seance-active/hooks/use-session-log'
 import { getLibraryExercise } from '@domains/seances/hooks/use-exercise-library'
 import type { Muscle } from '@domains/seances/types/muscle'
+import { getExerciseName } from '@domains/seances/utils/get-exercise-name'
 import { getStartOfWeek } from '@shared/utils/date/get-start-of-week'
 import { INDIRECT_SET_WEIGHT, MUSCLE_REGIONS } from '../data/muscle-config'
 import { useVolumeTargets } from './use-volume-targets'
@@ -21,7 +22,7 @@ export const useVolumeDistribution = () => {
 
   const addContribution = (
     muscle: Muscle,
-    exercise: { libraryExerciseId: string; name: string; thumbnailUrl: string },
+    exercise: { libraryExerciseId: string; name: string },
     sets: number,
     isDirect: boolean,
   ) => {
@@ -30,8 +31,7 @@ export const useVolumeDistribution = () => {
 
     contributions.set(exercise.libraryExerciseId, {
       exerciseId: exercise.libraryExerciseId,
-      name: exercise.name,
-      thumbnailUrl: exercise.thumbnailUrl,
+      name: getExerciseName(exercise.libraryExerciseId, exercise.name),
       sets: (existing?.sets ?? 0) + sets,
       isDirect,
     })

@@ -1,0 +1,14 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.rank-detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+}
+
+.rank-detail-page__photo {
+  width: 11rem;
+  display: flex;
+  max-height: 15.5rem;
+  margin: -0.5rem auto;
+}

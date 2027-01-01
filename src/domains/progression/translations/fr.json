@@ -1,61 +1,126 @@
 {
-  "history": {
-    "headerTitle": "Historique",
-    "subtitle_one": "{{count}} séance loguée depuis le début",
-    "subtitle_other": "{{count}} séances loguées depuis le début",
-    "toggle": {
-      "sessions": "Séances",
-      "chart": "Courbes"
-    },
+  "title": "Progression",
+  "views": {
+    "label": "Choisir une vue",
+    "sessions": "Séances",
+    "curves": "Courbes",
+    "ranks": "Rangs",
+    "volume": "Volume"
+  },
+  "subtitles": {
+    "sessions_zero": "Aucune séance pour l'instant",
+    "sessions_one": "{{count}} séance depuis le début",
+    "sessions_other": "{{count}} séances depuis le début",
+    "curves_zero": "Aucun exercice pour l'instant",
+    "curves_one": "{{count}} exercice suivi",
+    "curves_other": "{{count}} exercices suivis",
+    "ranks": "À vie, jamais remis à zéro",
+    "volume": "Cette semaine, remis à zéro lundi"
+  },
+  "xp": "+{{amount}} XP",
+  "units": {
+    "kg": "{{value}} kg",
+    "reps_one": "{{value}} rep",
+    "reps_other": "{{value}} reps",
+    "seconds": "{{value}} s"
+  },
+  "unitNames": {
+    "kg": "kg",
+    "reps_one": "rep",
+    "reps_other": "reps",
+    "seconds": "s"
+  },
+  "measure": {
+    "kg": "1RM estimé",
+    "reps": "Meilleure série",
+    "seconds": "Meilleure série"
+  },
+  "labelledMeasure": "{{label}}, {{measure}}",
+  "sessions": {
     "empty": "Termine ta première séance pour commencer ton historique.",
-    "chartEmpty": "Termine une séance pour voir la courbe de tes exercices.",
-    "milestoneLabel": "Palier franchi"
+    "meta": "{{date}}, {{count}} min",
+    "weeksLabel": "Séances par semaine",
+    "weekShort": "S{{week}}",
+    "weekDescription_zero": "Semaine {{week}}, aucune séance",
+    "weekDescription_one": "Semaine {{week}}, {{count}} séance",
+    "weekDescription_other": "Semaine {{week}}, {{count}} séances"
   },
   "sessionDetail": {
-    "headerTitle": "Séance réalisée",
-    "meta": "{{date}} · {{duration}} min",
-    "xp": "+{{amount}} XP",
-    "exercisesLabel": "Exercices",
+    "factsLabel": "En bref",
+    "duration": "{{count}} min",
+    "sets_one": "{{count}} série",
+    "sets_other": "{{count}} séries",
     "empty": "Aucune série enregistrée pour cette séance.",
-    "setLabel": "Série {{number}}",
-    "weightReps": "{{weight}} kg × {{reps}}",
-    "repsOnly": "{{reps}} reps",
+    "setDescription": "Série {{number}}, {{value}}",
     "rir": "RIR {{value}}",
-    "rirFailure": "Échec",
-    "changeExercise": "Changer d'exercice",
-    "changeExerciseTitle": "Remplacer {{name}}",
+    "failure": "Échec",
+    "addSet": "Ajouter une série à {{name}}",
+    "replace": "Remplacer {{name}}",
+    "correct": "Corriger toutes les séries",
     "delete": {
       "trigger": "Supprimer cette séance",
-      "warning": "Cette séance sera retirée de ton historique, de tes rangs et de ta série de jours. C'est irréversible.",
-      "cancel": "Annuler",
-      "confirm": "Supprimer"
+      "warning": "Cette séance ne comptera plus dans ton historique, tes courbes et tes rangs. C'est définitif.",
+      "cancel": "Annuler"
+    }
+  },
+  "setSheet": {
+    "title": "Série {{number}}",
+    "weight": "Poids",
+    "reps": "Répétitions",
+    "save": "Corriger"
+  },
+  "curves": {
+    "empty": "Termine une séance pour voir la courbe de tes exercices.",
+    "rowMeta_one": "{{count}} séance",
+    "rowMeta_other": "{{count}} séances",
+    "plotLabel": "Courbe, séance par séance",
+    "singlePoint": "Encore une séance et ta courbe se dessine.",
+    "sessionsLabel": "Toutes tes séances de cet exercice",
+    "trend": "{{change}} en {{duration}}",
+    "steady": "Stable en {{duration}}",
+    "span": {
+      "days_one": "{{count}} jour",
+      "days_other": "{{count}} jours",
+      "weeks_one": "{{count}} sem.",
+      "weeks_other": "{{count}} sem."
+    }
+  },
+  "ranks": {
+    "empty": "Termine une séance pour débloquer tes premiers rangs.",
+    "tierCount": "{{tier}}, {{count}}",
+    "ofMuscle": "Rang {{name}}",
+    "remaining": "{{rank}}, encore {{measure}}",
+    "top": "{{rank}}, rang maximum",
+    "nextIn": "{{rank}} dans {{measure}}",
+    "nextHint": "Encore {{measure}} pour passer {{rank}}",
+    "nextMuscleHint": "Progresse sur tes exercices pour passer {{rank}}",
+    "maxed": "Rang maximum atteint",
+    "loadTwoDumbbells": "{{label}}, {{measure}} avec les deux haltères",
+    "loadWithBodyweight": "{{label}}, {{measure}} avec ton poids de corps",
+    "progressLabel": "Avancement dans le rang {{tier}}",
+    "steps": {
+      "label": "Tous les rangs",
+      "achieved": "Franchi",
+      "current": "Actuel, {{subLevel}} sur 3",
+      "locked": "À débloquer",
+      "from": "Dès {{measure}}"
     }
   },
   "volume": {
-    "headerTitle": "Répartition du volume",
-    "subtitle": "Cette semaine · reset chaque lundi",
-    "toggle": {
+    "sides": {
       "front": "Avant",
       "back": "Arrière"
     },
-    "legend": {
-      "none": "Non travaillé",
-      "target": "Objectif atteint"
-    },
+    "onTarget_one": "muscle à l'objectif",
+    "onTarget_other": "muscles à l'objectif",
+    "setsOfTarget_one": "{{sets}} sur {{count}} série",
+    "setsOfTarget_other": "{{sets}} sur {{count}} séries",
     "status": {
-      "none": "Non travaillé",
-      "low": "Volume faible",
-      "medium": "En progression",
+      "none": "Pas encore travaillé cette semaine",
+      "low": "Encore loin de l'objectif",
+      "medium": "En bonne voie",
       "high": "Presque à l'objectif",
       "target": "Objectif atteint"
-    },
-    "regions": {
-      "chest": "Poitrine",
-      "shoulders": "Épaules",
-      "back": "Dos",
-      "arms": "Bras",
-      "core": "Tronc",
-      "legs": "Jambes"
     },
     "muscles": {
       "pectoraux": "Pectoraux",
@@ -77,51 +142,32 @@
       "adducteurs": "Adducteurs",
       "mollets": "Mollets"
     },
-    "listSets": "{{sets}} / {{target}}",
     "detail": {
-      "eyebrow": "Cette semaine",
-      "target": "/ {{target}} séries",
-      "direct": "Séries directes",
-      "indirect": "Séries indirectes",
-      "exercises": "Exercices",
+      "target_one": "sur {{count}} série",
+      "target_other": "sur {{count}} séries",
+      "progressLabel": "Part de l'objectif atteinte",
+      "direct": "séries directes",
+      "indirect": "séries indirectes",
+      "exercises": "Exercices qui ont travaillé ce muscle",
+      "directSets_one": "{{count}} série directe",
+      "directSets_other": "{{count}} séries directes",
+      "indirectSets_one": "{{count}} série indirecte",
+      "indirectSets_other": "{{count}} séries indirectes",
       "empty": "Aucune série sur ce muscle cette semaine.",
-      "sets_one": "{{count}} série",
-      "sets_other": "{{count}} séries",
-      "tagDirect": "Direct",
-      "tagIndirect": "Indirect",
-      "note": "Une série indirecte compte pour {{weight}} série."
+      "note": "Une série directe vise ce muscle. Une série indirecte le fait travailler en second : elle compte pour {{weight}}."
     }
   },
-  "rank": {
-    "headerTitle": "Rang",
-    "subtitle": "Progression à vie · jamais de reset",
-    "empty": "Complète un exercice à plusieurs reprises pour débloquer son rang.",
-    "toggle": {
-      "exercises": "Exercices",
-      "muscles": "Muscles"
-    },
-    "board": {
-      "remainingWeighted": "+{{value}} kg avant le rang suivant",
-      "remainingBodyweight": "+{{value}} reps avant le rang suivant",
-      "remainingSeconds": "+{{value}} s avant le rang suivant"
-    },
-    "detail": {
-      "currentTier": "Palier actuel",
-      "stepStatus": "Palier {{current}} / {{total}}",
-      "progressHint": "{{percent}}% avant le palier suivant",
-      "targetWeighted": "Vise {{value}} kg pour passer au palier suivant (1RM estimée)",
-      "targetBodyweight": "Vise {{value}} reps pour passer au palier suivant",
-      "maxed": "Rang maximum atteint",
-      "ladderTitle": "Tous les paliers",
-      "ladderStatus": {
-        "achieved": "Franchi",
-        "current": "Actuel",
-        "locked": "À débloquer"
-      },
-      "targetPerHand": "Vise {{value}} kg au total ({{perHand}} kg par haltère) pour passer au palier suivant (1RM estimée)",
-      "targetWithBodyweight": "Vise {{value}} kg, poids de corps inclus, pour passer au palier suivant (1RM estimée)",
-      "targetSeconds": "Vise {{value}} s pour passer au palier suivant"
-    }
+  "levels": {
+    "1": "Débutant",
+    "2": "Assidu",
+    "3": "Motivé",
+    "4": "Discipliné",
+    "5": "Rigoureux",
+    "6": "Déterminé",
+    "7": "Vétéran",
+    "8": "Expert",
+    "9": "Élite",
+    "10": "Légende"
   },
   "tiers": {
     "bronze": "Bronze",

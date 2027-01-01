@@ -1,0 +1,11 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.progression-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+}
+
+.progression-page__title {
+  padding: 0.25rem 0 $spacing-xs;
+}

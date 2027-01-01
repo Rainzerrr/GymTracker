@@ -1,0 +1,29 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.info-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  min-height: 2.625rem;
+  padding: 0 $spacing-md;
+  border-radius: $radius-pill;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+}
+
+.info-chip--surface {
+  background-color: $color-surface;
+}
+
+.info-chip--accent {
+  background-color: $color-accent;
+}
+
+.info-chip--with-leading {
+  padding: 0 0.8125rem 0 $spacing-xs;
+}
+
+.info-chip--wash {
+  background-color: $color-accent-wash;
+}

@@ -1,52 +1,40 @@
-import { useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
-import { useNavigate, useParams } from 'react-router-dom'
-import { SectionLabel } from '@shared/atoms/section-label'
+import { Navigate, useParams } from 'react-router-dom'
+import { getExerciseIllustration } from '@domains/seances/utils/get-exercise-illustration'
+import { useGoBack } from '@shared/hooks/use-go-back'
 import { BackHeader } from '@shared/molecules/back-header'
 import { PageTemplate } from '@shared/templates/page-template'
+import { AthleteBust } from '../../atoms/athlete-bust'
+import { PROGRESSION_VIEW_PATHS } from '../../data/progression-views'
 import { useProgressionRanks } from '../../hooks/use-progression-ranks'
-import type { RankBoardTab } from '../../organisms/rank-board'
-import { RankDetailHero } from '../../organisms/rank-detail-hero'
-import { TierLadder } from '../../organisms/tier-ladder'
-import type { RankedItem } from '../../types/ranked-item'
-import { buildTierLadder } from '../../utils/build-tier-ladder'
+import { RankSummary } from '../../organisms/rank-summary'
+import { TierSteps } from '../../organisms/tier-steps'
+import type { RankCategory } from '../../types/ranked-item'
+import './rank-detail-page.scss'
 
 export const RankDetailPage = () => {
-  const { category, itemId } = useParams<{ category: RankBoardTab; itemId: string }>()
-  const navigate = useNavigate()
-  const { t } = useTranslation('progression')
-  const { t: tSeances } = useTranslation('seances')
+  const { category, itemId } = useParams<{ category: RankCategory; itemId: string }>()
+  const goBack = useGoBack(PROGRESSION_VIEW_PATHS.ranks)
   const { exercises, muscles } = useProgressionRanks()
-
-  const translatedMuscles: RankedItem[] = muscles.map((muscle) => ({
-    ...muscle,
-    name: tSeances(`muscleGroups.${muscle.id}`),
-  }))
-
-  const items = category === 'muscles' ? translatedMuscles : exercises
-  const item = items.find((candidate) => candidate.id === itemId)
-
-  useEffect(() => {
-    if (!item) {
-      navigate('/progression/rangs', { replace: true })
-    }
-  }, [item, navigate])
+  const items = category === 'muscles' ? muscles : exercises
+  const item = items.find(({ id }) => id === itemId)
 
   if (!item) {
-    return null
+    return <Navigate to={PROGRESSION_VIEW_PATHS.ranks} replace />
   }
 
-  const ladder = buildTierLadder(item.tier, item.subLevel)
-  const currentStepIndex = ladder.findIndex((step) => step.status === 'current')
-  const stepNumber = ladder.length - currentStepIndex
+  const { imageUrl } = getExerciseIllustration(item.illustrationExerciseId)
 
   return (
-    <PageTemplate
-      header={<BackHeader title={item.name} onBack={() => navigate('/progression/rangs')} />}
-    >
-      <RankDetailHero item={item} stepNumber={stepNumber} totalSteps={ladder.length} />
-      <SectionLabel label={t('rank.detail.ladderTitle')} />
-      <TierLadder steps={ladder} />
+    <PageTemplate header={<BackHeader title={item.name} onBack={goBack} />}>
+      <div className="rank-detail-page">
+        {imageUrl && (
+          <div className="rank-detail-page__photo">
+            <AthleteBust src={imageUrl} />
+          </div>
+        )}
+        <RankSummary item={item} />
+        <TierSteps item={item} />
+      </div>
     </PageTemplate>
   )
 }

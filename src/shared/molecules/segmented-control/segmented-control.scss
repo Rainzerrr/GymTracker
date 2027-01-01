@@ -3,20 +3,20 @@
 .segmented-control {
   display: flex;
   min-width: 0;
-  padding: $spacing-3xs;
+  padding: 0.3125rem;
   border: 0;
   border-radius: $radius-pill;
   background-color: $color-glass;
 }
 
 .segmented-control__segment {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: $tap-target-min;
-  padding: 0 $spacing-xs;
+  padding: 0 0.125rem;
   border-radius: $radius-pill;
   color: $color-text-muted;
-  font-size: $font-size-md;
-  font-weight: $font-weight-medium;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
   white-space: nowrap;
   transition:
     background-color $duration-fast,
