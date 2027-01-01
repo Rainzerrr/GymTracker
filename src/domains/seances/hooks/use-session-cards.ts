@@ -1,11 +1,12 @@
 import { useSessionLog } from '@domains/seance-active/hooks/use-session-log'
 import { useToday } from '@shared/hooks/use-today'
+import { findLastEntry } from '@domains/seance-active/utils/session-entries'
 import { toLocalDateKey } from '@shared/utils/date/to-local-date-key'
 import { getWeekDays } from '@shared/utils/date/get-week-days'
 import type { WorkoutSession } from '../types/workout-session'
 import { formatLastDone } from '../utils/format-session-moment'
 import { formatSessionSummary } from '../utils/format-session-summary'
-import { findLastEntry, getSessionMinutes } from '../utils/session-duration'
+import { getSessionMinutes } from '../utils/session-duration'
 import { useWeekPlan } from './use-week-plan'
 
 // Les séances telles qu'on les présente : celle du jour d'abord, tant qu'elle reste à faire.
@@ -21,7 +22,7 @@ export const useSessionCards = (sessions: WorkoutSession[]) => {
 
   const cards = sessions.map((session) => {
     const { id, name, imageUrl, exercises } = session
-    const lastEntry = findLastEntry(sessionLog, name)
+    const lastEntry = findLastEntry(sessionLog, session)
 
     return {
       id,

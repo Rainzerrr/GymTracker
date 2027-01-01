@@ -3,6 +3,7 @@ import { isArray } from '@shared/utils/storage/guards'
 import { resolveSessionImageUrl } from '@domains/seances/utils/default-session-image'
 import type { LibraryExercise } from '@domains/seances/types/library-exercise'
 import type { SessionLogEntry } from '../types/session-log-entry'
+import { linkEntriesToSession } from '../utils/session-entries'
 
 const STORAGE_KEY = 'seance-active/session-log'
 
@@ -91,8 +92,12 @@ export const useSessionLog = () => {
   const addSessionLogForDate = (date: Date, entry: Omit<SessionLogEntry, 'id' | 'completedAt'>) =>
     logSession({ id: createId(), completedAt: date.toISOString(), ...entry })
 
+  const linkEntries = (session: { id: string; name: string }) =>
+    setSessionLog(linkEntriesToSession(storedSessionLog, session))
+
   return {
     sessionLog,
+    linkEntries,
     logSession,
     removeSessionLogEntry,
     replaceExerciseInEntry,

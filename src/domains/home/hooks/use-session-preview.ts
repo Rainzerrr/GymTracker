@@ -1,6 +1,7 @@
 import { useSessionLog } from '@domains/seance-active/hooks/use-session-log'
 import { deriveActiveExercises } from '@domains/seance-active/utils/derive-active-exercises'
 import { findLastSets, resolveNextTarget } from '@domains/seance-active/utils/set-prefill'
+import { findLastEntry } from '@domains/seance-active/utils/session-entries'
 import { buildExercisePerformanceIndex } from '@domains/progression/utils/build-exercise-performance-index'
 import { useSessions } from '@domains/seances/hooks/use-sessions'
 import { formatRest, formatTarget } from '@domains/seances/utils/format-exercise-target'
@@ -39,12 +40,7 @@ export const useSessionPreview = (sessionId: string | undefined) => {
     [],
   )
 
-  const lastEntry = sessionLog
-    .filter((entry) => entry.sessionName === session.name)
-    .reduce<(typeof sessionLog)[number] | undefined>(
-      (latest, entry) => (!latest || entry.completedAt > latest.completedAt ? entry : latest),
-      undefined,
-    )
+  const lastEntry = findLastEntry(sessionLog, session)
 
   // La durée réelle de la dernière fois vaut mieux qu'une estimation.
   const durationMinutes = lastEntry?.durationMinutes || estimateSessionMinutes(derivedExercises)

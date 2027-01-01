@@ -38,7 +38,13 @@ export const useSessionCompletion = () => {
     }
 
     if (exercises.length > 0) {
-      logSession({ id: `log-${now}`, sessionName: session.name, exercises, ...overview })
+      logSession({
+        id: `log-${now}`,
+        sessionId: session.sessionId,
+        sessionName: session.name,
+        exercises,
+        ...overview,
+      })
       setLastSummary({ title: session.name, proposal: buildProposal(session), ...overview })
     }
 

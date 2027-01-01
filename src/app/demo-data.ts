@@ -68,6 +68,7 @@ const buildSessionLog = (): SessionLogEntry[] => {
 
     return {
       id: `demo-log-${index}`,
+      sessionId: program.id,
       sessionName: program.name,
       imageUrl: '',
       durationMinutes: 48 + ((index * 7) % 19),
