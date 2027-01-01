@@ -114,5 +114,10 @@
     "remove": "Supprimer la séance",
     "removeWarning": "La séance disparaît aussi de ta semaine. Ton historique est conservé.",
     "keep": "Garder"
+  },
+  "starter": {
+    "push": "Push",
+    "pull": "Pull",
+    "legs": "Jambes"
   }
 }

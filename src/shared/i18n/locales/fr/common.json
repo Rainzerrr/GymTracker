@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "GymTracker"
+    "name": "GymTracker",
+    "tagline": "Charge. Progresse. Répète."
   },
   "actions": {
     "back": "Retour",
