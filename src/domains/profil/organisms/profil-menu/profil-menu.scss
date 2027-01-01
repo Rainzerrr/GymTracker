@@ -1,0 +1,11 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.profil-menu {
+  padding: $spacing-3xs $spacing-md;
+  border-radius: $radius-xl;
+  background-color: $color-surface;
+}
+
+.profil-menu__item + .profil-menu__item {
+  border-top: 1.5px solid $color-border-soft;
+}

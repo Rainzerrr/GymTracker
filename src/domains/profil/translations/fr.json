@@ -1,71 +1,66 @@
 {
   "header": {
-    "namePlaceholder": "Ajouter ton prénom",
-    "memberSince": "Membre depuis le {{date}}"
+    "nameLabel": "Ton prénom",
+    "addName": "Ajouter ton prénom",
+    "editName": "{{name}}, modifier ton prénom",
+    "level": "Niveau {{level}}, {{title}}",
+    "levelProgress": "Progression vers le niveau suivant",
+    "settings": "Réglages"
   },
-  "stats": {
-    "label": "Ton activité",
-    "sessions": "Séances complétées",
-    "duration": "Temps d'entraînement",
-    "sets": "Séries réalisées",
-    "streak": "Streak séances",
-    "streakValue_one": "{{count}} séance",
-    "streakValue_other": "{{count}} séances"
+  "totals": {
+    "sessions_one": "séance",
+    "sessions_other": "séances",
+    "duration": "d'entraînement",
+    "sets_one": "série",
+    "sets_other": "séries",
+    "streak": "d'affilée"
   },
   "bodyWeight": {
     "label": "Poids de corps",
-    "field": "Poids (kg)",
-    "hint": "Sert à calibrer tes rangs : les seuils de force sont mis à l'échelle de ton poids, et tractions, dips ou pompes comptent ton poids de corps.",
-    "record": "Enregistrer ma pesée du jour",
+    "weigh": "Peser",
+    "noEntry": "Enregistre ta première pesée pour suivre ton poids.",
     "trendLabel": "Évolution du poids de corps",
-    "historyEmpty": "Enregistre ta première pesée pour suivre l'évolution de ton poids.",
+    "sheetTitle": "Ma pesée",
+    "purpose": "Ton poids sert à calculer tes rangs, surtout aux tractions, aux dips et aux pompes.",
+    "record": "Enregistrer la pesée du jour",
+    "history": "Mes pesées",
     "entryValue": "{{value}} kg",
-    "delta": "{{value, number(signDisplay: always)}} kg"
+    "delta": "{{value, number(signDisplay: always)}} kg",
+    "removeEntry": "Supprimer la pesée du {{date}}"
   },
-  "muscleSplit": {
-    "label": "Répartition musculaire",
-    "empty": "Termine une séance pour voir ta répartition musculaire apparaître ici.",
-    "setsCount_one": "{{count}} série",
-    "setsCount_other": "{{count}} séries"
-  },
-  "recentSessions": {
-    "label": "Séances récentes",
-    "empty": "Aucune séance complétée pour l'instant. Lance-toi !",
-    "meta": "{{duration}} min · {{count}} séries",
-    "noSets": "Aucune série enregistrée"
-  },
-  "shortcuts": {
-    "label": "Raccourcis",
-    "sessions": "Mes séances",
+  "menu": {
     "planning": "Planning de la semaine",
-    "progression": "Progression",
-    "settings": "Réglages"
-  },
-  "resetData": {
-    "label": "Données",
-    "trigger": "Réinitialiser mes données",
-    "warning": "Cette action supprime définitivement toutes tes séances, ton historique, ta progression et tes réglages. Elle est irréversible.",
-    "cancel": "Annuler",
-    "confirm": "Tout réinitialiser"
+    "backup": "Sauvegarder mes données",
+    "tour": "Revoir la présentation"
   },
   "backup": {
-    "label": "Sauvegarde",
-    "hint": "Tes données restent uniquement sur cet appareil. Exporte-les régulièrement pour ne rien perdre en changeant de téléphone ou en vidant le navigateur.",
+    "title": "Mes données",
+    "hint": "Elles restent sur ce téléphone. Exporte-les de temps en temps pour ne rien perdre si tu en changes.",
+    "memberSince": "Membre depuis le {{date}}",
     "export": "Exporter mes données",
     "import": "Importer une sauvegarde",
-    "restore": "Restaurer cette sauvegarde",
-    "restoreWarning": "Sauvegarde du {{date}} · séances créées : {{sessions}} · séances effectuées : {{logged}}. Elle remplacera toutes tes données actuelles.",
+    "restoreTitle": "Sauvegarde du {{date}}",
+    "restoreUndatedTitle": "Sauvegarde sans date",
+    "createdSessions_zero": "Aucune séance créée",
+    "createdSessions_one": "{{count}} séance créée",
+    "createdSessions_other": "{{count}} séances créées",
+    "loggedSessions_zero": "Aucune séance faite",
+    "loggedSessions_one": "{{count}} séance faite",
+    "loggedSessions_other": "{{count}} séances faites",
+    "restoreWarning": "Elle remplacera toutes tes données actuelles.",
     "cancel": "Annuler",
     "confirm": "Remplacer mes données",
     "errors": {
-      "invalid": "Ce fichier n'est pas une sauvegarde GymTracker valide.",
+      "invalid": "Ce fichier n'est pas une sauvegarde GymTracker.",
       "unsupportedVersion": "Cette sauvegarde vient d'une version plus récente de l'app.",
       "unreadable": "Impossible de lire ce fichier."
     }
   },
-  "onboarding": {
-    "label": "Onboarding",
-    "title": "Revoir la présentation",
-    "subtitle": "Rangs, XP, objectifs de charge : le tour de l'app"
+  "resetData": {
+    "label": "Données",
+    "trigger": "Réinitialiser mes données",
+    "warning": "Toutes tes séances, ton historique, ta progression et tes réglages seront supprimés pour de bon.",
+    "cancel": "Annuler",
+    "confirm": "Tout réinitialiser"
   }
 }

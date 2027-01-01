@@ -1,1 +1,66 @@
-{}
+{
+  "header": {
+    "nameLabel": "Your first name",
+    "addName": "Add your name",
+    "editName": "{{name}}, edit your name",
+    "level": "Level {{level}}, {{title}}",
+    "levelProgress": "Progress to the next level",
+    "settings": "Settings"
+  },
+  "totals": {
+    "sessions_one": "workout",
+    "sessions_other": "workouts",
+    "duration": "of training",
+    "sets_one": "set",
+    "sets_other": "sets",
+    "streak": "in a row"
+  },
+  "bodyWeight": {
+    "label": "Body weight",
+    "weigh": "Weigh in",
+    "noEntry": "Log your first weigh-in to start tracking your weight.",
+    "trendLabel": "Body weight trend",
+    "sheetTitle": "Weigh-in",
+    "purpose": "Your weight is used to work out your ranks, especially for pull-ups, dips and push-ups.",
+    "record": "Save today's weigh-in",
+    "history": "Past weigh-ins",
+    "entryValue": "{{value}} kg",
+    "delta": "{{value, number(signDisplay: always)}} kg",
+    "removeEntry": "Delete the weigh-in from {{date}}"
+  },
+  "menu": {
+    "planning": "Weekly plan",
+    "backup": "Back up my data",
+    "tour": "Replay the tour"
+  },
+  "backup": {
+    "title": "My data",
+    "hint": "It stays on this phone. Export it now and then so you lose nothing if you switch devices.",
+    "memberSince": "Member since {{date}}",
+    "export": "Export my data",
+    "import": "Import a backup",
+    "restoreTitle": "Backup from {{date}}",
+    "restoreUndatedTitle": "Undated backup",
+    "createdSessions_zero": "No workouts created",
+    "createdSessions_one": "{{count}} workout created",
+    "createdSessions_other": "{{count}} workouts created",
+    "loggedSessions_zero": "No workouts done",
+    "loggedSessions_one": "{{count}} workout done",
+    "loggedSessions_other": "{{count}} workouts done",
+    "restoreWarning": "It will replace everything currently in the app.",
+    "cancel": "Cancel",
+    "confirm": "Replace my data",
+    "errors": {
+      "invalid": "This file isn't a GymTracker backup.",
+      "unsupportedVersion": "This backup comes from a newer version of the app.",
+      "unreadable": "This file can't be read."
+    }
+  },
+  "resetData": {
+    "label": "Data",
+    "trigger": "Reset my data",
+    "warning": "All your workouts, history, progress and settings will be permanently deleted.",
+    "cancel": "Cancel",
+    "confirm": "Reset everything"
+  }
+}

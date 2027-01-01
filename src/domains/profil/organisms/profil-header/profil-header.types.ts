@@ -1,5 +1,8 @@
 export type ProfilHeaderProps = {
   displayName: string
-  memberSinceLabel: string
+  levelLabel: string
+  // Avancement vers le niveau suivant, entre 0 et 1
+  levelProgress: number
   onSaveName: (name: string) => void
+  onOpenSettings: () => void
 }

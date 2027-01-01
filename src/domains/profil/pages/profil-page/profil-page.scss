@@ -1,0 +1,7 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.profil-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+}

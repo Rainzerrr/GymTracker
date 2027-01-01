@@ -1,0 +1,6 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.body-weight-sheet__title {
+  font-size: $font-size-base;
+  letter-spacing: $letter-spacing-tight;
+}

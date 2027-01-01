@@ -1,0 +1,28 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.editable-name {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  min-height: $tap-target-min;
+  font-size: 1.875rem;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-heading;
+  line-height: 1.2;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editable-name--empty {
+  font-size: $font-size-xl;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.editable-name--input {
+  border: 0;
+  border-bottom: 2px solid $color-accent-line;
+  border-radius: 0;
+  background: none;
+  outline: none;
+}
