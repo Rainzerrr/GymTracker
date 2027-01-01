@@ -9,6 +9,7 @@ export type SessionChanges = {
   removedExercises: number
   replacedExercises: number
   reordered: number
+  supersets: number
 }
 
 const programIdOf = (exercise: LiveExercise) => exercise.replacesId ?? exercise.id
@@ -30,6 +31,38 @@ const mergeReplaced = (exercises: LiveExercise[]): LiveExercise[] => {
     .map((exercise) => ({ ...exercise, setCount: startedSetsOf(programIdOf(exercise)) }))
 }
 
+type Link = { id: string; linkedToNext: boolean }
+
+// « a>b » pour deux exercices enchaînés
+const linksOf = (exercises: Link[]): string[] =>
+  exercises.flatMap(({ id, linkedToNext }, index) => {
+    const next = exercises[index + 1]
+
+    return linkedToNext && next ? [`${id}>${next.id}`] : []
+  })
+
+const isSameList = (a: string[], b: string[]): boolean =>
+  a.length === b.length && a.every((value, index) => value === b[index])
+
+const hasNewOrder = (program: SessionExercise[], exercises: LiveExercise[]): boolean => {
+  const order = exercises.map(programIdOf)
+  const programIds = program.map(({ id }) => id)
+
+  return !isSameList(
+    order.filter((id) => programIds.includes(id)),
+    programIds.filter((id) => order.includes(id)),
+  )
+}
+
+// Un exercice retiré emporte son superset : ce n'est pas un changement de plus.
+const hasNewSupersets = (program: SessionExercise[], exercises: LiveExercise[]): boolean => {
+  const live = exercises.map((exercise) => ({ ...exercise, id: programIdOf(exercise) }))
+  const liveIds = live.map(({ id }) => id)
+  const isKept = (link: string) => link.split('>').every((id) => liveIds.includes(id))
+
+  return !isSameList(linksOf(program).filter(isKept).sort(), linksOf(live).sort())
+}
+
 export const describeChanges = (
   program: SessionExercise[],
   session: LiveSession,
@@ -49,8 +82,13 @@ export const describeChanges = (
     removedSets: sum(setDifferences.filter((difference) => difference < 0).map(Math.abs)),
     addedExercises: exercises.filter((exercise) => !programById.has(programIdOf(exercise))).length,
     removedExercises: program.filter(({ id }) => !keptIds.has(id)).length,
-    replacedExercises: exercises.filter(({ replacesId }) => replacesId !== undefined).length,
-    reordered: session.hasReordered ? 1 : 0,
+    replacedExercises: exercises.filter((exercise) => {
+      const original = programById.get(programIdOf(exercise))
+
+      return original && original.libraryExerciseId !== exercise.libraryExerciseId
+    }).length,
+    reordered: session.hasReordered && hasNewOrder(program, exercises) ? 1 : 0,
+    supersets: hasNewSupersets(program, exercises) ? 1 : 0,
   }
 }
 

@@ -186,7 +186,9 @@
     "replacedExercises_one": "{{count}} exercise replaced",
     "replacedExercises_other": "{{count}} exercises replaced",
     "reordered_one": "new order",
-    "reordered_other": "new order"
+    "reordered_other": "new order",
+    "supersets_one": "superset changed",
+    "supersets_other": "supersets changed"
   },
   "log": {
     "save": "Save",

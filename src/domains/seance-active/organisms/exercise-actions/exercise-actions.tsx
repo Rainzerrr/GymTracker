@@ -5,6 +5,7 @@ import { useLiveSessionContext } from '../../contexts/live-session-context'
 import { ActionTile } from '../../molecules/action-tile'
 import type { LiveExercise } from '../../types/live-session'
 import { removeExercise } from '../../utils/live-session/exercise-actions'
+import { isExerciseComplete } from '../../utils/live-session/live-exercise'
 import { toggleSuperset } from '../../utils/live-session/order-actions'
 import './exercise-actions.scss'
 
@@ -28,6 +29,7 @@ export const ExerciseActions = ({ exercise }: ExerciseActionsProps) => {
           icon="swap"
           label={t('actions.replace')}
           variant="accent"
+          disabled={isExerciseComplete(exercise)}
           onClick={() => openSheet({ kind: 'replace', exerciseId: id })}
         />
         <ActionTile
