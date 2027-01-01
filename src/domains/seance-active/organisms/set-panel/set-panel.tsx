@@ -16,7 +16,7 @@ export const SetPanel = () => {
   const { t } = useTranslation('seanceActive')
   const { session, updateDraft, validate, openSheet } = useLiveSessionContext()
   const exercise = getCurrentExercise(session)
-  const { isBodyweight, weightIncrement } = useExerciseDetails(exercise)
+  const { isBodyweight, weightIncrement, targetLabel } = useExerciseDetails(exercise)
   const validateLabel = isExerciseComplete(exercise)
     ? t('validate.extra')
     : t('validate.set', { number: exercise.sets.length + 1 })
@@ -28,6 +28,7 @@ export const SetPanel = () => {
         value={session.draft}
         isBodyweight={isBodyweight}
         weightIncrement={weightIncrement}
+        target={targetLabel}
         onChange={updateDraft}
       />
       {isSessionFinished(session) ? (

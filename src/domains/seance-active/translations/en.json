@@ -229,5 +229,10 @@
   "rankUp": {
     "previous": "You were {{rank}}",
     "continue": "Continue"
+  },
+  "target": {
+    "max": "as many as you can",
+    "exact": "aim for {{reps}}",
+    "range": "aim for {{min}} to {{max}}"
   }
 }
