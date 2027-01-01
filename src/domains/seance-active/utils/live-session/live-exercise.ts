@@ -47,3 +47,7 @@ export const updateExercise = (
     exercise.id === exerciseId ? { ...exercise, ...patch } : exercise,
   ),
 })
+
+// Ouverte par curiosité puis quittée, une séance sans aucune série ne bloque pas les autres.
+export const hasProgress = ({ exercises }: LiveSession): boolean =>
+  exercises.some(({ sets, skippedSets }) => sets.length > 0 || skippedSets > 0)
