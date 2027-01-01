@@ -24,6 +24,7 @@ export const WeekStripDay = ({ day, isSelected, onClick }: WeekStripDayProps) =>
   const className = classNames(
     'week-strip-day',
     `week-strip-day--${status}`,
+    isToday && 'week-strip-day--today',
     isSelected && 'week-strip-day--selected',
   )
 
