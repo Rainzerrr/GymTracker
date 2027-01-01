@@ -1,0 +1,23 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.screen-title {
+  padding: 0 $spacing-2xs;
+}
+
+.screen-title__title {
+  overflow-wrap: break-word;
+}
+
+.screen-title__title--md {
+  font-size: $font-size-4xl;
+}
+
+.screen-title__title--lg {
+  font-size: $font-size-5xl;
+  line-height: 1;
+}
+
+.screen-title__subtitle {
+  margin-top: $spacing-xs;
+  color: $color-text-muted;
+}

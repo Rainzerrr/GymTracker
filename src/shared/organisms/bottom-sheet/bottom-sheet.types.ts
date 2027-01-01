@@ -2,7 +2,9 @@ import type { ReactNode } from 'react'
 
 export type BottomSheetProps = {
   title: string
-  eyebrow?: string
+  subtitle?: string
+  // Action en face du titre, par exemple « Supprimer »
+  action?: ReactNode
   onClose: () => void
   children: ReactNode
 }

@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 
 export type PageTemplateProps = {
-  // Stays pinned to the top while `children` scroll underneath it.
+  // Reste en haut pendant que le contenu défile
   header?: ReactNode
+  // Action principale, toujours à portée de pouce
+  footer?: ReactNode
   children: ReactNode
 }

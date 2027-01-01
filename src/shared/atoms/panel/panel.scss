@@ -1,0 +1,22 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.panel--glass {
+  padding: 0.875rem;
+  border: 1.5px solid $color-glass-border;
+  border-radius: $radius-2xl;
+  background-color: $color-glass;
+  backdrop-filter: blur(22px);
+}
+
+.panel--solid {
+  padding: $spacing-md;
+  border-radius: $radius-xl;
+  background-color: $color-surface;
+}
