@@ -66,5 +66,6 @@
     "epaules": "Épaules",
     "bras": "Bras",
     "abdos": "Abdos"
-  }
+  },
+  "restAmount": "repos {{duration}}"
 }
