@@ -20,7 +20,7 @@ export const ProfilPage = () => {
   const [openSheet, setOpenSheet] = useState<'weight' | 'backup' | null>(null)
   const { displayName, setDisplayName, memberSinceIso } = useProfilIdentity()
   const { level, levelTitle, currentXp, xpToNextLevel } = usePlayerLevel()
-  const { bodyWeightKg, history, recordBodyWeight, removeEntry } = useBodyWeight()
+  const { bodyWeightKg, isWeighed, history, recordBodyWeight, removeEntry } = useBodyWeight()
   const totals = useProfilOverview()
   const backup = useDataBackup()
 
@@ -37,7 +37,7 @@ export const ProfilPage = () => {
       />
       <ProfilTotals {...totals} />
       <ProfilBodyWeight
-        bodyWeightKg={bodyWeightKg}
+        bodyWeightKg={isWeighed ? bodyWeightKg : null}
         history={history}
         onWeigh={() => setOpenSheet('weight')}
       />

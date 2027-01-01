@@ -45,5 +45,8 @@ export const useBodyWeight = () => {
     }
   }
 
-  return { bodyWeightKg, history, recordBodyWeight, removeEntry }
+  // Sans pesée, la valeur par défaut sert aux calculs mais n'a pas à s'afficher comme la sienne.
+  const isWeighed = history.length > 0 || storedBodyWeightKg !== DEFAULT_BODY_WEIGHT_KG
+
+  return { bodyWeightKg, isWeighed, history, recordBodyWeight, removeEntry }
 }

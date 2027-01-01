@@ -6,6 +6,13 @@
   gap: 0.5625rem;
 }
 
+.curve-list__trend {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: $spacing-3xs;
+}
+
 .curve-list__value {
   color: $color-text;
   font-size: $font-size-md;

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Button } from '@shared/atoms/button'
 import { Panel } from '@shared/atoms/panel'
 import { ActionButton } from '@shared/molecules/action-button'
 import { ValuePicker } from '@shared/molecules/value-picker'
@@ -22,11 +23,10 @@ export const BodyWeightSheet = ({
 }: BodyWeightSheetProps) => {
   const { t } = useTranslation('profil')
   const [weight, setWeight] = useState(bodyWeightKg)
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false)
   const deltas = computeWeightDeltas(history)
-  const rows = history
-    .map((entry, index) => ({ entry, delta: deltas[index] }))
-    .slice(-VISIBLE_ENTRIES)
-    .reverse()
+  const rows = history.map((entry, index) => ({ entry, delta: deltas[index] })).reverse()
+  const visibleRows = isHistoryOpen ? rows : rows.slice(0, VISIBLE_ENTRIES)
 
   const record = () => {
     onRecord(weight)
@@ -53,7 +53,7 @@ export const BodyWeightSheet = ({
         <Panel variant="solid">
           <h3 className="body-weight-sheet__title">{t('bodyWeight.history')}</h3>
           <ul>
-            {rows.map(({ entry, delta }) => (
+            {visibleRows.map(({ entry, delta }) => (
               <WeightHistoryRow
                 key={entry.recordedAt}
                 entry={entry}
@@ -62,6 +62,14 @@ export const BodyWeightSheet = ({
               />
             ))}
           </ul>
+          {visibleRows.length < rows.length && (
+            <Button
+              label={t('bodyWeight.showAll', { count: rows.length })}
+              variant="wash"
+              fullWidth
+              onClick={() => setIsHistoryOpen(true)}
+            />
+          )}
         </Panel>
       )}
     </BottomSheet>

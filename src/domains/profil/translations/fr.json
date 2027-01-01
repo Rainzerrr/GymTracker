@@ -26,7 +26,8 @@
     "history": "Mes pesées",
     "entryValue": "{{value}} kg",
     "delta": "{{value, number(signDisplay: always)}} kg",
-    "removeEntry": "Supprimer la pesée du {{date}}"
+    "removeEntry": "Supprimer la pesée du {{date}}",
+    "showAll": "Voir les {{count}} pesées"
   },
   "menu": {
     "planning": "Planning de la semaine",

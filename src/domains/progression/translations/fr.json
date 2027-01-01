@@ -162,6 +162,13 @@
       "indirectSets_other": "{{count}} séries indirectes",
       "empty": "Aucune série sur ce muscle cette semaine.",
       "note": "Une série directe vise ce muscle. Une série indirecte le fait travailler en second : elle compte pour {{weight}}."
+    },
+    "scale": {
+      "target": "Atteint",
+      "high": "Presque",
+      "medium": "En route",
+      "low": "Un peu",
+      "none": "Rien"
     }
   },
   "levels": {

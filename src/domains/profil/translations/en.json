@@ -26,7 +26,8 @@
     "history": "Past weigh-ins",
     "entryValue": "{{value}} kg",
     "delta": "{{value, number(signDisplay: always)}} kg",
-    "removeEntry": "Delete the weigh-in from {{date}}"
+    "removeEntry": "Delete the weigh-in from {{date}}",
+    "showAll": "See all {{count}} weigh-ins"
   },
   "menu": {
     "planning": "Weekly plan",

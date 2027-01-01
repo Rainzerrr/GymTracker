@@ -162,6 +162,13 @@
       "indirectSets_other": "{{count}} indirect sets",
       "empty": "No sets for this muscle this week.",
       "note": "A direct set targets this muscle. An indirect set works it as a helper and counts as {{weight}}."
+    },
+    "scale": {
+      "target": "Reached",
+      "high": "Almost",
+      "medium": "Halfway",
+      "low": "A little",
+      "none": "None"
     }
   },
   "levels": {
