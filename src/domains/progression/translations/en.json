@@ -61,7 +61,8 @@
       "trigger": "Delete this workout",
       "warning": "This workout will no longer count toward your history, charts and ranks. This can’t be undone.",
       "cancel": "Cancel"
-    }
+    },
+    "lifted": "{{amount}} kg lifted"
   },
   "curves": {
     "empty": "Finish a workout to see how your exercises progress.",
