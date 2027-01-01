@@ -81,7 +81,6 @@
   },
   "ranks": {
     "empty": "Termine une séance pour débloquer tes premiers rangs.",
-    "tierCount": "{{tier}}, {{count}}",
     "ofMuscle": "Rang {{name}}",
     "remaining": "{{rank}}, encore {{measure}}",
     "top": "{{rank}}, rang maximum",
@@ -98,6 +97,16 @@
       "current": "Actuel, {{subLevel}} sur 3",
       "locked": "À débloquer",
       "from": "Dès {{measure}}"
+    },
+    "unlocks": "et tu passes {{rank}}",
+    "withinReach": "À ta portée",
+    "overall_one": "Ta force, sur {{count}} exercice",
+    "overall_other": "Ta force, sur {{count}} exercices",
+    "all": "Tous tes rangs",
+    "options": {
+      "title": "Pour passer {{rank}}",
+      "hint_one": "Il te faut cette série",
+      "hint_other": "Une seule de ces séries suffit"
     }
   },
   "volume": {
