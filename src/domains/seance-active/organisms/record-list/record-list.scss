@@ -1,0 +1,51 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.record-list {
+  padding: $spacing-sm;
+  border-radius: $radius-xl;
+  background-color: $color-surface;
+}
+
+.record-list__title {
+  padding: 0 $spacing-3xs;
+  font-size: 1.0625rem;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.record-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  margin-top: $spacing-xs;
+}
+
+.record-list__item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.record-list__name {
+  flex: 1;
+  min-width: 0;
+  font-weight: $font-weight-medium;
+  line-height: 1.2;
+}
+
+.record-list__result {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: $spacing-3xs;
+}
+
+.record-list__value {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+}
+
+.record-list__label {
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+}

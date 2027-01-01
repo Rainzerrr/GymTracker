@@ -11,6 +11,7 @@ import { PageTemplate } from '@shared/templates/page-template'
 import { useGoBack } from '@shared/hooks/use-go-back'
 import { formatWeekdayDate } from '@shared/utils/date/format-date-label'
 import { useSessionLogEditor } from '../../hooks/use-session-log-editor'
+import { DurationField } from '../../molecules/duration-field'
 import { LogExerciseCard } from '../../organisms/log-exercise-card'
 import { LogSheets } from '../../organisms/log-sheets'
 import type { LogSheet } from '../../organisms/log-sheets'
@@ -22,13 +23,14 @@ export const SessionLogPage = () => {
   const goBack = useGoBack('/')
   const { t } = useTranslation('seanceActive')
   const [sheet, setSheet] = useState<LogSheet | null>(null)
-  const { name, date, isRecorded, canEdit, canSave, editor, save } = useSessionLogEditor({
+  const log = useSessionLogEditor({
     sessionId,
     dateIso: searchParams.get('date') ?? undefined,
     entryId: searchParams.get('entry') ?? undefined,
   })
 
-  const guard = useLeaveGuard({ isDirty: editor.isDirty })
+  const { name, date, isRecorded, canEdit, canSave, editor, save } = log
+  const guard = useLeaveGuard({ isDirty: log.isDirty })
 
   if (!canEdit || !name) {
     return <Navigate to="/" replace />
@@ -74,6 +76,7 @@ export const SessionLogPage = () => {
           {t('log.prefilled')}
         </p>
       )}
+      <DurationField minutes={log.durationMinutes} onChange={log.setDurationMinutes} />
       {editor.exercises.map((exercise, exerciseIndex) => (
         <LogExerciseCard
           key={`${exercise.libraryExerciseId}-${exerciseIndex}`}

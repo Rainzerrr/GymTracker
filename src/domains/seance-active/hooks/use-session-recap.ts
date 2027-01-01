@@ -1,6 +1,7 @@
 import { useBodyWeight } from '@domains/profil/hooks/use-body-weight'
 import { usePlayerLevel } from '@domains/progression/hooks/use-player-level'
 import { buildExercisePerformanceIndex } from '@domains/progression/utils/build-exercise-performance-index'
+import { computeLiftedKilograms } from '@domains/progression/utils/compute-lifted-kilograms'
 import { computeSessionXp } from '@domains/progression/utils/compute-session-xp'
 import { useLocalStorageState } from '@shared/hooks/use-local-storage-state'
 import type { SessionSummary } from '../types/session-summary'
@@ -33,6 +34,7 @@ export const useSessionRecap = () => {
     level,
     streakSessions,
     setCount: exercises.reduce((total, { sets }) => total + sets.length, 0),
+    liftedKilograms: computeLiftedKilograms(exercises),
     xpGained: computeSessionXp(exercises),
     records: findSessionRecords(exercises, previousPerformances),
     rankUps: findRankUps(exercises, previousPerformances, performances, bodyWeightKg),

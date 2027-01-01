@@ -126,7 +126,8 @@
     "sets_other": "sets",
     "records_one": "record",
     "records_other": "records",
-    "streak": "in a row"
+    "streak": "in a row",
+    "lifted": "kg lifted"
   },
   "finish": {
     "partial": {
@@ -177,7 +178,8 @@
     "bestReps": "reps in a row",
     "kilograms": "{{value}} kg",
     "xp": "XP",
-    "backToHome": "Back to home"
+    "backToHome": "Back to home",
+    "records": "Records broken"
   },
   "proposal": {
     "title": "Keep your changes?",
@@ -210,7 +212,8 @@
       "replace": "Replace exercise",
       "note": "Add a note",
       "remove": "Remove from workout"
-    }
+    },
+    "duration": "Duration"
   },
   "duel": {
     "you": "You",

@@ -1,0 +1,7 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.duration-field {
+  padding: $spacing-sm;
+  border-radius: 1.75rem;
+  background-color: $color-surface;
+}
