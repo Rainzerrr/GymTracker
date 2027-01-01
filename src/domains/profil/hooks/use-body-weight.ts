@@ -40,8 +40,8 @@ export const useBodyWeight = () => {
 
     setHistory(remaining)
 
-    if (wasLatest && previous) {
-      setBodyWeightKg(previous.kg)
+    if (wasLatest) {
+      setBodyWeightKg(previous?.kg ?? DEFAULT_BODY_WEIGHT_KG)
     }
   }
 
