@@ -9,3 +9,6 @@ export const PROGRESSION_VIEW_PATHS: Record<ProgressionView, string> = {
 }
 
 export const PROGRESSION_VIEWS = Object.keys(PROGRESSION_VIEW_PATHS) as ProgressionView[]
+
+export const getCurvePath = (exerciseId: string): string =>
+  `${PROGRESSION_VIEW_PATHS.curves}/${exerciseId}`

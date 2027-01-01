@@ -62,7 +62,8 @@
       "warning": "Cette séance ne comptera plus dans ton historique, tes courbes et tes rangs. C’est définitif.",
       "cancel": "Annuler"
     },
-    "lifted": "{{amount}} kg soulevés"
+    "lifted": "{{amount}} kg",
+    "openCurve": "Voir la courbe de {{name}}"
   },
   "curves": {
     "empty": "Termine une séance pour voir la courbe de tes exercices.",

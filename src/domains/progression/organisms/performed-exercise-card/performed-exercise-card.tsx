@@ -12,6 +12,7 @@ export const PerformedExerciseCard = ({
   name,
   sets,
   note,
+  onOpenCurve,
   onReplace,
   onEditSet,
   onAddSet,
@@ -26,6 +27,13 @@ export const PerformedExerciseCard = ({
       <header className="performed-exercise-card__header">
         <ExerciseThumbnail exerciseId={exerciseId} size="sm" />
         <h2 className="performed-exercise-card__name">{name}</h2>
+        <IconButton
+          icon="chart"
+          label={t('sessionDetail.openCurve', { name })}
+          variant="quiet"
+          size="sm"
+          onClick={onOpenCurve}
+        />
         <IconButton
           icon="more"
           label={t('sessionDetail.replace', { name })}

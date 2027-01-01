@@ -62,7 +62,8 @@
       "warning": "This workout will no longer count toward your history, charts and ranks. This can’t be undone.",
       "cancel": "Cancel"
     },
-    "lifted": "{{amount}} kg lifted"
+    "lifted": "{{amount}} kg",
+    "openCurve": "See the chart for {{name}}"
   },
   "curves": {
     "empty": "Finish a workout to see how your exercises progress.",
