@@ -22,7 +22,7 @@
     "trendLabel": "Body weight trend",
     "sheetTitle": "Weigh-in",
     "purpose": "Your weight is used to work out your ranks, especially for pull-ups, dips and push-ups.",
-    "record": "Save today's weigh-in",
+    "record": "Save today’s weigh-in",
     "history": "Past weigh-ins",
     "entryValue": "{{value}} kg",
     "delta": "{{value, number(signDisplay: always)}} kg",
@@ -51,9 +51,9 @@
     "cancel": "Cancel",
     "confirm": "Replace my data",
     "errors": {
-      "invalid": "This file isn't a GymTracker backup.",
+      "invalid": "This file isn’t a GymTracker backup.",
       "unsupportedVersion": "This backup comes from a newer version of the app.",
-      "unreadable": "This file can't be read."
+      "unreadable": "This file can’t be read."
     }
   }
 }

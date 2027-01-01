@@ -10,26 +10,26 @@
   "session": {
     "label": "Pendant la séance",
     "autoStartRest": "Lancer le repos tout seul",
-    "autoStartRestHint": "Dès qu'une série est validée",
+    "autoStartRestHint": "Dès qu’une série est validée",
     "restAlert": "Alerte de fin de repos",
     "restAlertHint": "Son, et vibration hors iPhone",
-    "keepScreenAwake": "Garder l'écran allumé"
+    "keepScreenAwake": "Garder l’écran allumé"
   },
   "rest": {
     "label": "Repos par défaut"
   },
   "posture": {
     "label": "Routine posture",
-    "enabled": "Afficher sur l'accueil",
+    "enabled": "Afficher sur l’accueil",
     "stepsLabel": "Étapes",
     "stepsCount_one": "{{count}} étape",
     "stepsCount_other": "{{count}} étapes",
     "stepsHint": "Touche une étape pour la modifier.",
     "stepName": "Étape {{number}}",
-    "stepPlaceholder": "Décris l'étape",
-    "removeStep": "Supprimer l'étape {{number}}",
+    "stepPlaceholder": "Décris l’étape",
+    "removeStep": "Supprimer l’étape {{number}}",
     "newStep": "Nouvelle étape",
-    "addStep": "Ajouter l'étape",
+    "addStep": "Ajouter l’étape",
     "reset": {
       "trigger": "Remettre les étapes de départ",
       "warning": "Tes étapes seront remplacées par celles de départ.",

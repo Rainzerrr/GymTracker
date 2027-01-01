@@ -5,8 +5,7 @@
   },
   "controls": {
     "next": "Next",
-    "skip": "Skip",
-    "otherLanguage": "Français"
+    "skip": "Skip"
   },
   "intro": {
     "title": "Lift.\nProgress.\nRepeat.",
@@ -68,7 +67,7 @@
     "installStarter": "Use this program",
     "createSession": "Create my workout",
     "later": "Later",
-    "go": "Let's go",
+    "go": "Let’s go",
     "seeRanks": "See my ranks"
   }
 }

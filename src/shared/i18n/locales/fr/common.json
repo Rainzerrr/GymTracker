@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "GymTracker"
+    "name": "GymTracker",
+    "tagline": "Charge. Progresse. Répète."
   },
   "actions": {
     "back": "Retour",
@@ -20,10 +21,10 @@
     "profile": "Profil"
   },
   "errors": {
-    "backHome": "Retour à l'accueil",
+    "backHome": "Retour à l’accueil",
     "notFoundTitle": "Page introuvable",
-    "notFoundMessage": "Cette page n'existe pas ou n'existe plus.",
-    "crashTitle": "Quelque chose s'est mal passé",
-    "crashMessage": "Une erreur inattendue est survenue. Tes données sont intactes : reviens à l'accueil et réessaie."
+    "notFoundMessage": "Cette page n’existe pas ou n’existe plus.",
+    "crashTitle": "Quelque chose s’est mal passé",
+    "crashMessage": "Une erreur inattendue est survenue. Tes données sont intactes : reviens à l’accueil et réessaie."
   }
 }

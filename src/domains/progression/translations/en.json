@@ -59,7 +59,7 @@
     "correct": "Edit all sets",
     "delete": {
       "trigger": "Delete this workout",
-      "warning": "This workout will no longer count toward your history, charts and ranks. This can't be undone.",
+      "warning": "This workout will no longer count toward your history, charts and ranks. This can’t be undone.",
       "cancel": "Cancel"
     }
   },

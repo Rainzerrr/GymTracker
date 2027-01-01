@@ -8,10 +8,10 @@
     "volume": "Volume"
   },
   "subtitles": {
-    "sessions_zero": "Aucune séance pour l'instant",
+    "sessions_zero": "Aucune séance pour l’instant",
     "sessions_one": "{{count}} séance depuis le début",
     "sessions_other": "{{count}} séances depuis le début",
-    "curves_zero": "Aucun exercice pour l'instant",
+    "curves_zero": "Aucun exercice pour l’instant",
     "curves_one": "{{count}} exercice suivi",
     "curves_other": "{{count}} exercices suivis",
     "ranks": "À vie, jamais remis à zéro",
@@ -59,7 +59,7 @@
     "correct": "Corriger toutes les séries",
     "delete": {
       "trigger": "Supprimer cette séance",
-      "warning": "Cette séance ne comptera plus dans ton historique, tes courbes et tes rangs. C'est définitif.",
+      "warning": "Cette séance ne comptera plus dans ton historique, tes courbes et tes rangs. C’est définitif.",
       "cancel": "Annuler"
     }
   },
@@ -105,15 +105,15 @@
       "front": "Avant",
       "back": "Arrière"
     },
-    "onTarget_one": "muscle à l'objectif",
-    "onTarget_other": "muscles à l'objectif",
+    "onTarget_one": "muscle à l’objectif",
+    "onTarget_other": "muscles à l’objectif",
     "setsOfTarget_one": "{{sets}} sur {{count}} série",
     "setsOfTarget_other": "{{sets}} sur {{count}} séries",
     "status": {
       "none": "Pas encore travaillé cette semaine",
-      "low": "Encore loin de l'objectif",
+      "low": "Encore loin de l’objectif",
       "medium": "En bonne voie",
-      "high": "Presque à l'objectif",
+      "high": "Presque à l’objectif",
       "target": "Objectif atteint"
     },
     "muscles": {
@@ -139,7 +139,7 @@
     "detail": {
       "target_one": "sur {{count}} série",
       "target_other": "sur {{count}} séries",
-      "progressLabel": "Part de l'objectif atteinte",
+      "progressLabel": "Part de l’objectif atteinte",
       "direct": "séries directes",
       "indirect": "séries indirectes",
       "exercises": "Exercices qui ont travaillé ce muscle",

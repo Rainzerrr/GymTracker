@@ -69,7 +69,6 @@ export const useOnboardingCarousel = (stepCount: number) => {
   return {
     index: position.index,
     direction: position.direction,
-    isFirst: position.index === 0,
     isLast: position.index === stepCount - 1,
     goTo,
     next,

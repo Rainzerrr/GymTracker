@@ -91,7 +91,7 @@
     },
     "skipSet": {
       "title": "Skip this set",
-      "subtitle": "It won't be logged"
+      "subtitle": "It won’t be logged"
     },
     "removeSet": {
       "title": "Remove a set",
@@ -99,7 +99,7 @@
     },
     "skipExercise": {
       "title": "Skip exercise",
-      "subtitle": "Sets you've done are kept"
+      "subtitle": "Sets you’ve done are kept"
     },
     "editNote": {
       "title": "Edit the note",
@@ -133,13 +133,13 @@
     },
     "complete": {
       "title": "Workout done",
-      "text_one": "Your set is done. All that's left is to save.",
-      "text_other": "All {{count}} sets are done. All that's left is to save."
+      "text_one": "Your set is done. All that’s left is to save.",
+      "text_other": "All {{count}} sets are done. All that’s left is to save."
     },
     "empty": {
       "title": "Leaving already?",
-      "text_one": "No set is done yet, so there's nothing to save.",
-      "text_other": "No set is done yet, so there's nothing to save."
+      "text_one": "No set is done yet, so there’s nothing to save.",
+      "text_other": "No set is done yet, so there’s nothing to save."
     },
     "save": "Save workout",
     "continue": "Keep going",
