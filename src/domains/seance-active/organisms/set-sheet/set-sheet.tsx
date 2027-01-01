@@ -14,7 +14,8 @@ type SetSheetProps = {
   isBodyweight: boolean
   weightIncrement: number
   onSave: (set: SetLogEntry) => void
-  onDelete: () => void
+  // Absent pour une série pas encore ajoutée
+  onDelete?: () => void
   onClose: () => void
 }
 
@@ -31,12 +32,15 @@ export const SetSheet = ({
 }: SetSheetProps) => {
   const { t } = useTranslation('seanceActive')
   const [set, setSet] = useState(initialSet)
+  const deleteAction = onDelete && (
+    <TextAction label={t('set.delete')} variant="danger" onClick={onDelete} />
+  )
 
   return (
     <BottomSheet
       title={t('set.title', { number })}
       subtitle={exerciseName}
-      action={<TextAction label={t('set.delete')} variant="danger" onClick={onDelete} />}
+      action={deleteAction}
       onClose={onClose}
     >
       <SetFields

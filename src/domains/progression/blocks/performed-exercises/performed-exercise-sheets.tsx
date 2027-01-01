@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { SessionLogEntry } from '@domains/seance-active/types/session-log-entry'
+import type { SetLogEntry } from '@domains/seance-active/types/set-log-entry'
 import { ExercisePickerSheet } from '@domains/seances/organisms/exercise-picker-sheet'
 import { useSessionEntryEditor } from '../../hooks/use-session-entry-editor'
 import { SetSheet } from '@domains/seance-active/organisms/set-sheet'
@@ -35,7 +36,7 @@ export const PerformedExerciseSheets = ({
       <ExercisePickerSheet
         title={t('sessionDetail.replace', { name })}
         onSelect={(replacement) => {
-          replaceExercise(entry.id, exerciseId, replacement)
+          replaceExercise(index, replacement)
           close()
         }}
         onClose={close}
@@ -44,25 +45,29 @@ export const PerformedExerciseSheets = ({
   }
 
   const { setIndex } = sheet
-  const set = sets[setIndex]
+  // Une série ajoutée reprend la précédente. Elle n'existe qu'une fois validée.
+  const isNew = setIndex >= sets.length
+  const set = isNew ? sets[sets.length - 1] : sets[setIndex]
+
+  const save = (corrected: SetLogEntry) => {
+    updateSets(index, sets.toSpliced(setIndex, 1, corrected))
+    close()
+  }
+
+  const remove = () => {
+    updateSets(index, sets.toSpliced(setIndex, 1))
+    close()
+  }
 
   return (
-    set && (
-      <SetSheet
-        number={setIndex + 1}
-        exerciseName={name}
-        initialSet={set}
-        {...getSetFormat(exerciseId, set)}
-        onSave={(corrected) => {
-          updateSets(index, sets.with(setIndex, corrected))
-          close()
-        }}
-        onDelete={() => {
-          updateSets(index, sets.toSpliced(setIndex, 1))
-          close()
-        }}
-        onClose={close}
-      />
-    )
+    <SetSheet
+      number={setIndex + 1}
+      exerciseName={name}
+      initialSet={set}
+      {...getSetFormat(exerciseId, set)}
+      onSave={save}
+      onDelete={isNew ? undefined : remove}
+      onClose={close}
+    />
   )
 }
