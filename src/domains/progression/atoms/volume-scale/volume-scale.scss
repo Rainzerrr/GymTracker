@@ -1,0 +1,41 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.volume-scale {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: $spacing-2xs;
+}
+
+.volume-scale__step {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+  white-space: nowrap;
+}
+
+.volume-scale__color {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 1px solid $color-border-medium;
+  border-radius: $radius-pill;
+  background-color: $color-surface;
+}
+
+.volume-scale__color--low {
+  background-color: $color-volume-low;
+}
+
+.volume-scale__color--medium {
+  background-color: $color-volume-medium;
+}
+
+.volume-scale__color--high {
+  background-color: $color-volume-high;
+}
+
+.volume-scale__color--target {
+  background-color: $color-accent-line;
+}
