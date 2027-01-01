@@ -53,6 +53,13 @@ export const useSessionLogEditor = ({ sessionId, dateIso, entryId }: LogTarget) 
   )
   const editor = useEditableExercises(initialExercises, prefillFor)
 
+  const [initialMinutes] = useState(
+    () =>
+      entry?.durationMinutes ||
+      getSessionMinutes(program?.exercises ?? [], program && findLastEntry(sessionLog, program)),
+  )
+  const [durationMinutes, setDurationMinutes] = useState(initialMinutes)
+
   const save = () => {
     const exercises = buildLoggedExercises(
       editor.exercises,
@@ -60,7 +67,7 @@ export const useSessionLogEditor = ({ sessionId, dateIso, entryId }: LogTarget) 
     )
 
     if (entry) {
-      updateSessionLogEntry(entry.id, { exercises })
+      updateSessionLogEntry(entry.id, { exercises, durationMinutes })
       return
     }
 
@@ -69,7 +76,7 @@ export const useSessionLogEditor = ({ sessionId, dateIso, entryId }: LogTarget) 
         sessionId: program.id,
         sessionName: program.name,
         imageUrl: program.imageUrl,
-        durationMinutes: getSessionMinutes(program.exercises, findLastEntry(sessionLog, program)),
+        durationMinutes,
         exercises,
       })
     }
@@ -81,6 +88,9 @@ export const useSessionLogEditor = ({ sessionId, dateIso, entryId }: LogTarget) 
     isRecorded: entry !== undefined,
     canEdit: !isFuture(date) && (entry !== undefined || program !== undefined),
     canSave: editor.exercises.some(({ sets }) => sets.length > 0),
+    isDirty: editor.isDirty || durationMinutes !== initialMinutes,
+    durationMinutes,
+    setDurationMinutes,
     editor,
     save,
   }

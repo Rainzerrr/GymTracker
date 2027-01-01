@@ -5,6 +5,7 @@ import { getExerciseName } from '@domains/seances/utils/get-exercise-name'
 import { Athlete } from '@shared/atoms/athlete'
 import { FloatingStat } from '@shared/molecules/floating-stat'
 import { formatNumber } from '@shared/utils/number/format-number'
+import { formatRecord } from '../../utils/format-record'
 import type { RankUp } from '../../utils/find-rank-ups'
 import type { SessionRecord } from '../../utils/session-records'
 import './recap-hero.scss'
@@ -18,7 +19,6 @@ type RecapHeroProps = {
 
 export const RecapHero = ({ imageUrl, record, rankUp, xpGained }: RecapHeroProps) => {
   const { t } = useTranslation('seanceActive')
-  const recordValue = formatNumber(record?.value ?? 0, 1)
 
   return (
     <div className="recap-hero">
@@ -26,14 +26,7 @@ export const RecapHero = ({ imageUrl, record, rankUp, xpGained }: RecapHeroProps
         <Athlete src={imageUrl} />
       </div>
       <div className="recap-hero__stats">
-        {record && (
-          <FloatingStat
-            icon="medal"
-            tone="accent"
-            value={record.isBodyweight ? recordValue : t('recap.kilograms', { value: recordValue })}
-            label={t(record.isBodyweight ? 'recap.bestReps' : 'recap.e1rm')}
-          />
-        )}
+        {record && <FloatingStat icon="medal" tone="accent" {...formatRecord(t, record)} />}
         {rankUp && (
           <FloatingStat
             visual={<RankPlate {...rankUp.to} size="sm" />}

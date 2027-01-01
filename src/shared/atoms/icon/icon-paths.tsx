@@ -64,6 +64,7 @@ export const ICON_PATHS = {
       <path d="M16 16l4 4" />
     </>
   ),
+  shrink: <path d="M19 5l-6 6M13 6v5h5M5 19l6-6M6 13h5v5" />,
   skip: <path d="M6 5l9 7-9 7zM18 5v14" />,
   sliders: (
     <>

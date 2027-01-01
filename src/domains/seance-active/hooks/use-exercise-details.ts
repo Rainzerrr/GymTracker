@@ -3,6 +3,7 @@ import { getExerciseIllustration } from '@domains/seances/utils/get-exercise-ill
 import { getExerciseName } from '@domains/seances/utils/get-exercise-name'
 import type { LiveExercise } from '../types/live-session'
 import { deriveExerciseDetails } from '../utils/derive-active-exercises'
+import { formatRepTarget } from '../utils/format-rep-target'
 import { formatSet } from '../utils/format-set'
 import { useExerciseHistory } from './use-exercise-history'
 
@@ -18,6 +19,7 @@ export const useExerciseDetails = (exercise: LiveExercise) => {
   return {
     ...details,
     name: getExerciseName(exercise.libraryExerciseId, exercise.name),
+    targetLabel: formatRepTarget(t, details.repRange),
     illustration: getExerciseIllustration(exercise.libraryExerciseId),
     lastTimeLabel: comparableSet
       ? t('lastTime', { set: formatSet(t, comparableSet) })

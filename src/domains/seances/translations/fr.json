@@ -2,8 +2,14 @@
   "list": {
     "title": "Mes séances",
     "add": "Ajouter ou organiser",
-    "plannedToday": "Prévue aujourd’hui",
-    "start": "Commencer",
+    "highlight": {
+      "ongoing": "En cours",
+      "today": "Prévue aujourd’hui"
+    },
+    "action": {
+      "ongoing": "Reprendre",
+      "today": "Commencer"
+    },
     "lastDone": "Faite {{when}}",
     "neverDone": "Pas encore faite",
     "emptyTitle": "Crée ta première séance",

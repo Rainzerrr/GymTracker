@@ -11,7 +11,8 @@
     "resume": "Resume workout",
     "view": "View workout",
     "log": "Log this workout",
-    "preview": "See the exercises"
+    "preview": "See the exercises",
+    "plan": "Plan my week"
   },
   "subtitle": {
     "planned_one": "{{day}}, {{count}} exercise",
@@ -43,7 +44,8 @@
   "rest": {
     "title": "Rest",
     "next": "Next workout:",
-    "nextSession": "{{name}}, {{day}}"
+    "nextSession": "{{name}}, {{day}}",
+    "emptyWeek": "Free week"
   },
   "welcome": {
     "title": "Welcome",

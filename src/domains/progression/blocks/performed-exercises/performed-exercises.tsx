@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import type { SessionLogEntry } from '@domains/seance-active/types/session-log-entry'
 import { PerformedExerciseCard } from '../../organisms/performed-exercise-card'
+import { getCurvePath } from '../../data/progression-views'
 import { getPerformedExercises } from '../../utils/get-performed-exercises'
 import { PerformedExerciseSheets } from './performed-exercise-sheets'
 import type { OpenSheet } from './performed-exercises.types'
@@ -13,6 +15,7 @@ type PerformedExercisesProps = {
 
 export const PerformedExercises = ({ entry }: PerformedExercisesProps) => {
   const { t } = useTranslation('progression')
+  const navigate = useNavigate()
   const [sheet, setSheet] = useState<OpenSheet | null>(null)
   const exercises = getPerformedExercises(entry.exercises)
 
@@ -32,6 +35,7 @@ export const PerformedExercises = ({ entry }: PerformedExercisesProps) => {
           name={exercise.name}
           sets={exercise.sets}
           note={exercise.note}
+          onOpenCurve={() => navigate(getCurvePath(exercise.exerciseId))}
           onReplace={() => setSheet({ kind: 'picker', exerciseIndex: exercise.index })}
           onEditSet={(setIndex) => openSet(exercise.index, setIndex)}
           onAddSet={() => openSet(exercise.index, exercise.sets.length)}

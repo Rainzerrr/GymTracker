@@ -44,6 +44,12 @@
   color: $color-danger;
 }
 
+// Aujourd'hui reste repérable quand on regarde un autre jour.
+.week-strip-day--today {
+  box-shadow: inset 0 0 0 2px $color-ink;
+  color: $color-text;
+}
+
 .week-strip-day--selected {
   background-color: $color-accent;
   color: $color-text;

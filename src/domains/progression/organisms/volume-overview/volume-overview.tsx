@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Muscle } from '@domains/seances/types/muscle'
 import { FilterPill } from '@shared/atoms/filter-pill'
+import { VolumeScale } from '../../atoms/volume-scale'
 import type { MuscleVolume } from '../../types/volume-status'
 import { BodyFigure } from '../body-figure'
 import type { BodyView } from '../body-figure'
@@ -52,6 +53,9 @@ export const VolumeOverview = ({
             onClick={() => setBodyView(view)}
           />
         ))}
+        <div className="volume-overview__scale">
+          <VolumeScale />
+        </div>
       </div>
     </section>
   )

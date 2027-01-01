@@ -20,5 +20,7 @@ export const useSessionRest = (rest: LiveRest | null, apply: ApplyChange) => {
     totalSeconds: rest?.totalSeconds ?? 0,
     adjustRest: (seconds: number) => setRest(rest && adjustRest(rest, seconds, Date.now())),
     skipRest: () => setRest(null),
+    minimizeRest: () => setRest(rest && { ...rest, isMinimized: true }),
+    expandRest: () => setRest(rest && { ...rest, isMinimized: false }),
   }
 }

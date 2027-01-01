@@ -52,7 +52,8 @@ export const replaceExercise = (
       setCount: hasStarted ? remainingSets : original.setCount,
       sets: [],
       skippedSets: 0,
-      note: '',
+      // Sans série faite, la note suit : elle parle de la séance, pas encore de l'ancien exercice.
+      note: hasStarted ? '' : original.note,
     },
     replacement,
   )

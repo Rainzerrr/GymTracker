@@ -11,7 +11,8 @@
     "resume": "Reprendre la séance",
     "view": "Voir la séance",
     "log": "Rattraper la séance",
-    "preview": "Voir les exercices"
+    "preview": "Voir les exercices",
+    "plan": "Remplir mon planning"
   },
   "subtitle": {
     "planned_one": "{{day}}, {{count}} exercice",
@@ -43,7 +44,8 @@
   "rest": {
     "title": "Repos",
     "next": "Prochaine séance :",
-    "nextSession": "{{name}}, {{day}}"
+    "nextSession": "{{name}}, {{day}}",
+    "emptyWeek": "Rien de prévu"
   },
   "welcome": {
     "title": "Bienvenue",

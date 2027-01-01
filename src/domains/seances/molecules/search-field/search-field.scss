@@ -28,6 +28,18 @@
   appearance: none;
 }
 
+.search-field__clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: $tap-target-min;
+  height: $tap-target-min;
+  margin-right: -$spacing-sm;
+  border-radius: $radius-pill;
+  background-color: $color-surface-quiet;
+  color: $color-text;
+}
+
 .search-field__input::placeholder {
   color: $color-text-muted;
   opacity: 1;

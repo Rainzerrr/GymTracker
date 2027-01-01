@@ -61,7 +61,9 @@
       "trigger": "Supprimer cette séance",
       "warning": "Cette séance ne comptera plus dans ton historique, tes courbes et tes rangs. C’est définitif.",
       "cancel": "Annuler"
-    }
+    },
+    "lifted": "{{amount}} kg",
+    "openCurve": "Voir la courbe de {{name}}"
   },
   "curves": {
     "empty": "Termine une séance pour voir la courbe de tes exercices.",
@@ -160,6 +162,13 @@
       "indirectSets_other": "{{count}} séries indirectes",
       "empty": "Aucune série sur ce muscle cette semaine.",
       "note": "Une série directe vise ce muscle. Une série indirecte le fait travailler en second : elle compte pour {{weight}}."
+    },
+    "scale": {
+      "target": "Atteint",
+      "high": "Presque",
+      "medium": "En route",
+      "low": "Un peu",
+      "none": "Rien"
     }
   },
   "levels": {

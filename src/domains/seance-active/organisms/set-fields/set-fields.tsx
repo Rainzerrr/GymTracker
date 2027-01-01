@@ -10,11 +10,19 @@ type SetFieldsProps = {
   value: SetDraft
   isBodyweight: boolean
   weightIncrement: number
+  // Objectif du programme, absent quand on corrige une série passée
+  target?: string
   onChange: (patch: Partial<SetDraft>) => void
 }
 
 // Poids, répétitions, RIR : la même saisie pour valider, corriger ou compléter après coup.
-export const SetFields = ({ value, isBodyweight, weightIncrement, onChange }: SetFieldsProps) => {
+export const SetFields = ({
+  value,
+  isBodyweight,
+  weightIncrement,
+  target,
+  onChange,
+}: SetFieldsProps) => {
   const { t } = useTranslation('seanceActive')
 
   return (
@@ -30,6 +38,7 @@ export const SetFields = ({ value, isBodyweight, weightIncrement, onChange }: Se
       )}
       <ValuePicker
         label={t('fields.reps')}
+        hint={target}
         value={value.reps}
         min={1}
         max={MAX_REPS}

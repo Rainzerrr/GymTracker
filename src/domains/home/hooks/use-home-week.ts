@@ -50,6 +50,7 @@ export const useHomeWeek = (today: Date) => {
     days,
     selectedDay,
     selectDay: (index: number) => setPickedDay({ index, todayKey }),
+    isWeekEmpty: days.every(({ session }) => session === undefined),
     nextTrainingDay: findNextTrainingDay(days, selectedDay.index, todayIndex),
   }
 }

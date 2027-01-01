@@ -5,7 +5,8 @@
   },
   "stage": {
     "position": "{{current}} sur {{total}}",
-    "options": "Options de l’exercice"
+    "options": "Options de l’exercice",
+    "supersetPosition": "{{current}} sur {{total}}, superset"
   },
   "lastTime": "{{set}} à battre",
   "firstTime": "Première fois",
@@ -48,7 +49,9 @@
     "nextSet": "Ensuite, série {{number}} sur {{total}}",
     "nextExercise": "Ensuite, {{name}}",
     "correct": "Corriger",
-    "adjust": "Ajuster"
+    "adjust": "Ajuster",
+    "minimize": "Réduire le repos pour préparer la suite",
+    "expand": "Repos, {{clock}}, agrandir"
   },
   "note": {
     "title": "Note",
@@ -123,7 +126,8 @@
     "sets_other": "séries",
     "records_one": "record",
     "records_other": "records",
-    "streak": "d’affilée"
+    "streak": "d’affilée",
+    "lifted": "kg soulevés"
   },
   "finish": {
     "partial": {
@@ -174,7 +178,8 @@
     "bestReps": "reps d’affilée",
     "kilograms": "{{value}} kg",
     "xp": "XP",
-    "backToHome": "Retour à l’accueil"
+    "backToHome": "Retour à l’accueil",
+    "records": "Records battus"
   },
   "proposal": {
     "title": "Garder tes changements ?",
@@ -207,7 +212,8 @@
       "replace": "Remplacer l’exercice",
       "note": "Ajouter une note",
       "remove": "Retirer de la séance"
-    }
+    },
+    "duration": "Durée"
   },
   "duel": {
     "you": "Toi",
@@ -229,5 +235,10 @@
   "rankUp": {
     "previous": "Tu étais {{rank}}",
     "continue": "Continuer"
+  },
+  "target": {
+    "max": "au maximum",
+    "exact": "{{reps}} visées",
+    "range": "{{min}} à {{max}} visées"
   }
 }

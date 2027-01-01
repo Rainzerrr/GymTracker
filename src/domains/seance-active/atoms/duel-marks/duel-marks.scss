@@ -3,14 +3,14 @@
 .duel-marks {
   display: flex;
   flex: 1;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.25rem;
+  gap: clamp(2px, 1.5%, 0.25rem);
+  min-width: 0;
 }
 
 .duel-marks__mark {
-  width: 0.3125rem;
+  flex: 0 1 0.3125rem;
   border-radius: $radius-pill;
 }
 

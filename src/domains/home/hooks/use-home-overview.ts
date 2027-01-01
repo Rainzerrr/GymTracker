@@ -12,7 +12,7 @@ import { useSessionPreview } from './use-session-preview'
 export const useHomeOverview = () => {
   const today = useToday()
   const { sessions } = useSessions()
-  const { days, selectedDay: calendarDay, selectDay, nextTrainingDay } = useHomeWeek(today)
+  const { selectedDay: calendarDay, ...week } = useHomeWeek(today)
   const { musclesOnTarget, trackedMuscleCount } = useVolumeDistribution()
   const streakCount = useSessionStreak()
   const posture = usePostureChecklist(toLocalDateKey(today))
@@ -22,10 +22,8 @@ export const useHomeOverview = () => {
 
   return {
     hasNoSessions: sessions.length === 0,
-    days,
+    ...week,
     selectedDay,
-    selectDay,
-    nextTrainingDay,
     daySession: summarizeDaySession(selectedDay, isResumable, preview),
     preview,
     streakCount,

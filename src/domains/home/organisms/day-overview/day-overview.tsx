@@ -14,13 +14,13 @@ import './day-overview.scss'
 export const DayOverview = ({ overview }: DayOverviewProps) => {
   const { t } = useTranslation('home')
   const navigate = useNavigate()
-  const { days, selectedDay, selectDay, daySession, nextTrainingDay, preview } = overview
+  const { days, selectedDay, selectDay, daySession, isWeekEmpty, preview } = overview
   const [isListOpen, setIsListOpen] = useState(false)
 
   const openList = () => setIsListOpen(true)
   const closeList = () => setIsListOpen(false)
   const actions = useHomeActions(selectedDay, openList)
-  const action = daySession?.action
+  const action = daySession?.action ?? (isWeekEmpty ? 'plan' : undefined)
   const canStart = action === 'start' || action === 'resume'
   const startLabel = canStart ? t(`action.${action}`) : undefined
   const sessionList = preview ? 'preview' : undefined
@@ -32,7 +32,12 @@ export const DayOverview = ({ overview }: DayOverviewProps) => {
         list={daySession ? sessionList : 'week'}
         onOpenList={openList}
       />
-      <DayHero day={selectedDay} daySession={daySession} nextTrainingDay={nextTrainingDay} />
+      <DayHero
+        day={selectedDay}
+        daySession={daySession}
+        nextTrainingDay={overview.nextTrainingDay}
+        isWeekEmpty={isWeekEmpty}
+      />
       {action && <DayAction action={action} onClick={actions[action]} />}
       <DayPanel
         days={days}
@@ -41,7 +46,7 @@ export const DayOverview = ({ overview }: DayOverviewProps) => {
         volume={overview.volume}
         onVolumeClick={() => navigate('/progression/volume')}
         posture={overview.posture}
-        isRestToday={selectedDay.isToday && !daySession}
+        isRestToday={selectedDay.isToday && !daySession && !isWeekEmpty}
       />
       {isListOpen && preview && (
         <SessionPreviewSheet
