@@ -3,7 +3,7 @@
   "cancel": "Cancel",
   "load": {
     "trigger": "Try it with sample data",
-    "warning": "The app fills up with three months of made-up workouts. Your data is set aside, and you can get it back here anytime.",
+    "warning": "The app fills up with six weeks of made-up workouts. Your data is set aside, and you can get it back here anytime.",
     "confirm": "Load the samples"
   },
   "restore": {

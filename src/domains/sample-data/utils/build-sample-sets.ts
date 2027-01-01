@@ -2,7 +2,7 @@ import type { RirValue } from '@domains/seance-active/types/rir-value'
 import type { SetLogEntry } from '@domains/seance-active/types/set-log-entry'
 import type { SampleExercise } from '../types/sample-session'
 
-const SESSIONS_PER_LOAD = 3
+const SESSIONS_PER_LOAD = 4
 const TOUGH_DAY_EVERY = 7
 const RIR_FROM_LAST_SET: RirValue[] = ['0', '1', '2', '2']
 
@@ -35,6 +35,6 @@ export const buildSampleSets = (exercise: SampleExercise, occurrence: number): S
   return Array.from({ length: exercise.sets }, (_unused, setIndex) => ({
     weight: first.weight,
     reps: Math.max(1, first.reps - Math.ceil(setIndex / 2) - toughDayLoss),
-    rir: RIR_FROM_LAST_SET[exercise.sets - 1 - setIndex] ?? null,
+    rir: exercise.isMax ? '0' : (RIR_FROM_LAST_SET[exercise.sets - 1 - setIndex] ?? null),
   }))
 }

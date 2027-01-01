@@ -3,7 +3,7 @@
   "cancel": "Annuler",
   "load": {
     "trigger": "Essayer avec des données d’exemple",
-    "warning": "L’app se remplit de trois mois de séances fictives. Tes données sont mises de côté, tu les retrouves ici quand tu veux.",
+    "warning": "L’app se remplit de six semaines de séances fictives. Tes données sont mises de côté, tu les retrouves ici quand tu veux.",
     "confirm": "Charger les exemples"
   },
   "restore": {
