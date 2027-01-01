@@ -3,9 +3,9 @@ import type { HomeDay } from '../types/home-day'
 import type { SessionAction } from '../types/session-action'
 
 // Ce que fait chaque action pour le jour choisi : lancer la séance, rouvrir celle d'un jour passé
-// (à relire ou à rattraper), ou seulement en voir le contenu.
+// (pour la relire ou la rattraper), ou seulement en voir le contenu.
 export const useHomeActions = (
-  { session, date }: HomeDay,
+  { session, entry, date }: HomeDay,
   openPreview: () => void,
 ): Record<SessionAction, () => void> => {
   const navigate = useNavigate()
@@ -22,10 +22,16 @@ export const useHomeActions = (
     }
   }
 
+  const openPerformedSession = () => {
+    if (entry) {
+      navigate(`/progression/seances/${entry.id}`)
+    }
+  }
+
   return {
     start: startSession,
     resume: startSession,
-    view: openLog,
+    view: openPerformedSession,
     log: openLog,
     preview: openPreview,
   }

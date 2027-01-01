@@ -13,17 +13,13 @@ export type DaySession = {
 
 type PlannedEffort = { setCount: number; durationMinutes: number }
 
-// Une séance faite montre ce qui a été réalisé ; une séance prévue, ce qui est attendu.
+// Une séance faite montre ce qui a été réalisé, même si rien n'était prévu ce jour-là ; une séance prévue, ce qui est attendu.
 export const summarizeDaySession = (
   day: HomeDay,
   hasResumableSession: boolean,
   planned: PlannedEffort | undefined,
 ): DaySession | undefined => {
   const { entry, session } = day
-
-  if (!session) {
-    return undefined
-  }
 
   const action = getSessionAction(day, hasResumableSession)
 
@@ -36,6 +32,10 @@ export const summarizeDaySession = (
       durationMinutes: entry.durationMinutes,
       action,
     }
+  }
+
+  if (!session) {
+    return undefined
   }
 
   return {

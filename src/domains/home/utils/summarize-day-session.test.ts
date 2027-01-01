@@ -63,6 +63,13 @@ describe('summarizeDaySession', () => {
     expect(
       summarizeDaySession({ ...scheduled, status: 'done', entry }, false, planned),
     ).toMatchObject({ title: 'Pull A', setCount: 1, durationMinutes: 41, action: 'view' })
+    expect(
+      summarizeDaySession(
+        { ...scheduled, status: 'done', session: undefined, entry },
+        false,
+        undefined,
+      ),
+    ).toMatchObject({ title: 'Pull A', action: 'view' })
   })
 
   it('ne donne rien un jour de repos', () => {
