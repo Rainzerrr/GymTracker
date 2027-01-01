@@ -126,7 +126,8 @@
     "sets_other": "séries",
     "records_one": "record",
     "records_other": "records",
-    "streak": "d’affilée"
+    "streak": "d’affilée",
+    "lifted": "kg soulevés"
   },
   "finish": {
     "partial": {
@@ -177,7 +178,8 @@
     "bestReps": "reps d’affilée",
     "kilograms": "{{value}} kg",
     "xp": "XP",
-    "backToHome": "Retour à l’accueil"
+    "backToHome": "Retour à l’accueil",
+    "records": "Records battus"
   },
   "proposal": {
     "title": "Garder tes changements ?",

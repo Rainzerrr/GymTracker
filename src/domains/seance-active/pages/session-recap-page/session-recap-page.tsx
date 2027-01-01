@@ -4,21 +4,21 @@ import { Button } from '@shared/atoms/button'
 import { Panel } from '@shared/atoms/panel'
 import { Tag } from '@shared/atoms/tag'
 import { ScreenTitle } from '@shared/molecules/screen-title'
-import { StatTile } from '@shared/molecules/stat-tile'
 import { PageTemplate } from '@shared/templates/page-template'
 import { useSessionRecap } from '../../hooks/use-session-recap'
 import { DuelCard } from '../../organisms/duel-card'
 import { ProgramProposalCard } from '../../organisms/program-proposal'
 import { RankUpCeremony } from '../../organisms/rank-up-ceremony'
 import { RecapHero } from '../../organisms/recap-hero'
+import { RecapStats } from '../../organisms/recap-stats'
+import { RecordList } from '../../organisms/record-list'
 import { formatRecapTitle } from '../../utils/format-recap-title'
-import './session-recap-page.scss'
 
 export const SessionRecapPage = () => {
   const navigate = useNavigate()
   const { t } = useTranslation('seanceActive')
   const recap = useSessionRecap()
-  const { summary, setCount, streakSessions, xpGained, records, rankUps, duel } = recap
+  const { summary, xpGained, records, rankUps, duel } = recap
 
   if (!summary) {
     return <Navigate to="/" replace />
@@ -43,11 +43,13 @@ export const SessionRecapPage = () => {
       />
       <Panel>
         {duel && <DuelCard duel={duel} />}
-        <div className="session-recap-page__stats">
-          <StatTile value={String(summary.durationMinutes)} label={t('stats.minutes')} />
-          <StatTile value={String(setCount)} label={t('stats.sets', { count: setCount })} />
-          <StatTile value={String(streakSessions)} label={t('stats.streak')} />
-        </div>
+        {records.length > 1 && <RecordList records={records} />}
+        <RecapStats
+          durationMinutes={summary.durationMinutes}
+          setCount={recap.setCount}
+          liftedKilograms={recap.liftedKilograms}
+          streakSessions={recap.streakSessions}
+        />
         {summary.proposal && (
           <ProgramProposalCard proposal={summary.proposal} onAnswered={recap.clearProposal} />
         )}
