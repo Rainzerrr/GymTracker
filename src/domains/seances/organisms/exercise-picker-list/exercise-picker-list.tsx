@@ -24,11 +24,6 @@ export const ExercisePickerList = ({
     useExerciseLibrary(initialMuscleGroup)
   const { getLastSet } = useLastSets()
 
-  const reset = () => {
-    setSearch('')
-    setMuscleFilter('all')
-  }
-
   return (
     <div className="exercise-picker-list">
       <SearchField
@@ -37,7 +32,7 @@ export const ExercisePickerList = ({
         onChange={setSearch}
       />
       <MuscleFilters value={muscleFilter} onChange={setMuscleFilter} />
-      {results.length === 0 && <ExercisePickerEmpty onReset={reset} />}
+      {results.length === 0 && <ExercisePickerEmpty />}
       <ul className="exercise-picker-list__results">
         {results.map((exercise) => (
           <li key={exercise.id}>
