@@ -16,6 +16,15 @@ describe('formatLastSets', () => {
     expect(formatLastSets(t, sets)).toBe('preview.lastSets {"sets":"80 kg × 8, 7 / 85 kg × 6"}')
   })
 
+  it('n’affiche pas de charge nulle au milieu de séries lestées', () => {
+    const sets = [
+      { weight: 0, reps: 8, rir: null },
+      { weight: 10, reps: 6, rir: null },
+    ]
+
+    expect(formatLastSets(t, sets)).toBe('preview.lastSets {"sets":"8 reps / 10 kg × 6"}')
+  })
+
   it('ne parle que de répétitions sans charge', () => {
     expect(formatLastSets(t, [{ weight: 0, reps: 12, rir: null }])).toBe(
       'preview.lastReps {"reps":"12"}',
