@@ -5,6 +5,7 @@ import { primeRestAlert } from '@shared/utils/alerts/rest-alert'
 import { useLiveSessionContext } from '../../contexts/live-session-context'
 import { useExerciseDetails } from '../../hooks/use-exercise-details'
 import { getCurrentExercise } from '../../utils/live-session/live-exercise'
+import { RestPill } from '../rest-pill'
 import { RankUpHint } from '../rank-up-hint'
 import './exercise-badge.scss'
 
@@ -22,6 +23,10 @@ export const ExerciseBadge = ({ canStartRest }: ExerciseBadgeProps) => {
       ...current,
       rest: { endsAt: Date.now() + restSeconds * 1000, totalSeconds: restSeconds },
     }))
+  }
+
+  if (session.rest) {
+    return <RestPill />
   }
 
   return (

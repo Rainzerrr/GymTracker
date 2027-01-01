@@ -5,7 +5,8 @@
   },
   "stage": {
     "position": "{{current}} sur {{total}}",
-    "options": "Options de l’exercice"
+    "options": "Options de l’exercice",
+    "supersetPosition": "{{current}} sur {{total}}, superset"
   },
   "lastTime": "{{set}} à battre",
   "firstTime": "Première fois",
@@ -48,7 +49,9 @@
     "nextSet": "Ensuite, série {{number}} sur {{total}}",
     "nextExercise": "Ensuite, {{name}}",
     "correct": "Corriger",
-    "adjust": "Ajuster"
+    "adjust": "Ajuster",
+    "minimize": "Réduire le repos pour préparer la suite",
+    "expand": "Repos, {{clock}}, agrandir"
   },
   "note": {
     "title": "Note",
@@ -229,5 +232,10 @@
   "rankUp": {
     "previous": "Tu étais {{rank}}",
     "continue": "Continuer"
+  },
+  "target": {
+    "max": "au maximum",
+    "exact": "{{reps}} visées",
+    "range": "{{min}} à {{max}} visées"
   }
 }

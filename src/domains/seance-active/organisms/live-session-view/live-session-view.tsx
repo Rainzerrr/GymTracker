@@ -30,6 +30,7 @@ export const LiveSessionView = ({ live, session }: LiveSessionViewProps) => {
   useSessionWakeLock(true)
 
   const canStartRest = !settings.autoStartRest && session.lastValidatedSet !== null
+  const isRestFullScreen = session.rest !== null && !session.rest.isMinimized
 
   const validate = () => {
     const next = live.validate()
@@ -39,7 +40,7 @@ export const LiveSessionView = ({ live, session }: LiveSessionViewProps) => {
     }
   }
 
-  const exerciseView = session.rest ? (
+  const exerciseView = isRestFullScreen ? (
     <RestView />
   ) : (
     <>

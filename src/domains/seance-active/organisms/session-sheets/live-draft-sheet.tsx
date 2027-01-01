@@ -12,7 +12,7 @@ export const LiveDraftSheet = () => {
   const { t } = useTranslation('seanceActive')
   const { session, updateDraft, closeSheet } = useLiveSessionContext()
   const exercise = getCurrentExercise(session)
-  const { name, isBodyweight, weightIncrement } = useExerciseDetails(exercise)
+  const { name, isBodyweight, weightIncrement, targetLabel } = useExerciseDetails(exercise)
 
   return (
     <BottomSheet
@@ -24,6 +24,7 @@ export const LiveDraftSheet = () => {
         value={session.draft}
         isBodyweight={isBodyweight}
         weightIncrement={weightIncrement}
+        target={targetLabel}
         onChange={updateDraft}
       />
       <ActionButton

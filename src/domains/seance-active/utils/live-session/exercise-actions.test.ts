@@ -8,7 +8,7 @@ import {
   replaceExercise,
 } from './exercise-actions'
 import { moveGroup, toggleSuperset } from './order-actions'
-import { groupExercises } from './live-exercise'
+import { groupExercises, updateExercise } from './live-exercise'
 import { START, aSet, program, replacement } from './live-session.fixtures'
 import { buildSetSlots } from './build-set-slots'
 import { skipExercise, skipSet, validateSet } from './set-actions'
@@ -34,6 +34,20 @@ describe('replaceExercise', () => {
     expect(idsOf(session)).toEqual(['a', 'x', 'b+c'])
     expect(session.exercises[0]).toMatchObject({ setCount: 1, sets: [aSet(60, 10)] })
     expect(session.exercises[1]).toMatchObject({ setCount: 1, sets: [] })
+  })
+
+  it('garde la note, sur l’ancien exercice s’il est entamé', () => {
+    const withNote = updateExercise(fresh, 'a', { note: 'coudes serrés' })
+    const started = validateSet(withNote, aSet(60, 10), START)
+    const notesOf = (session: LiveSession) => session.exercises.map(({ note }) => note)
+
+    expect(notesOf(replaceExercise(withNote, 'a', replacement, 'x'))[0]).toBe('coudes serrés')
+    expect(notesOf(replaceExercise(started, 'a', replacement, 'x'))).toEqual([
+      'coudes serrés',
+      '',
+      '',
+      '',
+    ])
   })
 
   it('ne casse pas un superset entamé', () => {
