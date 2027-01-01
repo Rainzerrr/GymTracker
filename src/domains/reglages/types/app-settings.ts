@@ -8,7 +8,7 @@ export type AppSettings = {
   restAlert: boolean
   // Empêche la mise en veille de l'écran pendant une séance
   keepScreenAwake: boolean
-  // Repos proposé à l'ajout d'un exercice dans une séance (voir REST_OPTIONS)
+  // Repos proposé à l'ajout d'un exercice dans une séance (voir parseRestSeconds)
   defaultRest: string
   postureRoutineEnabled: boolean
 }
