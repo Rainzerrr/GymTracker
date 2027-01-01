@@ -4,15 +4,15 @@ import type { LibraryExercise } from '../types/library-exercise'
 import { filterExercises } from '../utils/filter-exercises'
 import type { MuscleFilter } from '../utils/filter-exercises'
 
-const library = exerciseLibraryData as LibraryExercise[]
+export const EXERCISE_LIBRARY = exerciseLibraryData as LibraryExercise[]
 
 export const useExerciseLibrary = (initialMuscleFilter: MuscleFilter = 'all') => {
   const [search, setSearch] = useState('')
   const [muscleFilter, setMuscleFilter] = useState(initialMuscleFilter)
 
   return {
-    totalCount: library.length,
-    results: filterExercises(library, search, muscleFilter),
+    totalCount: EXERCISE_LIBRARY.length,
+    results: filterExercises(EXERCISE_LIBRARY, search, muscleFilter),
     search,
     setSearch,
     muscleFilter,
@@ -21,4 +21,4 @@ export const useExerciseLibrary = (initialMuscleFilter: MuscleFilter = 'all') =>
 }
 
 export const getLibraryExercise = (id: string): LibraryExercise | undefined =>
-  library.find((exercise) => exercise.id === id)
+  EXERCISE_LIBRARY.find((exercise) => exercise.id === id)
