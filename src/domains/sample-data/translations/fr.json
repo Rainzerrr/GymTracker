@@ -1,0 +1,20 @@
+{
+  "label": "Données d’exemple",
+  "cancel": "Annuler",
+  "load": {
+    "trigger": "Essayer avec des données d’exemple",
+    "warning": "L’app se remplit de trois mois de séances fictives. Tes données sont mises de côté, tu les retrouves ici quand tu veux.",
+    "confirm": "Charger les exemples"
+  },
+  "restore": {
+    "trigger": "Retrouver mes données",
+    "warning": "Les exemples disparaissent, avec tout ce que tu as fait pendant l’essai.",
+    "confirm": "Retrouver mes données"
+  },
+  "notes": [
+    "Bonnes sensations, garder les coudes serrés",
+    "Siège au cran 4",
+    "Épaule droite un peu raide, échauffement plus long",
+    "Descente plus lente la prochaine fois"
+  ]
+}

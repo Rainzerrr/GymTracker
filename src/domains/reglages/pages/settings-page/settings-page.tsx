@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { usePostureRoutine } from '@domains/home/hooks/use-posture-routine'
 import { useVolumeTargets } from '@domains/progression/hooks/use-volume-targets'
+import { useSampleData } from '@domains/sample-data/hooks/use-sample-data'
+import { SettingsSampleData } from '@domains/sample-data/organisms/settings-sample-data'
 import { BackHeader } from '@shared/molecules/back-header'
 import { PageTemplate } from '@shared/templates/page-template'
 import { useToday } from '@shared/hooks/use-today'
@@ -22,6 +24,9 @@ export const SettingsPage = () => {
   const volume = useVolumeTargets()
   const posture = usePostureRoutine(toLocalDateKey(useToday()))
   const { resetAllData } = useResetAllData()
+  const sample = useSampleData()
+  // Tout effacer pendant l’essai emporterait aussi les vraies données mises de côté.
+  const canResetData = !sample.isActive
 
   return (
     <PageTemplate header={<BackHeader title={t('title')} onBack={() => navigate('/profil')} />}>
@@ -47,7 +52,12 @@ export const SettingsPage = () => {
         language={settings.language}
         onChange={(language) => updateSettings({ language })}
       />
-      <SettingsResetData onReset={resetAllData} />
+      <SettingsSampleData
+        isActive={sample.isActive}
+        onLoad={() => void sample.loadSample()}
+        onRestore={sample.restoreData}
+      />
+      {canResetData && <SettingsResetData onReset={resetAllData} />}
     </PageTemplate>
   )
 }

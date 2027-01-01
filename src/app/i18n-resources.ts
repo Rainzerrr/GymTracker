@@ -11,6 +11,8 @@ import progressionEn from '@domains/progression/translations/en.json'
 import progressionFr from '@domains/progression/translations/fr.json'
 import reglagesEn from '@domains/reglages/translations/en.json'
 import reglagesFr from '@domains/reglages/translations/fr.json'
+import sampleDataEn from '@domains/sample-data/translations/en.json'
+import sampleDataFr from '@domains/sample-data/translations/fr.json'
 import seanceActiveEn from '@domains/seance-active/translations/en.json'
 import seanceActiveFr from '@domains/seance-active/translations/fr.json'
 import seancesEn from '@domains/seances/translations/en.json'
@@ -25,6 +27,7 @@ const RESOURCES = {
     profil: profilFr,
     progression: progressionFr,
     reglages: reglagesFr,
+    sampleData: sampleDataFr,
     seanceActive: seanceActiveFr,
     seances: seancesFr,
   },
@@ -36,6 +39,7 @@ const RESOURCES = {
     profil: profilEn,
     progression: progressionEn,
     reglages: reglagesEn,
+    sampleData: sampleDataEn,
     seanceActive: seanceActiveEn,
     seances: seancesEn,
   },

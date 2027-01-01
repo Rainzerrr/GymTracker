@@ -6,5 +6,6 @@ export type ConfirmActionProps = {
   warning: string
   cancelLabel: string
   confirmLabel: string
+  confirmVariant?: ButtonVariant
   onConfirm: () => void
 }
