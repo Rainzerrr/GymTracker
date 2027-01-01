@@ -27,8 +27,8 @@ export const useSessionCompletion = () => {
       : null
   }
 
-  const completeSession = (session: LiveSession) => {
-    const now = Date.now()
+  // `now` : l'heure affichée quand on a demandé à terminer, pour garder la même durée partout.
+  const completeSession = (session: LiveSession, now = Date.now()) => {
     const completedAt = new Date(resolveEndedAt(session, now)).toISOString()
     const exercises = toLoggedExercises(session)
     const overview = {
@@ -38,7 +38,13 @@ export const useSessionCompletion = () => {
     }
 
     if (exercises.length > 0) {
-      logSession({ id: `log-${now}`, sessionName: session.name, exercises, ...overview })
+      logSession({
+        id: `log-${now}`,
+        sessionId: session.sessionId,
+        sessionName: session.name,
+        exercises,
+        ...overview,
+      })
       setLastSummary({ title: session.name, proposal: buildProposal(session), ...overview })
     }
 

@@ -1,6 +1,6 @@
 @use 'shared/styles/abstracts/variables' as *;
 
-.exercise-hero {
+.curve-hero {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -8,13 +8,13 @@
   padding: 1.625rem 0 $spacing-sm;
 }
 
-.exercise-hero--illustrated {
+.curve-hero--illustrated {
   min-height: 11.625rem;
 }
 
 // Le pratiquant monte à hauteur du bouton retour et passe derrière le panneau du dessous. La
 // découpe évite qu'il dépasse à droite de ce panneau.
-.exercise-hero__photo {
+.curve-hero__photo {
   position: absolute;
   top: -1.5rem;
   right: -0.5rem;
@@ -30,7 +30,7 @@
   );
 }
 
-.exercise-hero__title {
+.curve-hero__title {
   position: relative;
   padding-left: $spacing-2xs;
   font-size: 2.375rem;
@@ -38,11 +38,11 @@
 }
 
 // Un mot long déborde sur le fond vide de la photo plutôt que d'être coupé.
-.exercise-hero--illustrated .exercise-hero__title {
+.curve-hero--illustrated .curve-hero__title {
   max-width: 44%;
 }
 
-.exercise-hero__badge {
+.curve-hero__badge {
   position: relative;
   display: flex;
   align-self: flex-start;

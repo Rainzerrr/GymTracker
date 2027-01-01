@@ -45,6 +45,7 @@ export const useEditableExercises = (
 
   return {
     exercises,
+    isDirty: exercises !== initialExercises,
     setNote: (exerciseIndex: number, note: string) => update(exerciseIndex, { note }),
     // On ne touche qu'à l'identité de l'exercice : les séries et la note restent intactes.
     replaceExercise: (exerciseIndex: number, exercise: LibraryExercise) =>

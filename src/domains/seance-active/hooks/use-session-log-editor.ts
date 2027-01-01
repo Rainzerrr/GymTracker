@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { estimateSessionMinutes } from '@domains/seances/utils/estimate-session-duration'
 import { useSessions } from '@domains/seances/hooks/use-sessions'
 import type { SessionExercise } from '@domains/seances/types/session-exercise'
-import { deriveActiveExercises } from '../utils/derive-active-exercises'
+import { getSessionMinutes } from '@domains/seances/utils/session-duration'
 import { buildEditableExercises } from '../utils/build-editable-exercises'
 import { buildLoggedExercises } from '../utils/build-logged-exercises'
+import { findLastEntry } from '../utils/session-entries'
 import { useEditableExercises } from './use-editable-exercises'
 import { useExerciseHistory } from './use-exercise-history'
 import { useSessionLog } from './use-session-log'
@@ -35,7 +35,8 @@ type LogTarget = {
  */
 export const useSessionLogEditor = ({ sessionId, dateIso, entryId }: LogTarget) => {
   const { getSession } = useSessions()
-  const { getEntry, getEntryForDate, addSessionLogForDate, updateSessionLogEntry } = useSessionLog()
+  const { sessionLog, getEntry, getEntryForDate, addSessionLogForDate, updateSessionLogEntry } =
+    useSessionLog()
   const { lastSetsFor, prefillFor } = useExerciseHistory()
 
   const program = sessionId ? getSession(sessionId) : undefined
@@ -65,9 +66,10 @@ export const useSessionLogEditor = ({ sessionId, dateIso, entryId }: LogTarget) 
 
     if (program) {
       addSessionLogForDate(date, {
+        sessionId: program.id,
         sessionName: program.name,
         imageUrl: program.imageUrl,
-        durationMinutes: estimateSessionMinutes(deriveActiveExercises(program.exercises)),
+        durationMinutes: getSessionMinutes(program.exercises, findLastEntry(sessionLog, program)),
         exercises,
       })
     }

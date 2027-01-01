@@ -9,9 +9,15 @@ import { useFinishOverview } from '../../hooks/use-finish-overview'
 import { DiscardAction } from '../../molecules/discard-action'
 import './finish-sheet.scss'
 
-const getTextKey = (isFinished: boolean, doneSets: number) => {
+type FinishState = { isFinished: boolean; isCountedToLastSet: boolean; doneSets: number }
+
+const getTextKey = ({ isFinished, isCountedToLastSet, doneSets }: FinishState) => {
   if (doneSets === 0) {
     return 'empty'
+  }
+
+  if (isCountedToLastSet) {
+    return 'idle'
   }
 
   return isFinished ? 'complete' : 'partial'
@@ -21,11 +27,9 @@ export const FinishSheet = () => {
   const { t } = useTranslation('seanceActive')
   const { session, complete, discard, closeSheet } = useLiveSessionContext()
   const [openedAt] = useState(() => Date.now())
-  const { isFinished, doneSets, totalSets, durationMinutes, recordCount } = useFinishOverview(
-    session,
-    openedAt,
-  )
-  const textKey = getTextKey(isFinished, doneSets)
+  const overview = useFinishOverview(session, openedAt)
+  const { doneSets, totalSets, durationMinutes, recordCount } = overview
+  const textKey = getTextKey(overview)
 
   return (
     <BottomSheet
@@ -43,7 +47,7 @@ export const FinishSheet = () => {
               label={t('stats.records', { count: recordCount })}
             />
           </div>
-          <ActionButton label={t('finish.save')} icon="check" onClick={complete} />
+          <ActionButton label={t('finish.save')} icon="check" onClick={() => complete(openedAt)} />
         </>
       )}
       <Button label={t('finish.continue')} variant="surface" fullWidth onClick={closeSheet} />

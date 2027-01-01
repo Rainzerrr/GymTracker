@@ -30,16 +30,35 @@ export const validateSet = (session: LiveSession, set: SetLogEntry, now: number)
   })
 }
 
+const isCopiedToDraft = (
+  { currentExerciseId, draft, exercises }: LiveSession,
+  { exerciseId, setIndex }: SetPosition,
+): boolean => {
+  const sets = exercises.find(({ id }) => id === exerciseId)?.sets ?? []
+  const set = sets[setIndex]
+
+  return (
+    currentExerciseId === exerciseId &&
+    setIndex === sets.length - 1 &&
+    set.weight === draft.weight &&
+    set.reps === draft.reps
+  )
+}
+
 export const correctSet = (
   session: LiveSession,
   { exerciseId, setIndex }: SetPosition,
   set: SetLogEntry,
 ): LiveSession => {
   const sets = findExercise(session, exerciseId)?.sets ?? []
-
-  return updateExercise(session, exerciseId, {
+  const corrected = updateExercise(session, exerciseId, {
     sets: sets.map((current, index) => (index === setIndex ? set : current)),
   })
+
+  // La série suivante avait repris l'erreur : elle suit la correction, sauf si on l'a déjà ajustée.
+  return isCopiedToDraft(session, { exerciseId, setIndex })
+    ? { ...corrected, draft: { ...session.draft, weight: set.weight, reps: set.reps } }
+    : corrected
 }
 
 // La série effacée redevient à faire : on y retourne tout de suite.

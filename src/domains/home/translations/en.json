@@ -38,7 +38,7 @@
   },
   "volume": {
     "muscles": "muscles",
-    "description": "{{reached}} of {{total}} muscles have hit this week's goal"
+    "description": "{{reached}} of {{total}} muscles have hit this week’s goal"
   },
   "rest": {
     "title": "Rest",

@@ -20,9 +20,13 @@ export const useLeaveGuard = ({ isDirty, allowedPathPrefix }: UseLeaveGuardOptio
 
   return {
     isBlocked: blocker.state === 'blocked',
-    // À appeler juste avant de quitter l'écran volontairement, après un enregistrement
+    // À appeler juste avant de quitter l'écran volontairement, après un enregistrement. Renvoie
+    // `false` au second appui d'un double appui, qui ferait revenir deux écrans en arrière.
     release: () => {
+      const isFirstCall = !isReleased.current
       isReleased.current = true
+
+      return isFirstCall
     },
     stay: () => blocker.reset?.(),
     leave: () => blocker.proceed?.(),

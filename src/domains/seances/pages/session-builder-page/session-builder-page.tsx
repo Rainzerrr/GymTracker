@@ -33,7 +33,10 @@ export const SessionBuilderPage = () => {
   }
 
   const handleSave = () => {
-    guard.release()
+    if (!guard.release()) {
+      return
+    }
+
     builder.save()
 
     if (builder.isNew) {
@@ -73,7 +76,7 @@ export const SessionBuilderPage = () => {
     >
       <div className="session-builder-page">
         <SessionNameField name={draft.name} onChange={builder.setName} />
-        <SessionSummary draft={draft} isDirty={isDirty} />
+        <SessionSummary sessionId={sessionId} draft={draft} isDirty={isDirty} />
       </div>
       <SessionExerciseList
         exercises={draft.exercises}

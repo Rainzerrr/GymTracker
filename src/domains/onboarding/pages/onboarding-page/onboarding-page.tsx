@@ -7,7 +7,6 @@ import { OnboardingProgress } from '../../atoms/onboarding-progress'
 import { ONBOARDING_STEPS } from '../../data/onboarding-steps'
 import { useOnboardingCarousel } from '../../hooks/use-onboarding-carousel'
 import { useOnboardingStatus } from '../../hooks/use-onboarding-status'
-import { OnboardingLanguage } from '../../molecules/onboarding-language'
 import { OnboardingPanel } from '../../organisms/onboarding-panel'
 import { OnboardingStage } from '../../organisms/onboarding-stage'
 import { OnboardingStartActions } from '../../organisms/onboarding-start-actions'
@@ -69,7 +68,6 @@ export const OnboardingPage = () => {
       </header>
       <div className="onboarding-page__stage">
         <OnboardingStage step={step} direction={carousel.direction} />
-        {carousel.isFirst && <OnboardingLanguage />}
       </div>
       <div className="onboarding-page__panel">
         <OnboardingPanel title={t(`${step.id}.title`)} text={text}>

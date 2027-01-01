@@ -8,12 +8,14 @@ import type { HomeDay } from '../types/home-day'
 import { findNextTrainingDay } from '../utils/find-next-training-day'
 import { getWeekDayStatus } from '../utils/get-week-day-status'
 
+type PickedDay = { index: number; todayKey: string }
+
 // La semaine en cours : ce qui est prévu, ce qui est fait, et le jour choisi (aujourd'hui par défaut).
 export const useHomeWeek = (today: Date) => {
   const { getSession } = useSessions()
   const { getAssignment, planStartKey } = useWeekPlan()
   const { sessionLog, getEntryForDate } = useSessionLog()
-  const [pickedIndex, setPickedIndex] = useState<number | null>(null)
+  const [pickedDay, setPickedDay] = useState<PickedDay | null>(null)
   const todayKey = toLocalDateKey(today)
 
   // Un planning déjà en place mais sans date de début (données antérieures) démarre à la première
@@ -40,12 +42,14 @@ export const useHomeWeek = (today: Date) => {
   })
 
   const todayIndex = days.findIndex((day) => day.isToday)
-  const selectedDay = days[pickedIndex ?? todayIndex]
+  // Le lendemain, l'écran revient de lui-même sur aujourd'hui.
+  const isPickValid = pickedDay?.todayKey === todayKey
+  const selectedDay = days[isPickValid ? pickedDay.index : todayIndex]
 
   return {
     days,
     selectedDay,
-    selectDay: setPickedIndex,
+    selectDay: (index: number) => setPickedDay({ index, todayKey }),
     nextTrainingDay: findNextTrainingDay(days, selectedDay.index, todayIndex),
   }
 }

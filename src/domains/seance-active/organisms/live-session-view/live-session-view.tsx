@@ -25,7 +25,8 @@ export const LiveSessionView = ({ live, session }: LiveSessionViewProps) => {
   const { settings } = useAppSettings()
   const { isOutlineOpen, openOutline, closeOutline, collapse, complete, discard } =
     useLiveSessionNavigation(live, session)
-  const [sheet, setSheet] = useState<LiveSheet | null>(null)
+  const [sheet, openSheet] = useState<LiveSheet | null>(null)
+  const closeSheet = () => openSheet(null)
   useSessionWakeLock(true)
 
   const canStartRest = !settings.autoStartRest && session.lastValidatedSet !== null
@@ -34,7 +35,7 @@ export const LiveSessionView = ({ live, session }: LiveSessionViewProps) => {
     const next = live.validate()
 
     if (next && isSessionFinished(next)) {
-      setSheet({ kind: 'finish' })
+      openSheet({ kind: 'finish' })
     }
   }
 
@@ -56,8 +57,8 @@ export const LiveSessionView = ({ live, session }: LiveSessionViewProps) => {
         validate,
         complete,
         discard,
-        openSheet: setSheet,
-        closeSheet: () => setSheet(null),
+        openSheet,
+        closeSheet,
         openOutline,
       }}
     >
@@ -66,7 +67,7 @@ export const LiveSessionView = ({ live, session }: LiveSessionViewProps) => {
           <SessionHeader
             startedAt={session.startedAt}
             onCollapse={isOutlineOpen ? closeOutline : collapse}
-            onFinish={() => setSheet({ kind: 'finish' })}
+            onFinish={() => openSheet({ kind: 'finish' })}
           />
         }
       >

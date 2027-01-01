@@ -1,10 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { createLiveSession } from './create-live-session'
-import { addExercise, postponeExercise, removeExercise, replaceExercise } from './exercise-actions'
+import {
+  addExercise,
+  canPostpone,
+  postponeExercise,
+  removeExercise,
+  replaceExercise,
+} from './exercise-actions'
 import { moveGroup, toggleSuperset } from './order-actions'
 import { groupExercises } from './live-exercise'
 import { START, aSet, program, replacement } from './live-session.fixtures'
-import { validateSet } from './set-actions'
+import { buildSetSlots } from './build-set-slots'
+import { skipExercise, skipSet, validateSet } from './set-actions'
 import type { LiveSession } from '../../types/live-session'
 
 const fresh = createLiveSession(program, START)
@@ -56,6 +63,14 @@ describe('removeExercise', () => {
 })
 
 describe('ordre', () => {
+  it('ne reporte pas le dernier exercice qui reste à faire', () => {
+    const onlyGroupLeft = skipExercise(fresh)
+
+    expect(canPostpone(fresh, 'a')).toBe(true)
+    expect(canPostpone(onlyGroupLeft, 'b')).toBe(false)
+    expect(postponeExercise(onlyGroupLeft, 'b')).toBe(onlyGroupLeft)
+  })
+
   it('remet un exercice à la fin sans compter comme un changement d’ordre', () => {
     const session = postponeExercise(fresh, 'a')
 
@@ -77,6 +92,14 @@ describe('ordre', () => {
 })
 
 describe('ajout et superset', () => {
+  it('va sur l’exercice ajouté quand le courant est terminé', () => {
+    const added = { ...program.exercises[0], id: 'd' }
+    const finished = skipExercise(skipExercise(skipExercise(fresh)))
+
+    expect(addExercise(finished, added).currentExerciseId).toBe('d')
+    expect(addExercise(fresh, added).currentExerciseId).toBe('a')
+  })
+
   it('ajoute à la fin', () => {
     const session = addExercise(fresh, { ...program.exercises[0], id: 'd' })
 
@@ -87,5 +110,16 @@ describe('ajout et superset', () => {
     expect(idsOf(toggleSuperset(fresh, 'a'))).toEqual(['a+b+c'])
     expect(idsOf(toggleSuperset(fresh, 'b'))).toEqual(['a', 'b', 'c'])
     expect(idsOf(toggleSuperset(fresh, 'c'))).toEqual(['a', 'b+c'])
+  })
+})
+
+describe('buildSetSlots', () => {
+  it('barre la série passée au bout, sans décaler les numéros', () => {
+    const [exercise] = skipSet(fresh).exercises
+
+    expect(buildSetSlots(exercise, fresh.draft).map(({ status }) => status)).toEqual([
+      'current',
+      'skipped',
+    ])
   })
 })

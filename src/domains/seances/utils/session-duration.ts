@@ -4,15 +4,6 @@ import { estimateSessionMinutes } from './estimate-session-duration'
 import { parseRestSeconds } from './parse-rest-seconds'
 import { parseSetCount } from './parse-set-count'
 
-// L'historique retient le nom de la séance, pas son identifiant.
-export const findLastEntry = (sessionLog: SessionLogEntry[], sessionName: string) =>
-  sessionLog
-    .filter((entry) => entry.sessionName === sessionName)
-    .reduce<SessionLogEntry | undefined>(
-      (latest, entry) => (!latest || entry.completedAt > latest.completedAt ? entry : latest),
-      undefined,
-    )
-
 // La durée réelle de la dernière fois vaut mieux qu'une estimation.
 export const getSessionMinutes = (
   exercises: SessionExercise[],

@@ -77,6 +77,15 @@ describe('corrections', () => {
     expect(findExercise(session, 'a')?.sets).toEqual([aSet(62.5, 8), aSet(60, 10)])
   })
 
+  it('reporte la correction sur la série suivante, tant qu’on ne l’a pas ajustée', () => {
+    const validated = { ...validate(), draft: aSet(60, 10) }
+    const correct = (session: typeof validated) =>
+      correctSet(session, { exerciseId: 'a', setIndex: 0 }, aSet(62.5, 8)).draft
+
+    expect(correct(validated)).toEqual(aSet(62.5, 8))
+    expect(correct({ ...validated, draft: aSet(65, 6) })).toEqual(aSet(65, 6))
+  })
+
   it('remet à faire une série supprimée', () => {
     const session = deleteSet(validate(validate()), { exerciseId: 'a', setIndex: 1 })
 

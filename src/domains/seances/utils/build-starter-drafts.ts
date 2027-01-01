@@ -1,3 +1,4 @@
+import i18n from '@shared/i18n/i18n'
 import { DEFAULT_STARTER_REST_LABEL } from '../data/starter-programs'
 import type { StarterProgram } from '../data/starter-programs'
 import type { LibraryExercise } from '../types/library-exercise'
@@ -13,7 +14,7 @@ export const buildStarterDrafts = (
   getLibraryExercise: (id: string) => LibraryExercise | undefined,
 ): SessionDraft[] =>
   program.sessions.map((session, sessionIndex) => ({
-    name: session.name,
+    name: i18n.t(`starter.${session.id}`, { ns: 'seances' }),
     focusLabel: session.focusLabel,
     imageUrl: '',
     exercises: session.exercises.flatMap((starterExercise, exerciseIndex) => {

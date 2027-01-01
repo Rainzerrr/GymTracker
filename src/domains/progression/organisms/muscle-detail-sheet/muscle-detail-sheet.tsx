@@ -36,8 +36,14 @@ export const MuscleDetailSheet = ({ volume, onClose }: MuscleDetailSheetProps) =
         />
       </Panel>
       <div className="muscle-detail-sheet__split">
-        <StatTile value={formatSets(directSets)} label={t('volume.detail.direct')} />
-        <StatTile value={formatSets(indirectSets)} label={t('volume.detail.indirect')} />
+        <StatTile
+          value={formatSets(directSets)}
+          label={t('volume.detail.direct', { count: directSets })}
+        />
+        <StatTile
+          value={formatSets(indirectSets)}
+          label={t('volume.detail.indirect', { count: indirectSets })}
+        />
       </div>
       {hasContributions ? (
         <MuscleContributions contributions={volume.contributions} />

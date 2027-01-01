@@ -7,7 +7,7 @@ import {
   isStoredLiveSession,
   readLiveSession,
 } from './live-session-storage'
-import { computeDurationMinutes } from './session-timing'
+import { computeDurationMinutes, isCountedToLastSet, restartIfUntouched } from './session-timing'
 import type { ActiveSessionSnapshot } from '../../types/active-session-snapshot'
 
 const MINUTE = 60_000
@@ -60,6 +60,29 @@ describe('durée', () => {
 
     expect(computeDurationMinutes(session, START + 54 * MINUTE)).toBe(54)
     expect(computeDurationMinutes(session, START + 300 * MINUTE)).toBe(50)
+  })
+
+  it('suit le chrono, arrondi vers le bas', () => {
+    const session = { ...fresh, lastActivityAt: START + 50 * MINUTE }
+
+    expect(computeDurationMinutes(session, START + 54.9 * MINUTE)).toBe(54)
+  })
+
+  it('repart de zéro si la séance a été ouverte sans rien faire', () => {
+    const later = START + 360 * MINUTE
+
+    expect(restartIfUntouched(fresh, later).startedAt).toBe(later)
+    expect(restartIfUntouched(fresh, START + 15 * MINUTE)).toBe(fresh)
+  })
+
+  it('garde le départ dès qu’une série est faite', () => {
+    const [first, ...others] = fresh.exercises
+    const started = { ...fresh, exercises: [{ ...first, skippedSets: 1 }, ...others] }
+    const later = START + 360 * MINUTE
+
+    expect(restartIfUntouched(started, later)).toBe(started)
+    expect(isCountedToLastSet(started, later)).toBe(true)
+    expect(isCountedToLastSet(started, START + 5 * MINUTE)).toBe(false)
   })
 
   it('considère la séance terminée après douze heures sans activité', () => {

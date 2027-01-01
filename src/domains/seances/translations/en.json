@@ -114,5 +114,10 @@
     "restDays_other": "{{count}} rest or open days",
     "rest": "Rest",
     "free": "Open"
+  },
+  "starter": {
+    "push": "Push",
+    "pull": "Pull",
+    "legs": "Legs"
   }
 }

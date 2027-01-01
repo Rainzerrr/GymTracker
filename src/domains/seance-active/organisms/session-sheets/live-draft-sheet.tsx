@@ -4,7 +4,7 @@ import { BottomSheet } from '@shared/organisms/bottom-sheet'
 import { useLiveSessionContext } from '../../contexts/live-session-context'
 import { useExerciseDetails } from '../../hooks/use-exercise-details'
 import { formatSet } from '../../utils/format-set'
-import { countHandledSets, getCurrentExercise } from '../../utils/live-session/live-exercise'
+import { getCurrentExercise } from '../../utils/live-session/live-exercise'
 import { SetFields } from '../set-fields'
 
 // Prépare la série suivante pendant le repos, sans l'arrêter.
@@ -16,7 +16,7 @@ export const LiveDraftSheet = () => {
 
   return (
     <BottomSheet
-      title={t('set.title', { number: countHandledSets(exercise) + 1 })}
+      title={t('set.title', { number: exercise.sets.length + 1 })}
       subtitle={name}
       onClose={closeSheet}
     >

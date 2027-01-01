@@ -29,6 +29,13 @@ describe('filterExercises', () => {
     expect(results.every(({ muscleGroup }) => muscleGroup === 'dos')).toBe(true)
   })
 
+  it('ne cherche qu’en début de mot', () => {
+    const results = filterExercises(library, 'dos', 'all')
+
+    expect(results.length).toBeGreaterThan(0)
+    expect(results.some(({ muscleGroup }) => muscleGroup === 'abdos')).toBe(false)
+  })
+
   it('rend une liste vide quand rien ne correspond', () => {
     expect(filterExercises(library, 'zzz', 'all')).toEqual([])
   })

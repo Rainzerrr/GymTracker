@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { getWeekdayNames } from '@shared/utils/date/get-weekday-names'
+import { useToday } from '@shared/hooks/use-today'
 import { getWeekDays } from '@shared/utils/date/get-week-days'
 import type { DayAssignmentValue, WeekPlan } from '../types/day-assignment'
 import { useSessions } from './use-sessions'
@@ -10,7 +11,7 @@ export const useWeekPlanDraft = () => {
   const { sessions } = useSessions()
   const { getAssignment, setAssignments } = useWeekPlan()
   const [changes, setChanges] = useState<WeekPlan>({})
-  const todayIndex = getWeekDays().findIndex((day) => day.isToday)
+  const todayIndex = getWeekDays(useToday()).findIndex((day) => day.isToday)
 
   const days = getWeekdayNames().map((name, index) => {
     const value = changes[index] ?? getAssignment(index)

@@ -9,19 +9,18 @@ import { SetFields } from '../set-fields'
 
 type SetSheetProps = {
   number: number
-  exerciseName: string
   initialSet: SetLogEntry
   isBodyweight: boolean
   weightIncrement: number
   onSave: (set: SetLogEntry) => void
-  onDelete: () => void
+  // Absent pour une série pas encore ajoutée
+  onDelete?: () => void
   onClose: () => void
 }
 
 // Correction d'une série déjà faite, pendant la séance ou dans l'historique.
 export const SetSheet = ({
   number,
-  exerciseName,
   initialSet,
   isBodyweight,
   weightIncrement,
@@ -31,14 +30,12 @@ export const SetSheet = ({
 }: SetSheetProps) => {
   const { t } = useTranslation('seanceActive')
   const [set, setSet] = useState(initialSet)
+  const deleteAction = onDelete && (
+    <TextAction label={t('set.delete')} variant="danger" onClick={onDelete} />
+  )
 
   return (
-    <BottomSheet
-      title={t('set.title', { number })}
-      subtitle={exerciseName}
-      action={<TextAction label={t('set.delete')} variant="danger" onClick={onDelete} />}
-      onClose={onClose}
-    >
+    <BottomSheet title={t('set.title', { number })} action={deleteAction} onClose={onClose}>
       <SetFields
         value={set}
         isBodyweight={isBodyweight}

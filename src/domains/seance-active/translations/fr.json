@@ -5,7 +5,7 @@
   },
   "stage": {
     "position": "{{current}} sur {{total}}",
-    "options": "Options de l'exercice"
+    "options": "Options de l’exercice"
   },
   "lastTime": "{{set}} à battre",
   "firstTime": "Première fois",
@@ -35,7 +35,7 @@
     "value": "RIR {{value}}"
   },
   "validate": {
-    "set": "Valider la série {{number}}",
+    "set": "Valider la série {{number}}",
     "extra": "Valider une série de plus"
   },
   "rest": {
@@ -45,15 +45,15 @@
     "skip": "Passer",
     "start": "Lancer le repos, {{duration}}",
     "lastSet": "Série {{number}} validée",
-    "nextSet": "Ensuite, série {{number}} sur {{total}}",
+    "nextSet": "Ensuite, série {{number}} sur {{total}}",
     "nextExercise": "Ensuite, {{name}}",
     "correct": "Corriger",
     "adjust": "Ajuster"
   },
   "note": {
     "title": "Note",
-    "add": "Ajouter une note à l'exercice",
-    "edit": "Modifier la note de l'exercice",
+    "add": "Ajouter une note à l’exercice",
+    "edit": "Modifier la note de l’exercice",
     "placeholder": "Sensations, réglage de la machine, tempo…",
     "save": "Enregistrer la note"
   },
@@ -78,7 +78,7 @@
   },
   "options": {
     "replace": {
-      "title": "Remplacer l'exercice",
+      "title": "Remplacer l’exercice",
       "subtitle": "Machine prise, ou pas envie"
     },
     "postpone": {
@@ -98,8 +98,12 @@
       "subtitle": "Une de moins à faire sur cet exercice"
     },
     "skipExercise": {
-      "title": "Passer l'exercice",
+      "title": "Passer l’exercice",
       "subtitle": "Les séries déjà faites sont gardées"
+    },
+    "editNote": {
+      "title": "Modifier la note",
+      "subtitle": "Sensations, réglage de la machine"
     }
   },
   "replace": {
@@ -119,53 +123,58 @@
     "sets_other": "séries",
     "records_one": "record",
     "records_other": "records",
-    "streak": "d'affilée"
+    "streak": "d’affilée"
   },
   "finish": {
     "partial": {
-      "title": "Tu t'arrêtes là ?",
+      "title": "Tu t’arrêtes là ?",
       "text_one": "{{count}} série sur {{total}} est faite. Elle sera enregistrée et compte dans ta progression.",
       "text_other": "{{count}} séries sur {{total}} sont faites. Elles seront enregistrées et comptent dans ta progression."
     },
     "complete": {
       "title": "Séance bouclée",
-      "text_one": "Ta série est faite. Il ne reste qu'à enregistrer.",
-      "text_other": "Tes {{count}} séries sont faites. Il ne reste qu'à enregistrer."
+      "text_one": "Ta série est faite. Il ne reste qu’à enregistrer.",
+      "text_other": "Tes {{count}} séries sont faites. Il ne reste qu’à enregistrer."
     },
     "empty": {
       "title": "Tu pars déjà ?",
-      "text_one": "Aucune série n'est faite, il n'y a rien à enregistrer.",
-      "text_other": "Aucune série n'est faite, il n'y a rien à enregistrer."
+      "text_one": "Aucune série n’est faite, il n’y a rien à enregistrer.",
+      "text_other": "Aucune série n’est faite, il n’y a rien à enregistrer."
     },
     "save": "Enregistrer la séance",
     "continue": "Continuer la séance",
     "discard": "Supprimer sans enregistrer",
     "discardConfirm": "Touche encore pour tout supprimer",
-    "leave": "Quitter la séance"
+    "leave": "Quitter la séance",
+    "idle": {
+      "title": "Tu t’arrêtes là ?",
+      "text_one": "{{count}} série sur {{total}} est faite. La durée s’arrête à ta dernière série.",
+      "text_other": "{{count}} séries sur {{total}} sont faites. La durée s’arrête à ta dernière série."
+    }
   },
   "conflict": {
     "title": "{{name}} est en cours",
-    "text_zero": "Aucune série n'est encore faite.",
+    "text_zero": "Aucune série n’est encore faite.",
     "text_one": "{{count}} série déjà faite. Une seule séance peut tourner à la fois.",
     "text_other": "{{count}} séries déjà faites. Une seule séance peut tourner à la fois.",
     "resume": "Reprendre {{name}}",
-    "saveAndStart": "L'enregistrer et commencer {{name}}",
+    "saveAndStart": "L’enregistrer et commencer {{name}}",
     "start": "Commencer {{name}}"
   },
   "recap": {
     "badge": "{{name}} terminée",
     "title": {
-      "record_one": "Un record aujourd'hui",
-      "record_other": "{{count}} records aujourd'hui",
+      "record_one": "Un record aujourd’hui",
+      "record_other": "{{count}} records aujourd’hui",
       "tierUp": "Un palier de franchi",
       "default": "Belle séance",
       "duelWon": "Plus fort que la dernière fois"
     },
     "e1rm": "1RM estimé",
-    "bestReps": "reps d'affilée",
+    "bestReps": "reps d’affilée",
     "kilograms": "{{value}} kg",
     "xp": "XP",
-    "backToHome": "Retour à l'accueil"
+    "backToHome": "Retour à l’accueil"
   },
   "proposal": {
     "title": "Garder tes changements ?",
@@ -182,7 +191,9 @@
     "replacedExercises_one": "{{count}} exercice remplacé",
     "replacedExercises_other": "{{count}} exercices remplacés",
     "reordered_one": "ordre changé",
-    "reordered_other": "ordre changé"
+    "reordered_other": "ordre changé",
+    "supersets_one": "superset modifié",
+    "supersets_other": "supersets modifiés"
   },
   "log": {
     "save": "Enregistrer",
@@ -193,7 +204,7 @@
     "exerciseOptions": "Options de {{name}}",
     "editSet": "Série {{number}}, {{set}}",
     "options": {
-      "replace": "Remplacer l'exercice",
+      "replace": "Remplacer l’exercice",
       "note": "Ajouter une note",
       "remove": "Retirer de la séance"
     }

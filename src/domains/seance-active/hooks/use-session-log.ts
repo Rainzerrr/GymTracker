@@ -3,6 +3,7 @@ import { isArray } from '@shared/utils/storage/guards'
 import { resolveSessionImageUrl } from '@domains/seances/utils/default-session-image'
 import type { LibraryExercise } from '@domains/seances/types/library-exercise'
 import type { SessionLogEntry } from '../types/session-log-entry'
+import { linkEntriesToSession } from '../utils/session-entries'
 
 const STORAGE_KEY = 'seance-active/session-log'
 
@@ -51,7 +52,7 @@ export const useSessionLog = () => {
   // toucher aux séries ni à la note déjà enregistrées pour ce créneau.
   const replaceExerciseInEntry = (
     entryId: string,
-    libraryExerciseId: string,
+    exerciseIndex: number,
     exercise: LibraryExercise,
   ) => {
     setSessionLog(
@@ -59,8 +60,8 @@ export const useSessionLog = () => {
         log.id === entryId
           ? {
               ...log,
-              exercises: log.exercises.map((loggedExercise) =>
-                loggedExercise.libraryExerciseId === libraryExerciseId
+              exercises: log.exercises.map((loggedExercise, index) =>
+                index === exerciseIndex
                   ? {
                       ...loggedExercise,
                       libraryExerciseId: exercise.id,
@@ -78,8 +79,11 @@ export const useSessionLog = () => {
 
   const getEntry = (id: string) => sessionLog.find((entry) => entry.id === id)
 
+  // La plus récente, s'il y en a plusieurs le même jour.
   const getEntryForDate = (date: Date) =>
-    sessionLog.find((entry) => new Date(entry.completedAt).toDateString() === date.toDateString())
+    sessionLog.findLast(
+      (entry) => new Date(entry.completedAt).toDateString() === date.toDateString(),
+    )
 
   const updateSessionLogEntry = (id: string, patch: Partial<SessionLogEntry>) => {
     setSessionLog(storedSessionLog.map((log) => (log.id === id ? { ...log, ...patch } : log)))
@@ -88,8 +92,12 @@ export const useSessionLog = () => {
   const addSessionLogForDate = (date: Date, entry: Omit<SessionLogEntry, 'id' | 'completedAt'>) =>
     logSession({ id: createId(), completedAt: date.toISOString(), ...entry })
 
+  const linkEntries = (session: { id: string; name: string }) =>
+    setSessionLog(linkEntriesToSession(storedSessionLog, session))
+
   return {
     sessionLog,
+    linkEntries,
     logSession,
     removeSessionLogEntry,
     replaceExerciseInEntry,

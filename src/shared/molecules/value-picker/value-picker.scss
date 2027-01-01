@@ -63,6 +63,15 @@
   text-align: center;
 }
 
+// « 122,75 » : six caractères ne tiennent pas en grand.
+.value-picker__track--long .value-picker__value {
+  font-size: $font-size-xl;
+}
+
+.value-picker__track--long .value-picker__neighbour {
+  font-size: $font-size-xs;
+}
+
 @media (height <= 740px) {
   .value-picker__value {
     height: 3.125rem;

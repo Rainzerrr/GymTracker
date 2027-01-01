@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { SPLASH_EXIT_DELAY_MS, SPLASH_FINISH_DELAY_MS } from '@shared/constants/splash'
 import './app-splash.scss'
 
@@ -7,6 +8,7 @@ type AppSplashProps = {
 }
 
 export const AppSplash = ({ onFinish }: AppSplashProps) => {
+  const { t } = useTranslation('common')
   const [isExiting, setIsExiting] = useState(false)
 
   useEffect(() => {
@@ -56,8 +58,8 @@ export const AppSplash = ({ onFinish }: AppSplashProps) => {
           rx="20"
         />
       </svg>
-      <p className="app-splash__wordmark">GymTracker</p>
-      <p className="app-splash__tagline">Charge. Progresse. Répète.</p>
+      <p className="app-splash__wordmark">{t('app.name')}</p>
+      <p className="app-splash__tagline">{t('app.tagline')}</p>
       <div className="app-splash__progress">
         <span className="app-splash__progress-fill" />
       </div>

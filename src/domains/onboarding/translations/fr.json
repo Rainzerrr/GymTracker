@@ -5,15 +5,14 @@
   },
   "controls": {
     "next": "Suivant",
-    "skip": "Passer",
-    "otherLanguage": "English"
+    "skip": "Passer"
   },
   "intro": {
     "title": "Charge.\nProgresse.\nRépète.",
     "text": "Suis chaque série et regarde ta force grimper, séance après séance.",
     "floats": {
       "rank": { "value": "Or II", "label": "Squat" },
-      "streak": { "value": "12", "label": "d'affilée" }
+      "streak": { "value": "12", "label": "d’affilée" }
     }
   },
   "ranks": {
@@ -27,19 +26,19 @@
   },
   "target": {
     "title": "Ta charge, déjà calculée.",
-    "text": "D'abord plus de reps, puis plus de poids. L'objectif part de ta dernière séance.",
+    "text": "D’abord plus de reps, puis plus de poids. L’objectif part de ta dernière séance.",
     "floats": {
       "last": { "value": "75 kg × 10", "label": "La dernière fois" },
-      "goal": { "value": "80 kg × 6", "label": "Aujourd'hui" }
+      "goal": { "value": "80 kg × 6", "label": "Aujourd’hui" }
     }
   },
   "level": {
     "title": "Chaque séance compte.",
-    "text": "Gagne de l'XP, passe de Débutant à Légende et enchaîne les séances sans casser le rythme.",
+    "text": "Gagne de l’XP, passe de Débutant à Légende et enchaîne les séances sans casser le rythme.",
     "floats": {
       "level": { "value": "Vétéran", "label": "Niveau 7" },
       "xp": { "value": "120 XP", "label": "Cette séance" },
-      "streak": { "value": "12", "label": "séances d'affilée" }
+      "streak": { "value": "12", "label": "séances d’affilée" }
     }
   },
   "volume": {
@@ -68,7 +67,7 @@
     "installStarter": "Utiliser ce programme",
     "createSession": "Créer ma séance",
     "later": "Plus tard",
-    "go": "C'est parti",
+    "go": "C’est parti",
     "seeRanks": "Voir mes rangs"
   }
 }

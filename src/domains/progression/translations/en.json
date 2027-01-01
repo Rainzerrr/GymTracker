@@ -59,7 +59,7 @@
     "correct": "Edit all sets",
     "delete": {
       "trigger": "Delete this workout",
-      "warning": "This workout will no longer count toward your history, charts and ranks. This can't be undone.",
+      "warning": "This workout will no longer count toward your history, charts and ranks. This can’t be undone.",
       "cancel": "Cancel"
     }
   },
@@ -149,8 +149,10 @@
       "target_one": "of {{count}} set",
       "target_other": "of {{count}} sets",
       "progressLabel": "Share of your target reached",
-      "direct": "direct sets",
-      "indirect": "indirect sets",
+      "direct_one": "direct set",
+      "direct_other": "direct sets",
+      "indirect_one": "indirect set",
+      "indirect_other": "indirect sets",
       "exercises": "Exercises that trained this muscle",
       "directSets_one": "{{count}} direct set",
       "directSets_other": "{{count}} direct sets",

@@ -4,6 +4,7 @@ import { usePostureRoutine } from '@domains/home/hooks/use-posture-routine'
 import { useVolumeTargets } from '@domains/progression/hooks/use-volume-targets'
 import { BackHeader } from '@shared/molecules/back-header'
 import { PageTemplate } from '@shared/templates/page-template'
+import { useToday } from '@shared/hooks/use-today'
 import { toLocalDateKey } from '@shared/utils/date/to-local-date-key'
 import { useAppSettings } from '../../hooks/use-app-settings'
 import { useResetAllData } from '../../hooks/use-reset-all-data'
@@ -19,7 +20,7 @@ export const SettingsPage = () => {
   const navigate = useNavigate()
   const { settings, updateSettings } = useAppSettings()
   const volume = useVolumeTargets()
-  const posture = usePostureRoutine(toLocalDateKey(new Date()))
+  const posture = usePostureRoutine(toLocalDateKey(useToday()))
   const { resetAllData } = useResetAllData()
 
   return (
