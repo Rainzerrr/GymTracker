@@ -1,11 +1,13 @@
 import { useSessions } from '@domains/seances/hooks/use-sessions'
 import { useWeekPlan } from '@domains/seances/hooks/use-week-plan'
+import { useToday } from '@shared/hooks/use-today'
 import { computeSessionStreak } from '@shared/utils/date/compute-session-streak'
 import type { DayKind } from '@shared/utils/date/compute-session-streak'
 import { useSessionLog } from './use-session-log'
 
 // Streak de séances en tenant compte du planning : voir `computeSessionStreak`.
 export const useSessionStreak = (): number => {
+  const today = useToday()
   const { sessionLog } = useSessionLog()
   const { sessions } = useSessions()
   const { getAssignment, planStartKey } = useWeekPlan()
@@ -26,5 +28,6 @@ export const useSessionStreak = (): number => {
     completedAtDates: sessionLog.map((entry) => entry.completedAt),
     getDayKind,
     programStartKey: planStartKey,
+    today,
   })
 }

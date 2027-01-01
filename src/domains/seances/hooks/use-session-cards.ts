@@ -1,4 +1,5 @@
 import { useSessionLog } from '@domains/seance-active/hooks/use-session-log'
+import { useToday } from '@shared/hooks/use-today'
 import { toLocalDateKey } from '@shared/utils/date/to-local-date-key'
 import { getWeekDays } from '@shared/utils/date/get-week-days'
 import type { WorkoutSession } from '../types/workout-session'
@@ -11,7 +12,7 @@ import { useWeekPlan } from './use-week-plan'
 export const useSessionCards = (sessions: WorkoutSession[]) => {
   const { getAssignment } = useWeekPlan()
   const { sessionLog } = useSessionLog()
-  const now = new Date()
+  const now = useToday()
   const todayIndex = getWeekDays(now).findIndex((day) => day.isToday)
   const todaySessionId = getAssignment(todayIndex)
   const isTodayDone = sessionLog.some(
