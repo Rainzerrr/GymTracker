@@ -1,73 +1,49 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { Button } from '@shared/atoms/button'
-import { PageTemplate } from '@shared/templates/page-template'
-import { formatRelativeDays } from '@shared/utils/date/format-relative-days'
-import { useSessionLog } from '@domains/seance-active/hooks/use-session-log'
+import { IconButton } from '@shared/atoms/icon-button'
+import { ScreenTitle } from '@shared/molecules/screen-title'
+import { useSessionCards } from '../../hooks/use-session-cards'
 import { useSessions } from '../../hooks/use-sessions'
 import { useStarterProgram } from '../../hooks/use-starter-program'
-import { SessionList, SessionListHeader } from '../../organisms/session-list'
+import { SessionCard } from '../../molecules/session-card'
+import { SessionListEmpty } from '../../molecules/session-list-empty'
+import { SessionOrganizer } from './session-organizer'
+import './seances-page.scss'
 
 export const SeancesPage = () => {
   const navigate = useNavigate()
   const { t } = useTranslation('seances')
-  const { sessions, removeSession, duplicateSession } = useSessions()
+  const { sessions } = useSessions()
   const { installStarterProgram } = useStarterProgram()
-  const { sessionLog } = useSessionLog()
-  const [editMode, setEditMode] = useState(false)
-
-  const listItems = sessions.map((session) => {
-    const baseSubtitle = session.focusLabel
-      ? t('list.itemSubtitleWithFocus', {
-          focus: session.focusLabel,
-          count: session.exercises.length,
-        })
-      : t('list.itemSubtitle', { count: session.exercises.length })
-    const lastDoneAt = sessionLog
-      .filter((entry) => entry.sessionName === session.name)
-      .reduce<string | undefined>(
-        (latest, entry) => (!latest || entry.completedAt > latest ? entry.completedAt : latest),
-        undefined,
-      )
-    const subtitle = lastDoneAt
-      ? `${baseSubtitle} · ${t('list.lastDone', { when: formatRelativeDays(new Date(lastDoneAt)) })}`
-      : baseSubtitle
-
-    return { id: session.id, name: session.name, subtitle, imageUrl: session.imageUrl }
-  })
+  const [isOrganizerOpen, setIsOrganizerOpen] = useState(false)
+  const cards = useSessionCards(sessions)
+  const openSession = (id: string) => void navigate(`/seances/${id}`)
 
   return (
-    <PageTemplate
-      header={
-        <SessionListHeader
-          sessionCount={sessions.length}
-          editMode={editMode}
-          onToggleEditMode={() => setEditMode((value) => !value)}
+    <div className="seances-page">
+      <header className="seances-page__header">
+        <ScreenTitle title={t('list.title')} />
+        <IconButton icon="plus" label={t('list.add')} onClick={() => setIsOrganizerOpen(true)} />
+      </header>
+      {cards.length === 0 && (
+        <SessionListEmpty
+          onInstallStarter={installStarterProgram}
+          onCreate={() => openSession('nouvelle')}
         />
-      }
-    >
-      <SessionList
-        sessions={listItems}
-        editMode={editMode}
-        onSelect={(id) => navigate(`/seances/${id}`)}
-        onDelete={removeSession}
-        onDuplicate={(id) => {
-          const source = sessions.find((session) => session.id === id)
-
-          if (source) {
-            duplicateSession(id, t('list.copyName', { name: source.name }))
-          }
-        }}
-        onCreate={() => navigate('/seances/nouvelle')}
-        onInstallStarter={installStarterProgram}
-      />
-      <Button
-        label={t('list.planWeek')}
-        variant="surface"
-        fullWidth
-        onClick={() => navigate('/seances/planning')}
-      />
-    </PageTemplate>
+      )}
+      <ul className="seances-page__list">
+        {cards.map(({ id, ...card }) => (
+          <li key={id}>
+            <SessionCard
+              {...card}
+              onOpen={() => openSession(id)}
+              onStart={() => void navigate(`/seance-active/${id}`)}
+            />
+          </li>
+        ))}
+      </ul>
+      {isOrganizerOpen && <SessionOrganizer onClose={() => setIsOrganizerOpen(false)} />}
+    </div>
   )
 }
