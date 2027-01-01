@@ -1,0 +1,29 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.exercise-placement {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  min-width: 0;
+  border: 0;
+}
+
+.exercise-placement__header {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 $spacing-3xs;
+  font-size: $font-size-md;
+}
+
+.exercise-placement__label {
+  font-weight: $font-weight-semibold;
+}
+
+.exercise-placement__hint {
+  color: $color-text-muted;
+}
+
+.exercise-placement__moves {
+  display: flex;
+  gap: $spacing-xs;
+}

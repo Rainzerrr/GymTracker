@@ -1,0 +1,21 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.exercise-config-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6875rem;
+}
+
+.exercise-config-fields__reps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6875rem;
+}
+
+.exercise-config-fields__max {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 $spacing-3xs;
+  color: $color-text-muted;
+}

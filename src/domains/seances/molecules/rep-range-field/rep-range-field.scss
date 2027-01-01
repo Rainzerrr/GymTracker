@@ -1,0 +1,28 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.rep-range-field__header {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 $spacing-3xs;
+  font-size: $font-size-md;
+}
+
+.rep-range-field__label {
+  font-weight: $font-weight-semibold;
+}
+
+.rep-range-field__hint {
+  color: $color-text-muted;
+}
+
+.rep-range-field__bounds {
+  display: flex;
+  gap: $spacing-xs;
+  margin-top: 0.6875rem;
+}
+
+.rep-range-field__bound {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+}
