@@ -19,9 +19,6 @@
     "progress": "Progression",
     "profile": "Profil"
   },
-  "comingSoon": {
-    "message": "Bientôt disponible"
-  },
   "errors": {
     "backHome": "Retour à l'accueil",
     "notFoundTitle": "Page introuvable",

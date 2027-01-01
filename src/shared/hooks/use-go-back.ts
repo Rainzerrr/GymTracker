@@ -1,11 +1,20 @@
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 
-// Revient à l'écran d'où l'on vient. `fallback` sert quand la page a été ouverte directement
-// (lien, rechargement) : il n'y a alors aucun écran précédent dans l'app.
+const hasPreviousPage = () => {
+  const state = window.history.state as { idx?: number } | null
+
+  return (state?.idx ?? 0) > 0
+}
+
+// Revient à l'écran d'où l'on vient, ou à `fallback` quand la page a été ouverte directement.
 export const useGoBack = (fallback: string) => {
   const navigate = useNavigate()
-  const { key } = useLocation()
-  const isFirstScreen = key === 'default'
 
-  return () => (isFirstScreen ? navigate(fallback, { replace: true }) : navigate(-1))
+  return () => {
+    if (hasPreviousPage()) {
+      void navigate(-1)
+    } else {
+      void navigate(fallback, { replace: true })
+    }
+  }
 }

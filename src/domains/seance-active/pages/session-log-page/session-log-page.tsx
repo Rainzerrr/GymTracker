@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { Button } from '@shared/atoms/button'
 import { Icon } from '@shared/atoms/icon'
 import { BackHeader } from '@shared/molecules/back-header'
 import { ScreenTitle } from '@shared/molecules/screen-title'
 import { PageTemplate } from '@shared/templates/page-template'
+import { useGoBack } from '@shared/hooks/use-go-back'
 import { formatWeekdayDate } from '@shared/utils/date/format-date-label'
 import { useSessionLogEditor } from '../../hooks/use-session-log-editor'
 import { LogExerciseCard } from '../../organisms/log-exercise-card'
@@ -16,7 +17,7 @@ import './session-log-page.scss'
 export const SessionLogPage = () => {
   const { sessionId } = useParams<{ sessionId: string }>()
   const [searchParams] = useSearchParams()
-  const navigate = useNavigate()
+  const goBack = useGoBack('/')
   const { t } = useTranslation('seanceActive')
   const [sheet, setSheet] = useState<LogSheet | null>(null)
   const { name, date, isRecorded, canEdit, canSave, editor, save } = useSessionLogEditor({
@@ -29,7 +30,6 @@ export const SessionLogPage = () => {
     return <Navigate to="/" replace />
   }
 
-  const goBack = () => navigate(-1)
   const handleSave = () => {
     save()
     goBack()

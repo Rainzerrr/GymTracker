@@ -15,7 +15,7 @@ type PerformedExercisesProps = {
 
 export const PerformedExercises = ({ entry }: PerformedExercisesProps) => {
   const { t } = useTranslation('progression')
-  const { canEditSets, updateSets } = useSessionEntryEditor(entry)
+  const { updateSets } = useSessionEntryEditor(entry)
   const [sheet, setSheet] = useState<OpenSheet | null>(null)
   const exercises = getPerformedExercises(entry.exercises)
 
@@ -39,12 +39,10 @@ export const PerformedExercises = ({ entry }: PerformedExercisesProps) => {
           sets={exercise.sets}
           note={exercise.note}
           onReplace={() => setSheet({ kind: 'picker', exerciseIndex: exercise.index })}
-          onEditSet={
-            canEditSets
-              ? (setIndex) => setSheet({ kind: 'set', exerciseIndex: exercise.index, setIndex })
-              : undefined
+          onEditSet={(setIndex) =>
+            setSheet({ kind: 'set', exerciseIndex: exercise.index, setIndex })
           }
-          onAddSet={canEditSets ? () => addSet(exercise) : undefined}
+          onAddSet={() => addSet(exercise)}
         />
       ))}
       {sheet && (

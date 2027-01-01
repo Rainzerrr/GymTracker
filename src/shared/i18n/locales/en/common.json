@@ -19,9 +19,6 @@
     "progress": "Progress",
     "profile": "Profile"
   },
-  "comingSoon": {
-    "message": "Coming soon"
-  },
   "errors": {
     "backHome": "Back to home",
     "notFoundTitle": "Page not found",
