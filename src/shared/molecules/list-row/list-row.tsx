@@ -1,9 +1,11 @@
+import { Icon } from '@shared/atoms/icon'
 import type { ListRowProps } from './list-row.types'
 import './list-row.scss'
 
 export const ListRow = ({
   title,
   leading,
+  icon,
   subtitle,
   meta,
   trailing,
@@ -15,6 +17,11 @@ export const ListRow = ({
   const content = (
     <>
       {leading}
+      {icon && (
+        <span className="list-row__icon">
+          <Icon name={icon} />
+        </span>
+      )}
       <span className="list-row__text">
         <span className="list-row__title">{title}</span>
         {subtitle && <span className="list-row__subtitle">{subtitle}</span>}

@@ -1,107 +1,40 @@
-import { buildExercisePerformanceIndex } from '@domains/progression/utils/build-exercise-performance-index'
-import { computeE1rm } from '@domains/progression/utils/compute-e1rm'
-import { computeExerciseRank } from '@domains/progression/utils/compute-rank'
 import { useBodyWeight } from '@domains/profil/hooks/use-body-weight'
-import { computeSessionXp } from '@domains/progression/utils/compute-session-xp'
 import { usePlayerLevel } from '@domains/progression/hooks/use-player-level'
-import { TIERS } from '@domains/progression/types/tier'
-import type { Tier } from '@domains/progression/types/tier'
-import { getLibraryExercise } from '@domains/seances/hooks/use-exercise-library'
+import { buildExercisePerformanceIndex } from '@domains/progression/utils/build-exercise-performance-index'
+import { computeSessionXp } from '@domains/progression/utils/compute-session-xp'
 import { useLocalStorageState } from '@shared/hooks/use-local-storage-state'
+import type { SessionSummary } from '../types/session-summary'
+import { findTierUps } from '../utils/find-tier-ups'
+import { findSessionRecords } from '../utils/session-records'
 import { useSessionLog } from './use-session-log'
 import { useSessionStreak } from './use-session-streak'
-import type { SessionSummary } from '../types/session-summary'
 
-export type SessionRecapHighlightFact =
-  | { kind: 'pr'; exerciseName: string; isBodyweight: boolean; value: number }
-  | { kind: 'tierUp'; exerciseName: string; tier: Tier }
-  | { kind: 'streak'; sessions: number }
-  | { kind: 'first' }
-
-const STREAK_HIGHLIGHT_MIN_SESSIONS = 2
-
+// Ce que la dernière séance a apporté, comparé à tout ce qui la précède.
 export const useSessionRecap = () => {
-  const [summary] = useLocalStorageState<SessionSummary | null>('seance-active/last-summary', null)
-  const { sessionLog } = useSessionLog()
-  const streakSessions = useSessionStreak()
-  const { level, levelTitle, currentXp, xpToNextLevel } = usePlayerLevel()
-  const { bodyWeightKg } = useBodyWeight()
-
-  const sortedLog = [...sessionLog].sort(
-    (a, b) => new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime(),
+  const [summary, setSummary] = useLocalStorageState<SessionSummary | null>(
+    'seance-active/last-summary',
+    null,
   )
-  const lastEntry = sortedLog[0]
+  const { sessionLog } = useSessionLog()
+  const { bodyWeightKg } = useBodyWeight()
+  const { level } = usePlayerLevel()
+  const streakSessions = useSessionStreak()
 
-  if (!summary || !lastEntry) {
-    return {
-      summary,
-      xpGained: 0,
-      level,
-      levelTitle,
-      currentXp,
-      xpToNextLevel,
-      highlights: [] as SessionRecapHighlightFact[],
-    }
+  const entry = sessionLog.find(({ completedAt }) => completedAt === summary?.completedAt)
+  const exercises = entry?.exercises ?? []
+  const previousPerformances = buildExercisePerformanceIndex(
+    sessionLog.filter((session) => session.id !== entry?.id),
+  )
+  const performances = buildExercisePerformanceIndex(sessionLog)
+
+  return {
+    summary,
+    level,
+    streakSessions,
+    setCount: exercises.reduce((total, { sets }) => total + sets.length, 0),
+    xpGained: computeSessionXp(exercises),
+    records: findSessionRecords(exercises, previousPerformances),
+    tierUps: findTierUps(exercises, previousPerformances, performances, bodyWeightKg),
+    clearProposal: () => setSummary((current) => current && { ...current, proposal: null }),
   }
-
-  const xpGained = computeSessionXp(lastEntry.exercises)
-
-  const priorLog = sessionLog.filter((session) => session.id !== lastEntry.id)
-  const priorIndex = buildExercisePerformanceIndex(priorLog)
-  const fullIndex = buildExercisePerformanceIndex(sessionLog)
-
-  const highlights: SessionRecapHighlightFact[] = []
-
-  lastEntry.exercises.forEach((exercise) => {
-    const bestThisSession = Math.max(
-      ...exercise.sets.map((set) => computeE1rm(set.weight, set.reps)),
-    )
-    const prior = priorIndex.get(exercise.libraryExerciseId)
-
-    if (!prior || prior.points.length === 0) {
-      return
-    }
-
-    const isBodyweight =
-      getLibraryExercise(exercise.libraryExerciseId)?.equipment === 'Poids du corps'
-    const priorBest = Math.max(...prior.points.map((point) => point.value))
-
-    if (bestThisSession > priorBest) {
-      highlights.push({
-        kind: 'pr',
-        exerciseName: exercise.name,
-        isBodyweight,
-        value: bestThisSession,
-      })
-    }
-
-    const priorRank = computeExerciseRank(
-      exercise.libraryExerciseId,
-      prior.points.map((point) => point.bestSet),
-      bodyWeightKg,
-    )
-    const afterRank = computeExerciseRank(
-      exercise.libraryExerciseId,
-      (fullIndex.get(exercise.libraryExerciseId)?.points ?? []).map((point) => point.bestSet),
-      bodyWeightKg,
-    )
-
-    if (!priorRank || !afterRank) {
-      return
-    }
-
-    if (TIERS.indexOf(afterRank.tier) > TIERS.indexOf(priorRank.tier)) {
-      highlights.push({ kind: 'tierUp', exerciseName: exercise.name, tier: afterRank.tier })
-    }
-  })
-
-  if (streakSessions >= STREAK_HIGHLIGHT_MIN_SESSIONS) {
-    highlights.push({ kind: 'streak', sessions: streakSessions })
-  }
-
-  if (highlights.length === 0) {
-    highlights.push({ kind: 'first' })
-  }
-
-  return { summary, xpGained, level, levelTitle, currentXp, xpToNextLevel, highlights }
 }

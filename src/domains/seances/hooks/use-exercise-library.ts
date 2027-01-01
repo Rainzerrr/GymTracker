@@ -1,30 +1,24 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import exerciseLibraryData from '../data/exercise-library.json'
-import { getExerciseName } from '../utils/get-exercise-name'
 import type { LibraryExercise } from '../types/library-exercise'
-import type { MuscleGroup } from '../types/muscle-group'
+import { filterExercises } from '../utils/filter-exercises'
+import type { MuscleFilter } from '../utils/filter-exercises'
 
-const library = exerciseLibraryData as LibraryExercise[]
+export const EXERCISE_LIBRARY = exerciseLibraryData as LibraryExercise[]
 
-export const useExerciseLibrary = () => {
+export const useExerciseLibrary = (initialMuscleFilter: MuscleFilter = 'all') => {
   const [search, setSearch] = useState('')
-  const [muscleGroup, setMuscleGroup] = useState<MuscleGroup | 'all'>('all')
+  const [muscleFilter, setMuscleFilter] = useState(initialMuscleFilter)
 
-  const results = useMemo(() => {
-    const normalizedSearch = search.trim().toLowerCase()
-
-    return library.filter((exercise) => {
-      const matchesGroup = muscleGroup === 'all' || exercise.muscleGroup === muscleGroup
-      const matchesSearch =
-        normalizedSearch === '' ||
-        getExerciseName(exercise.id, exercise.name).toLowerCase().includes(normalizedSearch)
-
-      return matchesGroup && matchesSearch
-    })
-  }, [search, muscleGroup])
-
-  return { totalCount: library.length, results, search, setSearch, muscleGroup, setMuscleGroup }
+  return {
+    totalCount: EXERCISE_LIBRARY.length,
+    results: filterExercises(EXERCISE_LIBRARY, search, muscleFilter),
+    search,
+    setSearch,
+    muscleFilter,
+    setMuscleFilter,
+  }
 }
 
 export const getLibraryExercise = (id: string): LibraryExercise | undefined =>
-  library.find((exercise) => exercise.id === id)
+  EXERCISE_LIBRARY.find((exercise) => exercise.id === id)

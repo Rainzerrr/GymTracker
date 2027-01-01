@@ -6,20 +6,27 @@ import { parseRestSeconds } from '@domains/seances/utils/parse-rest-seconds'
 import { parseSetCount } from '@domains/seances/utils/parse-set-count'
 import type { SessionExercise } from '@domains/seances/types/session-exercise'
 
-export const deriveActiveExercises = (sessionExercises: SessionExercise[]) =>
-  sessionExercises.map((exercise) => {
-    const libraryExercise = getLibraryExercise(exercise.libraryExerciseId)
+export const deriveExerciseDetails = (exercise: SessionExercise) => {
+  const libraryExercise = getLibraryExercise(exercise.libraryExerciseId)
 
-    return {
-      ...exercise,
-      setCount: parseSetCount(exercise.targetLabel),
-      restSeconds: parseRestSeconds(exercise.restLabel),
-      repRange: parseRepRange(exercise.targetLabel),
-      muscleGroup: libraryExercise?.muscleGroup,
-      isBodyweight: libraryExercise ? isBodyweightEquipment(libraryExercise.equipment) : false,
-      weightIncrement: getWeightIncrement(
-        libraryExercise?.equipment ?? '',
-        libraryExercise?.muscleGroup,
-      ),
-    }
-  })
+  return {
+    libraryExerciseId: exercise.libraryExerciseId,
+    restSeconds: parseRestSeconds(exercise.restLabel),
+    repRange: parseRepRange(exercise.targetLabel),
+    muscleGroup: libraryExercise?.muscleGroup,
+    isBodyweight: libraryExercise ? isBodyweightEquipment(libraryExercise.equipment) : false,
+    weightIncrement: getWeightIncrement(
+      libraryExercise?.equipment ?? '',
+      libraryExercise?.muscleGroup,
+    ),
+  }
+}
+
+export type ExerciseDetails = ReturnType<typeof deriveExerciseDetails>
+
+export const deriveActiveExercises = (sessionExercises: SessionExercise[]) =>
+  sessionExercises.map((exercise) => ({
+    ...exercise,
+    ...deriveExerciseDetails(exercise),
+    setCount: parseSetCount(exercise.targetLabel),
+  }))

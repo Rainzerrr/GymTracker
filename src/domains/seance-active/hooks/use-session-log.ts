@@ -76,34 +76,26 @@ export const useSessionLog = () => {
     )
   }
 
+  const getEntry = (id: string) => sessionLog.find((entry) => entry.id === id)
+
   const getEntryForDate = (date: Date) =>
     sessionLog.find((entry) => new Date(entry.completedAt).toDateString() === date.toDateString())
 
-  const upsertSessionLogForDate = (
-    date: Date,
-    entry: Omit<SessionLogEntry, 'id' | 'completedAt'>,
-  ) => {
-    const existing = getEntryForDate(date)
-
-    if (existing) {
-      setSessionLog(
-        storedSessionLog.map((log) => (log.id === existing.id ? { ...log, ...entry } : log)),
-      )
-      return
-    }
-
-    setSessionLog([
-      ...storedSessionLog,
-      { id: createId(), completedAt: date.toISOString(), ...entry },
-    ])
+  const updateSessionLogEntry = (id: string, patch: Partial<SessionLogEntry>) => {
+    setSessionLog(storedSessionLog.map((log) => (log.id === id ? { ...log, ...patch } : log)))
   }
+
+  const addSessionLogForDate = (date: Date, entry: Omit<SessionLogEntry, 'id' | 'completedAt'>) =>
+    logSession({ id: createId(), completedAt: date.toISOString(), ...entry })
 
   return {
     sessionLog,
     logSession,
     removeSessionLogEntry,
     replaceExerciseInEntry,
+    getEntry,
     getEntryForDate,
-    upsertSessionLogForDate,
+    addSessionLogForDate,
+    updateSessionLogEntry,
   }
 }

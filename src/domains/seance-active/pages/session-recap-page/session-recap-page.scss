@@ -1,16 +1,6 @@
 @use 'shared/styles/abstracts/variables' as *;
 
-.session-recap-page {
+.session-recap-page__stats {
   display: flex;
-  flex-direction: column;
-  min-height: 100%;
-  background-color: $color-background;
-  color: $color-text;
-}
-
-.session-recap-page__content {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-lg;
-  padding: $spacing-xl $spacing-lg $spacing-xl;
+  gap: $spacing-xs;
 }

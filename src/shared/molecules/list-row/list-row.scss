@@ -29,6 +29,11 @@
   text-align: left;
 }
 
+.list-row__icon {
+  display: grid;
+  padding: 0 $spacing-3xs 0 $spacing-sm;
+}
+
 .list-row__text {
   display: flex;
   flex: 1;

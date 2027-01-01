@@ -1,111 +1,53 @@
-import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import { Button } from '@shared/atoms/button'
-import { SectionLabel } from '@shared/atoms/section-label'
+import { Panel } from '@shared/atoms/panel'
+import { Tag } from '@shared/atoms/tag'
+import { ScreenTitle } from '@shared/molecules/screen-title'
+import { StatTile } from '@shared/molecules/stat-tile'
+import { PageTemplate } from '@shared/templates/page-template'
 import { useSessionRecap } from '../../hooks/use-session-recap'
-import { SessionHighlights } from '../../organisms/session-highlights'
-import type { SessionHighlight } from '../../organisms/session-highlights'
-import { SessionSummaryHero } from '../../organisms/session-summary-hero'
-import { XpProgress } from '../../organisms/xp-progress'
+import { ProgramProposalCard } from '../../organisms/program-proposal'
+import { RecapHero } from '../../organisms/recap-hero'
+import { formatRecapTitle } from '../../utils/format-recap-title'
 import './session-recap-page.scss'
-
-const PR_XP_BONUS = 30
-const TIER_UP_XP_BONUS = 50
 
 export const SessionRecapPage = () => {
   const navigate = useNavigate()
   const { t } = useTranslation('seanceActive')
-  const { t: tProgression } = useTranslation('progression')
-  const { summary, xpGained, level, levelTitle, currentXp, xpToNextLevel, highlights } =
+  const { summary, setCount, streakSessions, xpGained, records, tierUps, clearProposal } =
     useSessionRecap()
 
-  useEffect(() => {
-    if (!summary) {
-      navigate('/', { replace: true })
-    }
-  }, [summary, navigate])
-
   if (!summary) {
-    return null
+    return <Navigate to="/" replace />
   }
 
-  const metaLabel = t('recap.meta', { duration: summary.durationMinutes })
-
-  const translatedHighlights: SessionHighlight[] = highlights.map((highlight, index) => {
-    if (highlight.kind === 'pr') {
-      return {
-        id: `pr-${index}`,
-        icon: 'star',
-        title: t('recap.highlights.prTitle'),
-        subtitle: highlight.isBodyweight
-          ? t('recap.highlights.prSubtitleBodyweight', {
-              name: highlight.exerciseName,
-              value: Math.round(highlight.value),
-            })
-          : t('recap.highlights.prSubtitleWeighted', {
-              name: highlight.exerciseName,
-              value: Math.round(highlight.value * 10) / 10,
-            }),
-        xpValue: PR_XP_BONUS,
-      }
-    }
-
-    if (highlight.kind === 'tierUp') {
-      return {
-        id: `tier-${index}`,
-        icon: 'up',
-        title: t('recap.highlights.tierUpTitle'),
-        subtitle: t('recap.highlights.tierUpSubtitle', {
-          name: highlight.exerciseName,
-          tier: tProgression(`tiers.${highlight.tier}`),
-        }),
-        xpValue: TIER_UP_XP_BONUS,
-      }
-    }
-
-    if (highlight.kind === 'streak') {
-      return {
-        id: 'streak',
-        icon: 'streak',
-        title: t('recap.highlights.streakTitle'),
-        subtitle: t('recap.highlights.streakSubtitle', { count: highlight.sessions }),
-      }
-    }
-
-    return {
-      id: 'first',
-      icon: 'star',
-      title: t('recap.highlights.firstTitle'),
-      subtitle: t('recap.highlights.firstSubtitle'),
-    }
-  })
-
   return (
-    <div className="session-recap-page">
-      <SessionSummaryHero
-        title={summary.title}
+    <PageTemplate header={<Tag icon="check" label={t('recap.badge', { name: summary.title })} />}>
+      <ScreenTitle title={formatRecapTitle(t, records.length, tierUps.length)} size="lg" />
+      <RecapHero
         imageUrl={summary.imageUrl}
-        metaLabel={metaLabel}
-        onClose={() => navigate('/')}
+        record={records[0]}
+        tierUp={tierUps[0]}
+        xpGained={xpGained}
       />
-      <div className="session-recap-page__content">
-        <XpProgress
-          xpGained={xpGained}
-          level={level}
-          levelTitle={levelTitle}
-          currentXp={currentXp}
-          xpToNextLevel={xpToNextLevel}
-        />
-        <SectionLabel label={t('recap.sectionLabel')} />
-        <SessionHighlights highlights={translatedHighlights} />
+      <Panel>
+        <div className="session-recap-page__stats">
+          <StatTile value={String(summary.durationMinutes)} label={t('stats.minutes')} />
+          <StatTile value={String(setCount)} label={t('stats.sets', { count: setCount })} />
+          <StatTile value={String(streakSessions)} label={t('stats.streak')} />
+        </div>
+        {summary.proposal && (
+          <ProgramProposalCard proposal={summary.proposal} onAnswered={clearProposal} />
+        )}
         <Button
           label={t('recap.backToHome')}
           variant="accent"
+          size="lg"
           fullWidth
           onClick={() => navigate('/')}
         />
-      </div>
-    </div>
+      </Panel>
+    </PageTemplate>
   )
 }

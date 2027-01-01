@@ -1,36 +1,26 @@
 import { useTranslation } from 'react-i18next'
+import { Button } from '@shared/atoms/button'
+import { IconButton } from '@shared/atoms/icon-button'
 import { useStopwatch } from '@shared/hooks/use-stopwatch'
 import { formatDurationClock } from '@shared/utils/date/format-duration-clock'
-import type { SessionHeaderProps } from './session-header.types'
 import './session-header.scss'
 
-export const SessionHeader = ({ title, startedAt, onBack }: SessionHeaderProps) => {
-  const { t } = useTranslation('common')
-  // Le chrono tourne ici : seul ce bloc se re-rend chaque seconde.
+type SessionHeaderProps = {
+  startedAt: number
+  onCollapse: () => void
+  onFinish: () => void
+}
+
+// Le chrono tourne ici : seul ce bloc se re-rend chaque seconde.
+export const SessionHeader = ({ startedAt, onCollapse, onFinish }: SessionHeaderProps) => {
+  const { t } = useTranslation('seanceActive')
   const elapsedSeconds = useStopwatch(startedAt, true)
 
   return (
     <div className="session-header">
-      <div className="session-header__left">
-        <button
-          type="button"
-          className="session-header__back"
-          onClick={onBack}
-          aria-label={t('actions.back')}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            aria-hidden="true"
-          >
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </button>
-        <span className="session-header__title">{title}</span>
-      </div>
-      <span className="session-header__timer">{formatDurationClock(elapsedSeconds)}</span>
+      <IconButton icon="down" label={t('header.collapse')} onClick={onCollapse} />
+      <time className="session-header__clock">{formatDurationClock(elapsedSeconds)}</time>
+      <Button label={t('header.finish')} variant="surface" onClick={onFinish} />
     </div>
   )
 }

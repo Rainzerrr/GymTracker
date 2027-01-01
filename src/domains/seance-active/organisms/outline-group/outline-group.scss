@@ -1,0 +1,33 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.outline-group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  padding: 0 $spacing-2xs $spacing-2xs;
+  border-radius: $radius-2xl;
+  background-color: $color-accent-soft;
+}
+
+.outline-group__header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  padding-left: $spacing-sm;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+// Seule la poignée capte le glissement : le reste de la ligne laisse défiler la page.
+.outline-group__handle {
+  display: grid;
+  place-items: center;
+  width: $tap-target-min;
+  height: $tap-target-min;
+  color: $color-text-muted;
+  touch-action: none;
+}
+
+.outline-group__header .outline-group__handle {
+  margin-left: auto;
+}

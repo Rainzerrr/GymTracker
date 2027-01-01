@@ -74,6 +74,10 @@
   padding: $spacing-3xs $spacing-md calc(#{$spacing-lg} + env(safe-area-inset-bottom));
 }
 
+.bottom-sheet__body > * {
+  flex-shrink: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .bottom-sheet__backdrop {
     animation: bottom-sheet-fade $duration-medium ease;

@@ -5,8 +5,9 @@ import type { SessionExercise } from '@domains/seances/types/session-exercise'
 import type { EditableExercise } from '../types/editable-exercise'
 import type { ExerciseLogEntry } from '../types/exercise-log-entry'
 import type { SetLogEntry } from '../types/set-log-entry'
+import type { SetPrefill } from './set-prefill'
 
-const EMPTY_SET: SetLogEntry = { weight: 0, reps: 0, rir: null }
+export type PreviousPerformance = { lastSets: SetLogEntry[]; prefill: SetPrefill }
 
 const isBodyweightExercise = (libraryExerciseId: string) =>
   isBodyweightEquipment(getLibraryExercise(libraryExerciseId)?.equipment ?? '')
@@ -16,13 +17,26 @@ const fromLog = (exercise: ExerciseLogEntry): EditableExercise => ({
   isBodyweight: isBodyweightExercise(exercise.libraryExerciseId),
 })
 
-const fromProgram = (exercise: SessionExercise): EditableExercise => ({
+// Séance oubliée : on part de la dernière fois, il ne reste qu'à corriger les écarts.
+const prefillSets = (exercise: SessionExercise, { lastSets, prefill }: PreviousPerformance) => {
+  const fallback: SetLogEntry = lastSets[lastSets.length - 1] ?? { ...prefill, rir: null }
+
+  return Array.from(
+    { length: parseSetCount(exercise.targetLabel) },
+    (_unused, index) => lastSets[index] ?? fallback,
+  )
+}
+
+const fromProgram = (
+  exercise: SessionExercise,
+  previous: PreviousPerformance,
+): EditableExercise => ({
   libraryExerciseId: exercise.libraryExerciseId,
   name: exercise.name,
   thumbnailUrl: exercise.thumbnailUrl,
   muscleGroup: getLibraryExercise(exercise.libraryExerciseId)?.muscleGroup,
   isBodyweight: isBodyweightExercise(exercise.libraryExerciseId),
-  sets: Array.from({ length: parseSetCount(exercise.targetLabel) }, () => EMPTY_SET),
+  sets: prefillSets(exercise, previous),
 })
 
 // Une séance déjà enregistrée s'édite telle qu'elle a été faite (séries en plus, exercices
@@ -30,5 +44,8 @@ const fromProgram = (exercise: SessionExercise): EditableExercise => ({
 export const buildEditableExercises = (
   programExercises: SessionExercise[],
   loggedExercises: ExerciseLogEntry[] | undefined,
+  previousFor: (exercise: SessionExercise) => PreviousPerformance,
 ): EditableExercise[] =>
-  loggedExercises ? loggedExercises.map(fromLog) : programExercises.map(fromProgram)
+  loggedExercises
+    ? loggedExercises.map(fromLog)
+    : programExercises.map((exercise) => fromProgram(exercise, previousFor(exercise)))

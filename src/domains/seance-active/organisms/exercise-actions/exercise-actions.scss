@@ -1,0 +1,12 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.exercise-actions__name {
+  padding: 0 $spacing-3xs;
+  font-size: $font-size-lg;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.exercise-actions__tiles {
+  display: flex;
+  gap: $spacing-2xs;
+}

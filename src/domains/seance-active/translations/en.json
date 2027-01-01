@@ -1,1 +1,212 @@
-{}
+{
+  "header": {
+    "collapse": "Minimize workout",
+    "finish": "Finish"
+  },
+  "stage": {
+    "position": "{{current}} of {{total}}",
+    "options": "Exercise options"
+  },
+  "lastTime": "{{set}} last time",
+  "firstTime": "First time",
+  "set": {
+    "title": "Set {{number}}",
+    "reps_one": "{{count}} rep",
+    "reps_other": "{{count}} reps",
+    "add": "Add a set",
+    "delete": "Delete",
+    "save": "Update",
+    "status": {
+      "done": "Set {{number}}, {{set}}, tap to edit",
+      "current": "Set {{number}}, current",
+      "todo": "Set {{number}}, upcoming",
+      "skipped": "Set {{number}}, skipped, tap to bring it back"
+    }
+  },
+  "fields": {
+    "weight": "Weight",
+    "kilograms": "kg",
+    "reps": "Reps"
+  },
+  "rir": {
+    "label": "RIR",
+    "hint": "reps in reserve",
+    "failure": "Failure",
+    "value": "RIR {{value}}"
+  },
+  "validate": {
+    "set": "Log set {{number}}",
+    "extra": "Log an extra set"
+  },
+  "rest": {
+    "title": "Rest",
+    "less": "−{{seconds}} s",
+    "more": "+{{seconds}} s",
+    "skip": "Skip",
+    "start": "Start rest, {{duration}}",
+    "lastSet": "Set {{number}} logged",
+    "nextSet": "Next, set {{number}} of {{total}}",
+    "nextExercise": "Next, {{name}}",
+    "correct": "Edit",
+    "adjust": "Adjust"
+  },
+  "note": {
+    "title": "Note",
+    "add": "Add a note to this exercise",
+    "edit": "Edit the note for this exercise",
+    "placeholder": "How it felt, machine settings, tempo…",
+    "save": "Save note"
+  },
+  "outline": {
+    "title": "Your workout",
+    "progress_one": "{{count}} set done out of {{total}}",
+    "progress_other": "{{count}} sets done out of {{total}}",
+    "done_one": "{{count}} set done",
+    "done_other": "{{count}} sets done",
+    "started": "{{done}} of {{total}}",
+    "ongoing": "{{done}} of {{total}}, in progress",
+    "superset": "Superset",
+    "move": "Move {{name}}",
+    "addExercise": "Add an exercise"
+  },
+  "actions": {
+    "replace": "Replace",
+    "superset": "Superset",
+    "unlink": "Unlink",
+    "note": "Note",
+    "remove": "Remove"
+  },
+  "options": {
+    "replace": {
+      "title": "Replace exercise",
+      "subtitle": "Machine taken, or not feeling it"
+    },
+    "postpone": {
+      "title": "Do it later",
+      "subtitle": "Moves to the end of the workout"
+    },
+    "note": {
+      "title": "Add a note",
+      "subtitle": "How it felt, machine settings"
+    },
+    "skipSet": {
+      "title": "Skip this set",
+      "subtitle": "It won't be logged"
+    },
+    "removeSet": {
+      "title": "Remove a set",
+      "subtitle": "One less to do on this exercise"
+    },
+    "skipExercise": {
+      "title": "Skip exercise",
+      "subtitle": "Sets you've done are kept"
+    }
+  },
+  "replace": {
+    "title": "Machine taken?",
+    "subtitle": "Same muscles as {{name}}",
+    "search": "Find another exercise",
+    "choose": "Replace with {{name}}",
+    "neverDone": "never done"
+  },
+  "search": {
+    "addTitle": "Add an exercise",
+    "replaceTitle": "Replace {{name}}"
+  },
+  "stats": {
+    "minutes": "min",
+    "sets_one": "set",
+    "sets_other": "sets",
+    "records_one": "record",
+    "records_other": "records",
+    "streak": "in a row"
+  },
+  "finish": {
+    "partial": {
+      "title": "Stopping here?",
+      "text_one": "{{count}} set out of {{total}} is done. It will be saved and count toward your progress.",
+      "text_other": "{{count}} sets out of {{total}} are done. They will be saved and count toward your progress."
+    },
+    "complete": {
+      "title": "Workout done",
+      "text_one": "Your set is done. All that's left is to save.",
+      "text_other": "All {{count}} sets are done. All that's left is to save."
+    },
+    "empty": {
+      "title": "Leaving already?",
+      "text_one": "No set is done yet, so there's nothing to save.",
+      "text_other": "No set is done yet, so there's nothing to save."
+    },
+    "save": "Save workout",
+    "continue": "Keep going",
+    "discard": "Delete without saving",
+    "discardConfirm": "Tap again to delete everything",
+    "leave": "Leave workout"
+  },
+  "conflict": {
+    "title": "{{name}} is in progress",
+    "text_zero": "No set done yet.",
+    "text_one": "{{count}} set already done. Only one workout can run at a time.",
+    "text_other": "{{count}} sets already done. Only one workout can run at a time.",
+    "resume": "Resume {{name}}",
+    "saveAndStart": "Save it and start {{name}}",
+    "start": "Start {{name}}"
+  },
+  "recap": {
+    "badge": "{{name}} complete",
+    "title": {
+      "record_one": "A record today",
+      "record_other": "{{count}} records today",
+      "tierUp": "You ranked up",
+      "default": "Great workout"
+    },
+    "e1rm": "Estimated 1RM",
+    "bestReps": "reps in a row",
+    "kilograms": "{{value}} kg",
+    "xp": "XP",
+    "backToHome": "Back to home"
+  },
+  "proposal": {
+    "title": "Keep your changes?",
+    "once": "Just this time",
+    "update": "Update",
+    "addedSets_one": "{{count}} set added",
+    "addedSets_other": "{{count}} sets added",
+    "removedSets_one": "{{count}} set removed",
+    "removedSets_other": "{{count}} sets removed",
+    "addedExercises_one": "{{count}} exercise added",
+    "addedExercises_other": "{{count}} exercises added",
+    "removedExercises_one": "{{count}} exercise removed",
+    "removedExercises_other": "{{count}} exercises removed",
+    "replacedExercises_one": "{{count}} exercise replaced",
+    "replacedExercises_other": "{{count}} exercises replaced",
+    "reordered_one": "new order",
+    "reordered_other": "new order"
+  },
+  "log": {
+    "save": "Save",
+    "forgotten": "Missed workout, {{date}}",
+    "recorded": "Completed workout, {{date}}",
+    "prefilled": "Filled in from last time",
+    "addExercise": "Add an exercise",
+    "exerciseOptions": "Options for {{name}}",
+    "editSet": "Set {{number}}, {{set}}",
+    "options": {
+      "replace": "Replace exercise",
+      "note": "Add a note",
+      "remove": "Remove from workout"
+    }
+  },
+  "lastSets": "Last time: {{sets}}",
+  "lastSetsReps": "Last time: {{reps}} reps",
+  "target": {
+    "repeat": "Goal: {{weight}} kg × {{reps}}",
+    "moreReps": "Goal: {{weight}} kg × {{reps}}, one more rep",
+    "moreWeight": "Goal: {{weight}} kg × {{reps}}, adding weight",
+    "consolidate": "Goal: {{weight}} kg × {{reps}}, locking in this weight"
+  },
+  "targetReps": {
+    "repeat": "Goal: {{reps}} reps",
+    "moreReps": "Goal: {{reps}} reps, one more"
+  }
+}

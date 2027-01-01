@@ -1,0 +1,15 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.note-sheet__field {
+  width: 100%;
+  padding: $spacing-md;
+  border: 0;
+  border-radius: $radius-xl;
+  background-color: $color-surface;
+  line-height: 1.4;
+  resize: none;
+}
+
+.note-sheet__field::placeholder {
+  color: $color-text-dim;
+}

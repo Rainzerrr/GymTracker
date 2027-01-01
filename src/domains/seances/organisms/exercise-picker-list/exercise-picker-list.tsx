@@ -1,75 +1,60 @@
 import { useTranslation } from 'react-i18next'
-import { ChevronIcon } from '@shared/atoms/chevron-icon'
-import { FilterPill } from '@shared/atoms/filter-pill'
-import { Thumbnail } from '@shared/atoms/thumbnail'
+import { Icon } from '@shared/atoms/icon'
 import { ListRow } from '@shared/molecules/list-row'
-import { MUSCLE_GROUPS } from '../../types/muscle-group'
+import { useExerciseLibrary } from '../../hooks/use-exercise-library'
+import { useLastSets } from '../../hooks/use-last-sets'
+import { ExercisePickerEmpty } from '../../molecules/exercise-picker-empty'
+import { ExerciseThumbnail } from '../../molecules/exercise-thumbnail'
+import { MuscleFilters } from '../../molecules/muscle-filters'
+import { SearchField } from '../../molecules/search-field'
+import { formatLastSet } from '../../utils/format-last-set'
+import { getEquipmentLabel } from '../../utils/get-equipment-label'
+import { getExerciseName } from '../../utils/get-exercise-name'
 import type { ExercisePickerListProps } from './exercise-picker-list.types'
 import './exercise-picker-list.scss'
 
+// Bibliothèque d'exercices autonome : s'utilise telle quelle dans une page ou dans une feuille.
 export const ExercisePickerList = ({
-  results,
-  totalCount,
-  search,
-  onSearchChange,
-  muscleGroup,
-  onMuscleGroupChange,
   onSelect,
+  initialMuscleGroup,
+  actionIcon = 'plus',
 }: ExercisePickerListProps) => {
   const { t } = useTranslation('seances')
+  const { totalCount, results, search, setSearch, muscleFilter, setMuscleFilter } =
+    useExerciseLibrary(initialMuscleGroup)
+  const { getLastSet } = useLastSets()
+
+  const reset = () => {
+    setSearch('')
+    setMuscleFilter('all')
+  }
 
   return (
     <div className="exercise-picker-list">
-      <div className="exercise-picker-list__search">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.8}
-          aria-hidden="true"
-        >
-          <circle cx="11" cy="11" r="7" />
-          <path d="M21 21l-4.35-4.35" />
-        </svg>
-        <input
-          type="text"
-          value={search}
-          onChange={(event) => onSearchChange(event.target.value)}
-          placeholder={t('picker.searchPlaceholder', { count: totalCount })}
-        />
-      </div>
-
-      <div className="exercise-picker-list__filters">
-        <FilterPill
-          label={t('muscleGroups.all')}
-          active={muscleGroup === 'all'}
-          onClick={() => onMuscleGroupChange('all')}
-        />
-        {MUSCLE_GROUPS.map((group) => (
-          <FilterPill
-            key={group}
-            label={t(`muscleGroups.${group}`)}
-            active={muscleGroup === group}
-            onClick={() => onMuscleGroupChange(group)}
-          />
-        ))}
-      </div>
-
-      <div className="exercise-picker-list__results">
+      <SearchField
+        value={search}
+        placeholder={t('picker.searchPlaceholder', { count: totalCount })}
+        onChange={setSearch}
+      />
+      <MuscleFilters value={muscleFilter} onChange={setMuscleFilter} />
+      {results.length === 0 && <ExercisePickerEmpty onReset={reset} />}
+      <ul className="exercise-picker-list__results">
         {results.map((exercise) => (
-          <ListRow
-            key={exercise.id}
-            leading={<Thumbnail src={exercise.thumbnailUrl} />}
-            title={exercise.name}
-            subtitle={t('picker.subtitle', {
-              muscle: t(`muscleGroups.${exercise.muscleGroup}`),
-              equipment: exercise.equipment,
-            })}
-            trailing={<ChevronIcon />}
-            onClick={() => onSelect(exercise)}
-          />
+          <li key={exercise.id}>
+            <ListRow
+              leading={<ExerciseThumbnail exerciseId={exercise.id} />}
+              title={getExerciseName(exercise.id, exercise.name)}
+              subtitle={`${getEquipmentLabel(exercise.equipment)}, ${formatLastSet(getLastSet(exercise.id))}`}
+              trailing={
+                <span className="exercise-picker-list__action">
+                  <Icon name={actionIcon} />
+                </span>
+              }
+              onClick={() => onSelect(exercise)}
+            />
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   )
 }

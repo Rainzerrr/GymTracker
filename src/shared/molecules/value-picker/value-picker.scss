@@ -62,3 +62,13 @@
   letter-spacing: $letter-spacing-heading;
   text-align: center;
 }
+
+@media (height <= 740px) {
+  .value-picker__value {
+    height: 3.125rem;
+  }
+
+  .value-picker__neighbour--near {
+    height: $tap-target-min;
+  }
+}

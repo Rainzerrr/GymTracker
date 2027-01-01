@@ -15,6 +15,8 @@ const program: SessionExercise[] = [
   },
 ]
 
+const neverDone = () => ({ lastSets: [], prefill: { weight: 20, reps: 8 } })
+
 describe('buildEditableExercises', () => {
   it('garde les séries en plus, le RIR et les exercices hors programme d’une séance faite', () => {
     const logged: ExerciseLogEntry[] = [
@@ -28,16 +30,29 @@ describe('buildEditableExercises', () => {
       },
     ]
 
-    const [exercise, ...others] = buildEditableExercises(program, logged)
+    const [exercise, ...others] = buildEditableExercises(program, logged, neverDone)
 
     expect(others).toHaveLength(0)
     expect(exercise).toMatchObject(logged[0])
   })
 
   it('part du programme pour une séance oubliée', () => {
-    const [exercise] = buildEditableExercises(program, undefined)
+    const [exercise] = buildEditableExercises(program, undefined, neverDone)
 
     expect(exercise.name).toBe('Curl barre')
-    expect(exercise.sets).toHaveLength(3)
+    expect(exercise.sets).toEqual(Array(3).fill({ weight: 20, reps: 8, rir: null }))
+  })
+
+  it('préremplit une séance oubliée avec la dernière fois', () => {
+    const lastSets = [
+      { weight: 30, reps: 10, rir: '2' as const },
+      { weight: 30, reps: 9, rir: '1' as const },
+    ]
+    const [exercise] = buildEditableExercises(program, undefined, () => ({
+      ...neverDone(),
+      lastSets,
+    }))
+
+    expect(exercise.sets).toEqual([...lastSets, lastSets[1]])
   })
 })

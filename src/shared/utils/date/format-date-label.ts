@@ -15,3 +15,7 @@ export const formatShortDateLabel = (iso: string, locale = i18n.language): strin
 
   return formatter.format(new Date(iso))
 }
+
+// « mercredi 30 décembre »
+export const formatWeekdayDate = (date: Date, locale = i18n.language): string =>
+  new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(date)
