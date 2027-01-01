@@ -1,0 +1,23 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+// Déborde jusqu'aux bords de l'écran : la pastille coupée invite à faire défiler.
+.muscle-filters {
+  position: relative;
+  display: flex;
+  gap: $spacing-2xs;
+  overflow-x: auto;
+  margin: 0 (-$spacing-md);
+  padding: $spacing-3xs $spacing-md;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.muscle-filters__item {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .muscle-filters {
+    scroll-behavior: smooth;
+  }
+}

@@ -28,5 +28,18 @@
     "Upper": "Upper body",
     "Lower": "Lower body",
     "Full Body": "Full body"
+  },
+  "picker": {
+    "headerTitle": "Add an exercise",
+    "searchPlaceholder": "Search {{count}} exercises",
+    "clearSearch": "Clear search",
+    "filtersLabel": "Filter by muscle",
+    "repCount_one": "{{count}} rep",
+    "repCount_other": "{{count}} reps",
+    "onDate": "on {{date}}",
+    "neverDone": "never done",
+    "emptyTitle": "No exercises found",
+    "emptyHint": "Try another word or another muscle.",
+    "reset": "Show all exercises"
   }
 }
