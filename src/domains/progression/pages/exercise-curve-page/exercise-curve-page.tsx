@@ -6,7 +6,7 @@ import { PROGRESSION_VIEW_PATHS } from '../../data/progression-views'
 import { useExerciseCurves } from '../../hooks/use-exercise-curves'
 import { RankBadge } from '../../blocks/rank-badge'
 import { ExerciseCurveCard } from '../../organisms/exercise-curve-card'
-import { ExerciseHero } from '../../organisms/exercise-hero'
+import { CurveHero } from '../../organisms/curve-hero'
 import { ExerciseSessions } from '../../organisms/exercise-sessions'
 import './exercise-curve-page.scss'
 
@@ -22,9 +22,9 @@ export const ExerciseCurvePage = () => {
   return (
     <main className="exercise-curve-page">
       <BackHeader onBack={goBack} />
-      <ExerciseHero exerciseId={curve.exerciseId} name={curve.name}>
+      <CurveHero exerciseId={curve.exerciseId} name={curve.name}>
         <RankBadge exerciseId={curve.exerciseId} />
-      </ExerciseHero>
+      </CurveHero>
       <Panel>
         <ExerciseCurveCard series={curve} />
         <ExerciseSessions sessions={curve.sessions} />
