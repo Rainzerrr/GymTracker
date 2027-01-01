@@ -1,15 +1,15 @@
 import type { SessionFocus } from '../types/session-focus'
 import { detectSessionFocus } from './detect-session-focus'
 
-// Stored on sessions and log entries created before images depended on the focus.
-const LEGACY_DEFAULT_SESSION_IMAGE_URL = '/images/workouts/upper-hypertrophy.jpg'
+// Photos par défaut des versions précédentes, encore présentes dans les séances enregistrées.
+const LEGACY_IMAGE_FOLDER = '/images/workouts/'
 
 const FOCUS_IMAGE_URLS: Record<SessionFocus, string> = {
-  push: '/images/workouts/push.webp',
-  pull: '/images/workouts/pull.webp',
-  upper: '/images/workouts/upper.webp',
-  lower: '/images/workouts/lower.webp',
-  'full-body': '/images/workouts/full-body.webp',
+  push: '/images/athletes/elevations-laterales-machine.webp',
+  pull: '/images/athletes/tirage-prise-serree-poulie.webp',
+  upper: '/images/athletes/curl-halteres-alterne.webp',
+  lower: '/images/athletes/leg-curl-debout-poulie.webp',
+  'full-body': '/images/athletes/shrug-halteres.webp',
 }
 
 export const DEFAULT_SESSION_IMAGE_URL = FOCUS_IMAGE_URLS['full-body']
@@ -18,7 +18,7 @@ export const resolveSessionImageUrl = (
   imageUrl: string,
   exercises: { libraryExerciseId: string }[],
 ): string => {
-  if (imageUrl && imageUrl !== LEGACY_DEFAULT_SESSION_IMAGE_URL) {
+  if (imageUrl && !imageUrl.startsWith(LEGACY_IMAGE_FOLDER)) {
     return imageUrl
   }
 
