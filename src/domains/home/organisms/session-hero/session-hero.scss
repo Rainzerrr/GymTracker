@@ -1,10 +1,5 @@
 @use 'shared/styles/abstracts/variables' as *;
 
-$athlete-max-height: 28rem;
-
-// Ce qui dépasse sous le bouton principal : il cache la coupe de la photo.
-$stage-overlap: 2.75rem;
-
 .session-hero {
   display: flex;
   flex: 1;
@@ -12,37 +7,7 @@ $stage-overlap: 2.75rem;
   padding-top: $spacing-2xs;
 }
 
-.session-hero__stage {
-  position: relative;
-  flex: 1;
-  min-height: 12rem;
-  margin: $spacing-sm 0 (-$stage-overlap);
-  overflow: hidden;
-}
-
-// Cadré du haut du crâne aux cuisses. Sur un très grand écran, la photo cesse de grandir et reste
-// posée sur le bouton.
-.session-hero__athlete {
-  position: absolute;
-  inset: max(0px, calc(100% - #{$athlete-max-height})) 0 auto;
-  height: min(128%, $athlete-max-height);
-  isolation: isolate;
-}
-
-.session-hero__bar {
-  position: absolute;
-  top: 25.9%;
-  right: $spacing-sm;
-  left: $spacing-sm;
-  z-index: -1;
-  height: 0.625rem;
-  border-radius: $radius-pill;
-  background: linear-gradient($color-text-dim, $color-text-soft 55%, $color-text-dim);
-}
-
 .session-hero__stats {
-  position: absolute;
-  inset: auto 0 calc(#{$stage-overlap} + 0.25rem);
   display: flex;
   justify-content: space-between;
 }

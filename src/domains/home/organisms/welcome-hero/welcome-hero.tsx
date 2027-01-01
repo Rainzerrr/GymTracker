@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { Athlete } from '@shared/atoms/athlete'
 import { Button } from '@shared/atoms/button'
 import { ActionButton } from '@shared/molecules/action-button'
+import { AthleteStage } from '@shared/molecules/athlete-stage'
 import { ScreenTitle } from '@shared/molecules/screen-title'
 import './welcome-hero.scss'
 
@@ -18,9 +18,7 @@ export const WelcomeHero = ({ onInstallStarter, onCreateSession }: WelcomeHeroPr
   return (
     <section className="welcome-hero">
       <ScreenTitle title={t('welcome.title')} subtitle={t('welcome.meta')} size="lg" />
-      <div className="welcome-hero__athlete">
-        <Athlete src={WELCOME_IMAGE_URL} />
-      </div>
+      <AthleteStage src={WELCOME_IMAGE_URL} />
       <div className="welcome-hero__actions">
         <ActionButton
           icon="calendar"
