@@ -11,7 +11,8 @@ const TREND_ENTRIES = 30
 const MIN_SPAN_KG = 2
 
 type ProfilBodyWeightProps = {
-  bodyWeightKg: number
+  // `null` tant qu'on ne s'est jamais pesé
+  bodyWeightKg: number | null
   history: BodyWeightEntry[]
   onWeigh: () => void
 }
@@ -26,7 +27,7 @@ export const ProfilBodyWeight = ({ bodyWeightKg, history, onWeigh }: ProfilBodyW
         <div>
           <h2 className="profil-body-weight__label">{t('bodyWeight.label')}</h2>
           <p className="profil-body-weight__value">
-            {formatNumber(bodyWeightKg)}
+            {bodyWeightKg === null ? '–' : formatNumber(bodyWeightKg)}
             <span className="profil-body-weight__unit"> kg</span>
           </p>
         </div>
