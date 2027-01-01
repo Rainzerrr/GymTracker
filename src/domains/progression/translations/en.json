@@ -63,12 +63,6 @@
       "cancel": "Cancel"
     }
   },
-  "setSheet": {
-    "title": "Set {{number}}",
-    "weight": "Weight",
-    "reps": "Reps",
-    "save": "Save set"
-  },
   "curves": {
     "empty": "Finish a workout to see how your exercises progress.",
     "rowMeta_one": "{{count}} workout",

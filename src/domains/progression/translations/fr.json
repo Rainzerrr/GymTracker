@@ -63,12 +63,6 @@
       "cancel": "Annuler"
     }
   },
-  "setSheet": {
-    "title": "Série {{number}}",
-    "weight": "Poids",
-    "reps": "Répétitions",
-    "save": "Corriger"
-  },
   "curves": {
     "empty": "Termine une séance pour voir la courbe de tes exercices.",
     "rowMeta_one": "{{count}} séance",

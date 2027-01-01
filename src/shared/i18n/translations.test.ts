@@ -11,11 +11,13 @@ import profilEn from '@domains/profil/translations/en.json'
 import profilFr from '@domains/profil/translations/fr.json'
 import seancesEn from '@domains/seances/translations/en.json'
 import seancesFr from '@domains/seances/translations/fr.json'
+import progressionEn from '@domains/progression/translations/en.json'
+import progressionFr from '@domains/progression/translations/fr.json'
 import commonEn from './locales/en/common.json'
 import commonFr from './locales/fr/common.json'
 
-// À compléter avec chaque domaine dès que ses textes anglais sont prêts.
 const NAMESPACES = {
+  progression: { fr: progressionFr, en: progressionEn },
   seances: { fr: seancesFr, en: seancesEn },
   profil: { fr: profilFr, en: profilEn },
   home: { fr: homeFr, en: homeEn },

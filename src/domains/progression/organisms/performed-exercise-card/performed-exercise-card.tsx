@@ -43,24 +43,18 @@ export const PerformedExerciseCard = ({
         >
           {sets.map((set, index) => (
             <li key={index}>
-              <PerformedSet
-                set={set}
-                number={index + 1}
-                onClick={onEditSet && (() => onEditSet(index))}
-              />
+              <PerformedSet set={set} number={index + 1} onClick={() => onEditSet(index)} />
             </li>
           ))}
         </ol>
-        {onAddSet && (
-          <button
-            type="button"
-            className="performed-exercise-card__add"
-            aria-label={t('sessionDetail.addSet', { name })}
-            onClick={onAddSet}
-          >
-            <Icon name="plus" size="sm" />
-          </button>
-        )}
+        <button
+          type="button"
+          className="performed-exercise-card__add"
+          aria-label={t('sessionDetail.addSet', { name })}
+          onClick={onAddSet}
+        >
+          <Icon name="plus" size="sm" />
+        </button>
       </div>
       {note && <p className="performed-exercise-card__note">{note}</p>}
     </article>
