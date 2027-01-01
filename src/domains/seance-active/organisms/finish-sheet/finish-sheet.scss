@@ -1,0 +1,6 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.finish-sheet__stats {
+  display: flex;
+  gap: $spacing-xs;
+}
