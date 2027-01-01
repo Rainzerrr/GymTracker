@@ -2,6 +2,7 @@
 
 .thumbnail {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   flex: none;
   place-items: center;
   overflow: hidden;
