@@ -1,6 +1,7 @@
 import { useSessionLog } from '@domains/seance-active/hooks/use-session-log'
 import type { SessionLogEntry } from '@domains/seance-active/types/session-log-entry'
 import type { SetLogEntry } from '@domains/seance-active/types/set-log-entry'
+import { isEntryOfSession } from '@domains/seance-active/utils/session-entries'
 import type { LibraryExercise } from '@domains/seances/types/library-exercise'
 import { useSessions } from '@domains/seances/hooks/use-sessions'
 
@@ -9,7 +10,7 @@ export const useSessionEntryEditor = (entry: SessionLogEntry) => {
   const { sessions } = useSessions()
   const { updateSessionLogEntry, replaceExerciseInEntry, removeSessionLogEntry } = useSessionLog()
 
-  const program = sessions.find(({ name }) => name === entry.sessionName)
+  const program = sessions.find((session) => isEntryOfSession(entry, session))
   // L'entrée suffit à retrouver la séance, même si son programme a été renommé ou supprimé.
   const correctionPath = `/seance-log/${program?.id ?? '-'}?entry=${entry.id}`
 

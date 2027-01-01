@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useSessions } from '@domains/seances/hooks/use-sessions'
 import type { SessionExercise } from '@domains/seances/types/session-exercise'
-import { findLastEntry, getSessionMinutes } from '@domains/seances/utils/session-duration'
+import { getSessionMinutes } from '@domains/seances/utils/session-duration'
 import { buildEditableExercises } from '../utils/build-editable-exercises'
 import { buildLoggedExercises } from '../utils/build-logged-exercises'
+import { findLastEntry } from '../utils/session-entries'
 import { useEditableExercises } from './use-editable-exercises'
 import { useExerciseHistory } from './use-exercise-history'
 import { useSessionLog } from './use-session-log'
@@ -65,12 +66,10 @@ export const useSessionLogEditor = ({ sessionId, dateIso, entryId }: LogTarget) 
 
     if (program) {
       addSessionLogForDate(date, {
+        sessionId: program.id,
         sessionName: program.name,
         imageUrl: program.imageUrl,
-        durationMinutes: getSessionMinutes(
-          program.exercises,
-          findLastEntry(sessionLog, program.name),
-        ),
+        durationMinutes: getSessionMinutes(program.exercises, findLastEntry(sessionLog, program)),
         exercises,
       })
     }

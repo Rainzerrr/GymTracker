@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSessionLog } from '@domains/seance-active/hooks/use-session-log'
 import type { SessionExercise } from '../types/session-exercise'
 import type { SessionDraft } from '../types/workout-session'
 import { readSessionDraft, writeSessionDraft } from '../utils/session-draft-storage'
@@ -15,6 +16,7 @@ const isSameDraft = (a: SessionDraft, b: SessionDraft) =>
 // Séance en cours de modification : rien n'est enregistré tant que `save` n'est pas appelé.
 export const useSessionDraft = (sessionId: string) => {
   const { sessions, getSession, createSession, updateSession } = useSessions()
+  const { linkEntries } = useSessionLog()
   const isNew = sessionId === NEW_SESSION_ID
   const savedSession = isNew ? undefined : getSession(sessionId)
   const otherSessions = sessions.filter((session) => session.id !== sessionId)
@@ -44,6 +46,7 @@ export const useSessionDraft = (sessionId: string) => {
     if (isNew) {
       createSession(named)
     } else {
+      linkEntries({ id: sessionId, name: savedDraft.name })
       updateSession(sessionId, named)
     }
 
