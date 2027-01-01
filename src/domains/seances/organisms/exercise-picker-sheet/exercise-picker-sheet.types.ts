@@ -1,7 +1,6 @@
-import type { LibraryExercise } from '../../types/library-exercise'
+import type { ExercisePickerListProps } from '../exercise-picker-list'
 
-export type ExercisePickerSheetProps = {
+export type ExercisePickerSheetProps = ExercisePickerListProps & {
   title: string
-  onSelect: (exercise: LibraryExercise) => void
   onClose: () => void
 }

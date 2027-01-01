@@ -1,12 +1,11 @@
+import type { IconName } from '@shared/atoms/icon'
 import type { LibraryExercise } from '../../types/library-exercise'
 import type { MuscleGroup } from '../../types/muscle-group'
 
 export type ExercisePickerListProps = {
-  results: LibraryExercise[]
-  totalCount: number
-  search: string
-  onSearchChange: (value: string) => void
-  muscleGroup: MuscleGroup | 'all'
-  onMuscleGroupChange: (value: MuscleGroup | 'all') => void
   onSelect: (exercise: LibraryExercise) => void
+  // Filtre déjà choisi à l'ouverture, par exemple le muscle de l'exercice à remplacer
+  initialMuscleGroup?: MuscleGroup
+  // Repère à droite de chaque ligne : « plus » pour ajouter, « swap » pour remplacer…
+  actionIcon?: IconName
 }

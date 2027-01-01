@@ -32,7 +32,15 @@
   "picker": {
     "headerTitle": "Ajouter un exercice",
     "searchPlaceholder": "Rechercher parmi {{count}} exercices",
-    "subtitle": "{{muscle}} · {{equipment}}"
+    "clearSearch": "Effacer la recherche",
+    "filtersLabel": "Filtrer par muscle",
+    "repCount_one": "{{count}} rep",
+    "repCount_other": "{{count}} reps",
+    "onDate": "le {{date}}",
+    "neverDone": "jamais fait",
+    "emptyTitle": "Aucun exercice trouvé",
+    "emptyHint": "Essaie un autre mot ou un autre muscle.",
+    "reset": "Voir tous les exercices"
   },
   "config": {
     "headerTitle": "Configurer",
@@ -67,5 +75,24 @@
     "bras": "Bras",
     "abdos": "Abdos"
   },
-  "restAmount": "repos {{duration}}"
+  "restAmount": "repos {{duration}}",
+  "equipment": {
+    "Barre": "Barre",
+    "Barre hexagonale": "Barre hexagonale",
+    "Barre de traction": "Barre de traction",
+    "Haltères": "Haltères",
+    "Kettlebell": "Kettlebell",
+    "Lest": "Lest",
+    "Machine": "Machine",
+    "Poulie": "Poulie",
+    "Poids du corps": "Poids du corps",
+    "Roulette": "Roulette"
+  },
+  "focus": {
+    "Push": "Push",
+    "Pull": "Pull",
+    "Upper": "Haut du corps",
+    "Lower": "Bas du corps",
+    "Full Body": "Corps entier"
+  }
 }
