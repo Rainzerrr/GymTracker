@@ -7,7 +7,14 @@ import './option-picker.scss'
 const LONG_LABEL_LENGTH = 6
 
 // Même geste que ValuePicker, pour une liste de choix dont les écarts ne sont pas réguliers.
-export const OptionPicker = ({ label, hint, options, value, onChange }: OptionPickerProps) => {
+export const OptionPicker = ({
+  label,
+  hint,
+  isLabelHidden = false,
+  options,
+  value,
+  onChange,
+}: OptionPickerProps) => {
   const currentIndex = options.findIndex((option) => option.value === value)
   const currentLabel = options[currentIndex]?.label ?? ''
   const swipe = useSwipeSteps((direction) => {
@@ -24,10 +31,12 @@ export const OptionPicker = ({ label, hint, options, value, onChange }: OptionPi
 
   return (
     <div className="option-picker">
-      <div className="option-picker__header">
-        <span className="option-picker__label">{label}</span>
-        {hint && <span className="option-picker__hint">{hint}</span>}
-      </div>
+      {!isLabelHidden && (
+        <div className="option-picker__header">
+          <span className="option-picker__label">{label}</span>
+          {hint && <span className="option-picker__hint">{hint}</span>}
+        </div>
+      )}
       <fieldset className="option-picker__track" aria-label={label} {...swipe}>
         <OptionPickerNeighbour option={options[currentIndex - 2]} isFar onSelect={onChange} />
         <OptionPickerNeighbour option={options[currentIndex - 1]} onSelect={onChange} />

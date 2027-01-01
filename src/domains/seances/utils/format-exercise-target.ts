@@ -29,5 +29,12 @@ export const formatRestSeconds = (totalSeconds: number): string => {
   return seconds === 0 ? `${minutes} min` : `${minutes} min ${seconds}`
 }
 
+// « 2:30 » : assez court pour tenir dans une roue de choix.
+export const formatShortRest = (totalSeconds: number): string =>
+  formatRestSeconds(totalSeconds).replace(
+    / min (\d+)/,
+    (_match, seconds) => `:${seconds.padStart(2, '0')}`,
+  )
+
 export const formatRest = (restLabel: string): string =>
   i18n.t('restAmount', { ns: 'seances', duration: formatRestSeconds(parseRestSeconds(restLabel)) })
