@@ -25,7 +25,11 @@
 }
 
 .onboarding-stage__athlete--target {
-  left: 10%;
+  inset: 15% 0 0 18%;
+}
+
+.onboarding-stage__athlete--features {
+  inset: 17% 0 0 22%;
 }
 
 .onboarding-stage__athlete--level {
