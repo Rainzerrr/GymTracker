@@ -4,6 +4,16 @@
   width: 100%;
   stroke: $color-ink;
   stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.trend-line--sm {
+  width: 3.75rem;
+  stroke-width: 2;
+}
+
+.trend-line--sm .trend-line__last {
+  fill: $color-ink;
 }
 
 .trend-line__path {

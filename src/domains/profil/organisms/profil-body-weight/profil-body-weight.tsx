@@ -1,12 +1,14 @@
 import { useTranslation } from 'react-i18next'
 import { Button } from '@shared/atoms/button'
+import { TrendLine } from '@shared/atoms/trend-line'
 import { formatNumber } from '@shared/utils/number/format-number'
-import { TrendLine } from '../../atoms/trend-line'
 import type { BodyWeightEntry } from '../../utils/body-weight-history'
 import './profil-body-weight.scss'
 
 // Un mois de pesées quotidiennes, ou plus si elles sont espacées : au-delà, la courbe se tasse.
 const TREND_ENTRIES = 30
+// 200 g de variation ne doivent pas ressembler à une chute.
+const MIN_SPAN_KG = 2
 
 type ProfilBodyWeightProps = {
   bodyWeightKg: number
@@ -30,7 +32,9 @@ export const ProfilBodyWeight = ({ bodyWeightKg, history, onWeigh }: ProfilBodyW
         </div>
         <Button label={t('bodyWeight.weigh')} variant="wash" size="sm" onClick={onWeigh} />
       </div>
-      {trend.length > 1 && <TrendLine values={trend} label={t('bodyWeight.trendLabel')} />}
+      {trend.length > 1 && (
+        <TrendLine values={trend} minSpan={MIN_SPAN_KG} label={t('bodyWeight.trendLabel')} />
+      )}
       {trend.length === 0 && <p className="profil-body-weight__hint">{t('bodyWeight.noEntry')}</p>}
     </section>
   )
