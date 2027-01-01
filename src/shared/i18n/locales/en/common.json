@@ -1,7 +1,8 @@
 {
-  "app": {
-    "name": "GymTracker",
-    "tagline": "Load. Progress. Repeat."
+  "splash": {
+    "firstWord": "Gym",
+    "secondWord": "Tracker",
+    "weight": "{{kilograms}} kg"
   },
   "actions": {
     "back": "Back",
