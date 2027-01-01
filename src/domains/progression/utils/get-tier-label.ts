@@ -1,10 +1,4 @@
+import i18n from '@shared/i18n/i18n'
 import type { Tier } from '../types/tier'
 
-const TIER_LABELS: Record<Tier, string> = {
-  bronze: 'Bronze',
-  argent: 'Argent',
-  or: 'Or',
-  platine: 'Platine',
-}
-
-export const getTierLabel = (tier: Tier): string => TIER_LABELS[tier]
+export const getTierLabel = (tier: Tier): string => i18n.t(`tiers.${tier}`, { ns: 'progression' })

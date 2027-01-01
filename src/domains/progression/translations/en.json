@@ -1,1 +1,178 @@
-{}
+{
+  "title": "Progress",
+  "views": {
+    "label": "Choose a view",
+    "sessions": "Workouts",
+    "curves": "Charts",
+    "ranks": "Ranks",
+    "volume": "Volume"
+  },
+  "subtitles": {
+    "sessions_zero": "No workouts yet",
+    "sessions_one": "{{count}} workout so far",
+    "sessions_other": "{{count}} workouts so far",
+    "curves_zero": "No exercises yet",
+    "curves_one": "{{count}} exercise tracked",
+    "curves_other": "{{count}} exercises tracked",
+    "ranks": "For life, never reset",
+    "volume": "This week, resets on Monday"
+  },
+  "xp": "+{{amount}} XP",
+  "units": {
+    "kg": "{{value}} kg",
+    "reps_one": "{{value}} rep",
+    "reps_other": "{{value}} reps",
+    "seconds": "{{value}} s"
+  },
+  "unitNames": {
+    "kg": "kg",
+    "reps_one": "rep",
+    "reps_other": "reps",
+    "seconds": "s"
+  },
+  "measure": {
+    "kg": "Estimated 1RM",
+    "reps": "Best set",
+    "seconds": "Best set"
+  },
+  "labelledMeasure": "{{label}}, {{measure}}",
+  "sessions": {
+    "empty": "Finish your first workout to start your history.",
+    "meta": "{{date}}, {{count}} min",
+    "weeksLabel": "Workouts per week",
+    "weekShort": "W{{week}}",
+    "weekDescription_zero": "Week {{week}}, no workouts",
+    "weekDescription_one": "Week {{week}}, {{count}} workout",
+    "weekDescription_other": "Week {{week}}, {{count}} workouts"
+  },
+  "sessionDetail": {
+    "factsLabel": "At a glance",
+    "duration": "{{count}} min",
+    "sets_one": "{{count}} set",
+    "sets_other": "{{count}} sets",
+    "empty": "No sets were logged for this workout.",
+    "setDescription": "Set {{number}}, {{value}}",
+    "rir": "RIR {{value}}",
+    "failure": "Failure",
+    "addSet": "Add a set to {{name}}",
+    "replace": "Replace {{name}}",
+    "correct": "Edit all sets",
+    "delete": {
+      "trigger": "Delete this workout",
+      "warning": "This workout will no longer count toward your history, charts and ranks. This can't be undone.",
+      "cancel": "Cancel"
+    }
+  },
+  "setSheet": {
+    "title": "Set {{number}}",
+    "weight": "Weight",
+    "reps": "Reps",
+    "save": "Save set"
+  },
+  "curves": {
+    "empty": "Finish a workout to see how your exercises progress.",
+    "rowMeta_one": "{{count}} workout",
+    "rowMeta_other": "{{count}} workouts",
+    "plotLabel": "Chart, workout by workout",
+    "singlePoint": "One more workout and your chart takes shape.",
+    "sessionsLabel": "All your workouts with this exercise",
+    "trend": "{{change}} in {{duration}}",
+    "steady": "Steady for {{duration}}",
+    "span": {
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "weeks_one": "{{count}} wk",
+      "weeks_other": "{{count}} wks"
+    }
+  },
+  "ranks": {
+    "empty": "Finish a workout to unlock your first ranks.",
+    "tierCount": "{{tier}}, {{count}}",
+    "ofMuscle": "{{name}} rank",
+    "remaining": "{{rank}}, {{measure}} to go",
+    "top": "{{rank}}, top rank",
+    "nextIn": "{{measure}} to {{rank}}",
+    "nextHint": "{{measure}} more to reach {{rank}}",
+    "nextMuscleHint": "Improve your exercises to reach {{rank}}",
+    "maxed": "Top rank reached",
+    "loadTwoDumbbells": "{{label}}, {{measure}} with both dumbbells",
+    "loadWithBodyweight": "{{label}}, {{measure}} including your bodyweight",
+    "progressLabel": "Progress through {{tier}}",
+    "steps": {
+      "label": "All ranks",
+      "achieved": "Passed",
+      "current": "Current, {{subLevel}} of 3",
+      "locked": "Locked",
+      "from": "From {{measure}}"
+    }
+  },
+  "volume": {
+    "sides": {
+      "front": "Front",
+      "back": "Back"
+    },
+    "onTarget_one": "muscle on target",
+    "onTarget_other": "muscles on target",
+    "setsOfTarget_one": "{{sets}} of {{count}} set",
+    "setsOfTarget_other": "{{sets}} of {{count}} sets",
+    "status": {
+      "none": "Not trained yet this week",
+      "low": "Still far from your target",
+      "medium": "On the right track",
+      "high": "Almost on target",
+      "target": "Target reached"
+    },
+    "muscles": {
+      "pectoraux": "Chest",
+      "delto_anterieur": "Front delts",
+      "delto_lateral": "Side delts",
+      "delto_posterieur": "Rear delts",
+      "trapezes": "Traps",
+      "dorsaux": "Lats",
+      "haut_dos": "Upper back",
+      "lombaires": "Lower back",
+      "biceps": "Biceps",
+      "triceps": "Triceps",
+      "avant_bras": "Forearms",
+      "abdos": "Abs",
+      "obliques": "Obliques",
+      "quadriceps": "Quads",
+      "ischios": "Hamstrings",
+      "fessiers": "Glutes",
+      "adducteurs": "Adductors",
+      "mollets": "Calves"
+    },
+    "detail": {
+      "target_one": "of {{count}} set",
+      "target_other": "of {{count}} sets",
+      "progressLabel": "Share of your target reached",
+      "direct": "direct sets",
+      "indirect": "indirect sets",
+      "exercises": "Exercises that trained this muscle",
+      "directSets_one": "{{count}} direct set",
+      "directSets_other": "{{count}} direct sets",
+      "indirectSets_one": "{{count}} indirect set",
+      "indirectSets_other": "{{count}} indirect sets",
+      "empty": "No sets for this muscle this week.",
+      "note": "A direct set targets this muscle. An indirect set works it as a helper and counts as {{weight}}."
+    }
+  },
+  "levels": {
+    "1": "Beginner",
+    "2": "Regular",
+    "3": "Motivated",
+    "4": "Disciplined",
+    "5": "Rigorous",
+    "6": "Determined",
+    "7": "Veteran",
+    "8": "Expert",
+    "9": "Elite",
+    "10": "Legend"
+  },
+  "tiers": {
+    "bronze": "Bronze",
+    "argent": "Silver",
+    "or": "Gold",
+    "platine": "Platinum"
+  }
+}
