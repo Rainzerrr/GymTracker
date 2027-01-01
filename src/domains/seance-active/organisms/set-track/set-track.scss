@@ -22,7 +22,7 @@
 .set-track__add {
   display: grid;
   place-items: center;
-  width: 2.625rem;
+  width: $tap-target-min;
   min-height: 100%;
   border: 1.5px dashed $color-border-strong;
   border-radius: 1.25rem;

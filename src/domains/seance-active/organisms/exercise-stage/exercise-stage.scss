@@ -13,7 +13,7 @@
 // La photo descend derrière le panneau de saisie, qui est en verre.
 .exercise-stage__visual {
   position: absolute;
-  top: -1.5rem;
+  top: -$spacing-xs;
   right: -0.5rem;
   bottom: -2rem;
   display: grid;
@@ -52,6 +52,10 @@
   line-height: 1.02;
   overflow-wrap: break-word;
   text-wrap: balance;
+}
+
+.exercise-stage__name--beside-photo {
+  max-width: 58%;
 }
 
 .exercise-stage__footer {

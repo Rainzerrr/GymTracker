@@ -35,7 +35,7 @@
     "value": "RIR {{value}}"
   },
   "validate": {
-    "set": "Log set {{number}}",
+    "set": "Log set {{number}}",
     "extra": "Log an extra set"
   },
   "rest": {
@@ -45,7 +45,7 @@
     "skip": "Skip",
     "start": "Start rest, {{duration}}",
     "lastSet": "Set {{number}} logged",
-    "nextSet": "Next, set {{number}} of {{total}}",
+    "nextSet": "Next, set {{number}} of {{total}}",
     "nextExercise": "Next, {{name}}",
     "correct": "Edit",
     "adjust": "Adjust"

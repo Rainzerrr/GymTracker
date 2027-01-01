@@ -35,7 +35,7 @@
     "value": "RIR {{value}}"
   },
   "validate": {
-    "set": "Valider la série {{number}}",
+    "set": "Valider la série {{number}}",
     "extra": "Valider une série de plus"
   },
   "rest": {
@@ -45,7 +45,7 @@
     "skip": "Passer",
     "start": "Lancer le repos, {{duration}}",
     "lastSet": "Série {{number}} validée",
-    "nextSet": "Ensuite, série {{number}} sur {{total}}",
+    "nextSet": "Ensuite, série {{number}} sur {{total}}",
     "nextExercise": "Ensuite, {{name}}",
     "correct": "Corriger",
     "adjust": "Ajuster"
