@@ -5,7 +5,7 @@ import { ActionButton } from '@shared/molecules/action-button'
 import { ScreenTitle } from '@shared/molecules/screen-title'
 import './welcome-hero.scss'
 
-const WELCOME_IMAGE_URL = '/images/athletes/shrug-halteres.webp'
+const WELCOME_IMAGE_URL = '/images/athletes/charge-disque.webp'
 
 type WelcomeHeroProps = {
   onInstallStarter: () => void
