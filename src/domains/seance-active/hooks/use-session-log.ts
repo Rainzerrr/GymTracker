@@ -78,8 +78,11 @@ export const useSessionLog = () => {
 
   const getEntry = (id: string) => sessionLog.find((entry) => entry.id === id)
 
+  // La plus récente, s'il y en a plusieurs le même jour.
   const getEntryForDate = (date: Date) =>
-    sessionLog.find((entry) => new Date(entry.completedAt).toDateString() === date.toDateString())
+    sessionLog.findLast(
+      (entry) => new Date(entry.completedAt).toDateString() === date.toDateString(),
+    )
 
   const updateSessionLogEntry = (id: string, patch: Partial<SessionLogEntry>) => {
     setSessionLog(storedSessionLog.map((log) => (log.id === id ? { ...log, ...patch } : log)))

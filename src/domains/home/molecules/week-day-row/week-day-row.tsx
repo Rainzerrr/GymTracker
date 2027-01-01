@@ -12,10 +12,11 @@ type WeekDayRowProps = {
 export const WeekDayRow = ({ day, onClick }: WeekDayRowProps) => {
   const { t } = useTranslation('home')
   const { session, entry, isToday, status, date } = day
-  const title = session ? (entry?.sessionName ?? session.name) : t('rest.title')
-  const imageUrl = session && (entry?.imageUrl ?? session.imageUrl)
+  const hasSession = entry !== undefined || session !== undefined
+  const title = entry?.sessionName ?? session?.name ?? t('rest.title')
+  const imageUrl = entry?.imageUrl ?? session?.imageUrl
   const weekday = formatWeekdayTitle(date)
-  const subtitle = session
+  const subtitle = hasSession
     ? t('week.day', { day: weekday, status: t(`dayStatus.${status}`) })
     : weekday
   const baseVariant = imageUrl ? 'surface' : 'ghost'
