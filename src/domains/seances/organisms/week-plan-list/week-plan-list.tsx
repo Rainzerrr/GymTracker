@@ -20,7 +20,7 @@ export const WeekPlanList = ({ days, onCycle, onSave }: WeekPlanListProps) => {
               day.isRestLike || !day.thumbnailUrl ? (
                 <span className="week-plan-list__placeholder" />
               ) : (
-                <Thumbnail src={day.thumbnailUrl} alt={day.currentLabel} />
+                <Thumbnail src={day.thumbnailUrl} />
               )
             }
             title={`${day.dayName} · ${day.currentLabel}`}

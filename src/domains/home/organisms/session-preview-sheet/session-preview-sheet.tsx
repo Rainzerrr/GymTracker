@@ -28,7 +28,7 @@ export const SessionPreviewSheet = ({
   const muscleLabels = muscleGroups.map((group) => tSessions(`muscleGroups.${group}`))
 
   return (
-    <BottomSheet title={title} eyebrow={t('preview.eyebrow')} onClose={onClose}>
+    <BottomSheet title={title} onClose={onClose}>
       <p className="session-preview-sheet__summary">{summary}</p>
       <p className="session-preview-sheet__muted">{lastDoneLabel}</p>
       {muscleLabels.length > 0 && (
@@ -43,7 +43,7 @@ export const SessionPreviewSheet = ({
       <ol className="session-preview-sheet__exercises">
         {exercises.map((exercise) => (
           <li key={exercise.id} className="session-preview-sheet__exercise">
-            <Thumbnail src={exercise.thumbnailUrl} alt={exercise.name} />
+            <Thumbnail src={exercise.thumbnailUrl} />
             <div className="session-preview-sheet__text">
               <span className="session-preview-sheet__name">{exercise.name}</span>
               <span className="session-preview-sheet__muted">

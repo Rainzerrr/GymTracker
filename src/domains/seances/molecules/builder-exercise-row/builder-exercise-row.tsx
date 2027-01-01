@@ -35,7 +35,7 @@ export const BuilderExerciseRow = ({
         <circle cx="14" cy="12" r="1.3" />
         <circle cx="14" cy="18" r="1.3" />
       </svg>
-      <Thumbnail src={thumbnailUrl} alt={name} />
+      <Thumbnail src={thumbnailUrl} />
       <div className="builder-exercise-row__body">
         <div className="builder-exercise-row__name">{name}</div>
         <input

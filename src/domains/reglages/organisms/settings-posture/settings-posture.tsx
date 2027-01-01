@@ -76,9 +76,9 @@ export const SettingsPosture = ({
               onChange={(event) => setNewStep(event.target.value)}
               onKeyDown={(event) => event.key === 'Enter' && addStep()}
             />
-            <Button label={t('posture.addStep')} variant="outline" onClick={addStep} />
+            <Button label={t('posture.addStep')} variant="surface" onClick={addStep} />
           </div>
-          <Button label={t('posture.reset')} variant="outline" fullWidth onClick={onResetSteps} />
+          <Button label={t('posture.reset')} variant="surface" fullWidth onClick={onResetSteps} />
         </div>
       )}
     </section>

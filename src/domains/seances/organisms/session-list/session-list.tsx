@@ -25,7 +25,7 @@ export const SessionList = ({
           <p className="session-list__empty-text">{t('list.empty')}</p>
           <Button
             label={t('list.installStarter')}
-            variant="outline"
+            variant="surface"
             fullWidth
             onClick={onInstallStarter}
           />
@@ -55,7 +55,7 @@ export const SessionList = ({
                     </svg>
                   </button>
                 )}
-                <Thumbnail src={session.imageUrl} alt={session.name} />
+                <Thumbnail src={session.imageUrl} />
               </>
             }
             title={session.name}

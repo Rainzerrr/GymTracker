@@ -25,11 +25,7 @@ export const PostureRoutineSheet = ({
   }
 
   return (
-    <BottomSheet
-      title={t('postureRoutine.sheetTitle')}
-      eyebrow={t('postureRoutine.sheetEyebrow')}
-      onClose={onClose}
-    >
+    <BottomSheet title={t('postureRoutine.sheetTitle')} onClose={onClose}>
       <ul className="posture-routine-sheet__steps">
         {steps.map((step, index) => (
           <li key={`${index}-${step}`}>

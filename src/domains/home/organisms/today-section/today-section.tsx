@@ -51,7 +51,7 @@ export const TodaySection = ({
             !postureValidated && (
               <Button
                 label={t('todaySection.validate')}
-                variant="outline"
+                variant="surface"
                 onClick={onValidatePosture}
               />
             )

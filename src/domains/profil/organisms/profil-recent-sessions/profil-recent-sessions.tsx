@@ -25,7 +25,7 @@ export const ProfilRecentSessions = ({ entries }: ProfilRecentSessionsProps) => 
             return (
               <ListRow
                 key={entry.id}
-                leading={<Thumbnail src={entry.imageUrl} alt={entry.sessionName} />}
+                leading={<Thumbnail src={entry.imageUrl} />}
                 title={entry.sessionName}
                 subtitle={formatShortDateLabel(entry.completedAt)}
                 trailing={

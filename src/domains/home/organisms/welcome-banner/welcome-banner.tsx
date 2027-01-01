@@ -28,7 +28,7 @@ export const WelcomeBanner = ({ onInstallStarter, onCreateSession }: WelcomeBann
           />
           <Button
             label={t('welcome.createSession')}
-            variant="outline"
+            variant="surface"
             fullWidth
             onClick={onCreateSession}
           />

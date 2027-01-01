@@ -54,7 +54,7 @@ export const OnboardingStart = ({
               />
               <Button
                 label={t('start.createSession')}
-                variant="outline"
+                variant="surface"
                 fullWidth
                 onClick={onCreateSession}
               />
@@ -67,7 +67,7 @@ export const OnboardingStart = ({
               <Button label={t('start.go')} variant="accent" fullWidth onClick={onFinish} />
               <Button
                 label={t('start.seeRanks')}
-                variant="outline"
+                variant="surface"
                 fullWidth
                 onClick={onSeeRanks}
               />

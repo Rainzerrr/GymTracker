@@ -95,7 +95,7 @@ export const SessionBuilderForm = ({
       <div className="session-builder-form__actions">
         <Button
           label={t('builder.addExercise')}
-          variant="outline"
+          variant="surface"
           fullWidth
           onClick={onAddExercise}
         />
