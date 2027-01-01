@@ -5,7 +5,6 @@ export type VolumeStatus = 'none' | 'low' | 'medium' | 'high' | 'target'
 export type MuscleContribution = {
   exerciseId: string
   name: string
-  thumbnailUrl: string
   sets: number
   isDirect: boolean
 }

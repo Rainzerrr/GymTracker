@@ -1,0 +1,32 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.volume-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8125rem;
+  width: 100%;
+  min-height: 4rem;
+  padding: $spacing-xs $spacing-md $spacing-xs 0.625rem;
+  border-radius: 1.75rem;
+  background-color: $color-surface;
+  text-align: left;
+}
+
+.volume-row__name {
+  flex: 1;
+  min-width: 0;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+  line-height: 1.15;
+}
+
+.volume-row__sets {
+  color: $color-text-muted;
+  font-size: $font-size-md;
+  white-space: nowrap;
+}
+
+.volume-row__arrow {
+  color: $color-text-dim;
+}

@@ -1,0 +1,38 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.body-figure {
+  width: 9.75rem;
+  height: 19.5rem;
+}
+
+.body-figure__zone {
+  fill: $color-surface;
+  stroke: $color-border-soft;
+  stroke-width: 3;
+  transition: fill $duration-fast;
+}
+
+.body-figure__zone--low {
+  fill: $color-volume-low;
+}
+
+.body-figure__zone--medium {
+  fill: $color-volume-medium;
+}
+
+.body-figure__zone--high {
+  fill: $color-volume-high;
+}
+
+.body-figure__zone--target {
+  fill: $color-accent-line;
+}
+
+.body-figure__zone--selectable {
+  cursor: pointer;
+}
+
+.body-figure__zone--selected {
+  stroke: $color-text;
+  stroke-width: 6;
+}

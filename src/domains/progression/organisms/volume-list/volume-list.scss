@@ -1,0 +1,7 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.volume-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+}
