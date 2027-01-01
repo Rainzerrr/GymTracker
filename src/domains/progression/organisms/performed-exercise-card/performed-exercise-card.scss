@@ -1,0 +1,67 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.performed-exercise-card {
+  padding: 0.625rem;
+  border-radius: 1.875rem;
+  background-color: $color-surface;
+}
+
+.performed-exercise-card__header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.performed-exercise-card__name {
+  flex: 1;
+  min-width: 0;
+  font-size: $font-size-lg;
+  letter-spacing: $letter-spacing-tight;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.performed-exercise-card__row {
+  display: flex;
+  align-items: flex-end;
+  gap: $spacing-2xs;
+  margin-top: 0.6875rem;
+}
+
+// Quatre séries tiennent sur une ligne ; au-delà, elles passent à la suivante, bien alignées.
+.performed-exercise-card__sets {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fit, minmax(3.75rem, 1fr));
+  gap: $spacing-2xs;
+}
+
+.performed-exercise-card__sets--wide {
+  grid-template-columns: repeat(auto-fit, minmax(5.125rem, 1fr));
+}
+
+.performed-exercise-card__add {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 3.375rem;
+  border: 1.5px dashed $color-border-strong;
+  border-radius: 1.125rem;
+}
+
+// Zone tactile de 44 px sans élargir le dessin
+.performed-exercise-card__add::after {
+  position: absolute;
+  inset: 0 -0.25rem;
+  content: '';
+}
+
+.performed-exercise-card__note {
+  padding: 0.625rem $spacing-2xs 0.25rem;
+  color: $color-text-muted;
+  font-size: $font-size-md;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}

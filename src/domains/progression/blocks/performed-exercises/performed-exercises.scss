@@ -1,0 +1,13 @@
+@use 'shared/styles/abstracts/variables' as *;
+
+.performed-exercises {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+}
+
+.performed-exercises__empty {
+  padding: $spacing-lg;
+  color: $color-text-muted;
+  text-align: center;
+}
