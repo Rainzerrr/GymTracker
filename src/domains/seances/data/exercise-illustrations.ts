@@ -5,16 +5,15 @@
 export const EXERCISE_ILLUSTRATIONS: Record<string, string> = {
   // Pectoraux
   'developpe-couche-barre': 'developpe-couche-barre',
-  'developpe-couche-prise-serree-barre': 'developpe-couche-barre',
-  'developpe-couche-smith-machine': 'developpe-couche-barre',
+  'developpe-couche-halteres': 'developpe-couche-halteres',
+  'developpe-incline-barre': 'developpe-incline-barre',
   'developpe-incline-halteres': 'developpe-incline-halteres',
   'dips-lestes': 'dips-lestes',
-  'dips-poids-du-corps': 'dips-lestes',
+  'dips-poids-du-corps': 'dips-poids-du-corps',
   'ecarte-poulie-vis-a-vis': 'ecarte-poulie-vis-a-vis',
   'butterfly-machine': 'butterfly-machine',
   'presse-pectoraux-machine': 'presse-pectoraux-machine',
-  pompes: 'pompes-lestees',
-  'pompes-lestees': 'pompes-lestees',
+  pompes: 'pompes',
   // Dos
   'tractions-pronation': 'tractions-pronation',
   'tractions-supination': 'tractions-pronation',
