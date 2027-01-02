@@ -48,4 +48,8 @@ export const EXERCISE_ILLUSTRATIONS: Record<string, string> = {
   'solevele-terre-roumain': 'solevele-terre-roumain',
   'souleve-terre-jambes-tendues': 'solevele-terre-roumain',
   'mollets-assis-machine': 'mollets-assis-machine',
+  // Abdominaux
+  planche: 'planche',
+  'roulette-abdominale': 'roulette-abdominale',
+  'abdos-velo-sol': 'abdos-velo-sol',
 }
