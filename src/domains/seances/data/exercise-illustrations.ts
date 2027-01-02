@@ -42,10 +42,10 @@ export const EXERCISE_ILLUSTRATIONS: Record<string, string> = {
   'extension-triceps-poulie': 'extension-triceps-corde-poulie',
   // Jambes
   'squat-barre-libre': 'squat-barre-libre',
-  'squat-smith-machine': 'squat-barre-libre',
+  'squat-smith-machine': 'squat-smith-machine',
   'squat-avant-barre': 'squat-avant-barre',
   'squat-gobelet': 'squat-gobelet',
   'solevele-terre-roumain': 'solevele-terre-roumain',
   'souleve-terre-jambes-tendues': 'solevele-terre-roumain',
-  'leg-curl-debout-poulie': 'leg-curl-debout-poulie',
+  'mollets-assis-machine': 'mollets-assis-machine',
 }
