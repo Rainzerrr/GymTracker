@@ -31,7 +31,7 @@ export const EXERCISE_ILLUSTRATIONS: Record<string, string> = {
   'shrug-halteres': 'shrug-halteres',
   // Bras
   'curl-barre': 'curl-barre',
-  'curl-inverse-barre': 'curl-barre',
+  'curl-poulie-basse': 'curl-poulie-basse',
   'curl-halteres-alterne': 'curl-halteres-alterne',
   'curl-incline-halteres': 'curl-incline-halteres',
   'curl-incline-unilateral-haltere': 'curl-incline-halteres',
@@ -39,7 +39,6 @@ export const EXERCISE_ILLUSTRATIONS: Record<string, string> = {
   'curl-concentration-haltere': 'curl-concentration-haltere',
   'curl-pupitre-halteres': 'curl-pupitre-halteres',
   'extension-triceps-corde-poulie': 'extension-triceps-corde-poulie',
-  'extension-triceps-unilaterale-poulie': 'extension-triceps-unilaterale-poulie',
   'extension-triceps-poulie': 'extension-triceps-corde-poulie',
   // Jambes
   'squat-barre-libre': 'squat-barre-libre',
