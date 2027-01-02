@@ -16,14 +16,10 @@ export const EXERCISE_ILLUSTRATIONS: Record<string, string> = {
   pompes: 'pompes',
   // Dos
   'tractions-pronation': 'tractions-pronation',
-  'tractions-supination': 'tractions-pronation',
   'tirage-vertical-poulie': 'tirage-vertical-poulie',
-  'tirage-prise-large-poulie': 'tirage-vertical-poulie',
-  'tirage-prise-serree-poulie': 'tirage-vertical-poulie',
+  'tirage-prise-large-poulie': 'tirage-prise-large-poulie',
   'rowing-poulie-basse': 'rowing-poulie-basse',
-  'tirage-horizontal-machine': 'rowing-poulie-basse',
-  'tirage-horizontal-unilateral': 'tirage-horizontal-unilateral',
-  'rowing-halteres-un-bras': 'tirage-horizontal-unilateral',
+  'rowing-halteres-un-bras': 'rowing-halteres-un-bras',
   'souleve-terre-classique-barre': 'souleve-terre-classique-barre',
   // Épaules
   'developpe-militaire-halteres': 'developpe-militaire-halteres',
